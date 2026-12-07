@@ -170,7 +170,6 @@
     },
     {
       "name": "XEQ — Atto 2",
-      "package": "com.frack.xeq",
       "versionCode": 156,
       "version": "20.13.0",
       "url": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/store/XEQ-20.13.0-atto2.apk",
@@ -181,7 +180,6 @@
     },
     {
       "name": "MediaBox — Atto 2",
-      "package": "com.box.iceage.plus",
       "versionCode": 1076,
       "version": "1.0.76",
       "url": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/store/MediaBox-1.0.76-atto2.apk",
@@ -192,7 +190,6 @@
     },
     {
       "name": "Televizo — Atto 2",
-      "package": "com.ottplay.ottplay",
       "versionCode": 605,
       "version": "1.9.9.19-d",
       "url": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/store/Televizo-1.9.9.19-atto2.apk",
@@ -214,7 +211,6 @@
     },
     {
       "name": "MicroG — Atto 2",
-      "package": "app.revanced.android.gms",
       "versionCode": 250932004,
       "version": "0.3.13.2.250932",
       "url": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/store/microG-0.3.13.2.250932-atto2.apk.001",
