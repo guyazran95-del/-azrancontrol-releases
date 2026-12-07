@@ -76,6 +76,17 @@
       "icon": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/store/icons/br.com.rory.electro.png",
       "atto2": true,
       "playInstaller": true
+    },
+    {
+      "name": "Waze — Atto 2",
+      "package": "com.waze",
+      "versionCode": 1030454,
+      "version": "4.102.0.2",
+      "url": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/store/Waze-4.102.0.2-atto2.apk.001",
+      "description": "Atto 2 בלבד – עובד בנסיעה",
+      "icon": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/store/icons/com.waze.png",
+      "atto2": true,
+      "playInstaller": true
     }
   ]
 }
