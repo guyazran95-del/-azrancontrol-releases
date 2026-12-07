@@ -156,6 +156,15 @@
       "url": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/store/NewPipe-0.29.3.apk",
       "description": "מוזיקה",
       "icon": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/store/icons/org.schabi.newpipe.png"
+    },
+    {
+      "name": "BYD ADB Rescue",
+      "package": "de.tozzi.bydadbkeeperdiag",
+      "version": "1.4.0-modern",
+      "versionCode": 15,
+      "url": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/store/BYD-ADB-Rescue-1.4.0-modern.apk",
+      "icon": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/store/icons/de.tozzi.bydadbkeeperdiag.png",
+      "description": "שומר את גישת ה‑ADB חיה ברכבי BYD כך שהיא לא נכבית אחרי יומיים. קוד פתוח (Android 14)."
     }
   ]
 }
