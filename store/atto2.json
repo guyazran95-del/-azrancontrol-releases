@@ -1,0 +1,81 @@
+{
+  "apps": [
+    {
+      "name": "Firefox — Atto 2",
+      "package": "org.mozilla.firefox",
+      "versionCode": 2016197106,
+      "version": "161.0",
+      "url": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/store/Firefox-161.0-atto2.apk.001",
+      "description": "Atto 2 בלבד – עובד בנסיעה",
+      "icon": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/store/icons/org.mozilla.firefox.png",
+      "atto2": true,
+      "playInstaller": true
+    },
+    {
+      "name": "XEQ — Atto 2",
+      "package": "com.frack.xeq",
+      "versionCode": 156,
+      "version": "20.13.0",
+      "url": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/store/XEQ-20.13.0-atto2.apk",
+      "description": "Atto 2 בלבד – עובד בנסיעה",
+      "icon": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/store/icons/com.frack.xeq.png",
+      "atto2": true,
+      "playInstaller": true
+    },
+    {
+      "name": "MediaBox — Atto 2",
+      "package": "com.box.iceage.plus",
+      "versionCode": 1076,
+      "version": "1.0.76",
+      "url": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/store/MediaBox-1.0.76-atto2.apk",
+      "description": "Atto 2 בלבד – עובד בנסיעה",
+      "icon": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/store/mediabox.png",
+      "atto2": true,
+      "playInstaller": true
+    },
+    {
+      "name": "Televizo — Atto 2",
+      "package": "com.ottplay.ottplay",
+      "versionCode": 605,
+      "version": "1.9.9.19-d",
+      "url": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/store/Televizo-1.9.9.19-atto2.apk",
+      "description": "Atto 2 בלבד – עובד בנסיעה",
+      "icon": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/store/icons/com.ottplay.ottplay.png",
+      "atto2": true,
+      "playInstaller": true
+    },
+    {
+      "name": "YouTube ReVanced — Atto 2",
+      "package": "app.revanced.android.youtube",
+      "versionCode": 1561068412,
+      "version": "21.16.256",
+      "url": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/store/YouTube-ReVanced-21.16.256-atto2.apk.001",
+      "description": "Atto 2 בלבד – עובד בנסיעה דורש MicroG — Atto 2.",
+      "icon": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/store/icons/app.revanced.android.youtube.png",
+      "atto2": true,
+      "playInstaller": true
+    },
+    {
+      "name": "MicroG — Atto 2",
+      "package": "app.revanced.android.gms",
+      "versionCode": 250932004,
+      "version": "0.3.13.2.250932",
+      "url": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/store/microG-0.3.13.2.250932-atto2.apk.001",
+      "description": "Atto 2 בלבד – עובד בנסיעה נדרש ל-YouTube ReVanced.",
+      "icon": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/store/icons/app.revanced.android.gms.png",
+      "atto2": true,
+      "playInstaller": true
+    },
+    {
+      "name": "Electro — Atto 2",
+      "package": "br.com.rory.electro",
+      "versionCode": 160,
+      "version": "1.11.2",
+      "url": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/store/Electro-1.11.2-atto2.apk",
+      "description": "Atto 2 בלבד – עובד בנסיעה. עובד גם בחניה; סימון נסיעה לא נדרש.",
+      "icon": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/store/icons/br.com.rory.electro.png",
+      "atto2": true,
+      "playInstaller": true
+    }
+  ]
+}
