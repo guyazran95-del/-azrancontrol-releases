@@ -165,6 +165,15 @@
       "url": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/store/BYD-ADB-Rescue-1.4.0-modern.apk",
       "icon": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/store/icons/de.tozzi.bydadbkeeperdiag.png",
       "description": "שומר את גישת ה‑ADB חיה ברכבי BYD כך שהיא לא נכבית אחרי יומיים. קוד פתוח (Android 14)."
+    },
+    {
+      "name": "Electro",
+      "package": "br.com.rory.electro",
+      "version": "1.16.1",
+      "versionCode": 231,
+      "url": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/store/Electro-1.16.1.apk",
+      "icon": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/store/icons/br.com.rory.electro.png",
+      "description": "אפליקציית שליטה ברכב ל‑BYD — מצב הרכב, אקלים, נעילה/פתיחה, פרופילים ועוד. הגרסה המעודכנת (1.16.1)."
     }
   ]
 }
