@@ -119,6 +119,15 @@
       "url": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/store/MediaBox-HD-1.0.76.apk",
       "description": "צפייה בסרטים וסדרות.",
       "icon": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/store/mediabox.png"
+    },
+    {
+      "name": "Firefox",
+      "package": "org.mozilla.firefox",
+      "versionCode": 2016200154,
+      "version": "162.0",
+      "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/store/Firefox-162.0-arm64.apk",
+      "description": "דפדפן Firefox — גלישה באינטרנט ברכב.",
+      "icon": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/store/icons/org.mozilla.firefox.png"
     }
   ]
 }
