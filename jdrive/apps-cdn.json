@@ -21,15 +21,6 @@
       "recommended": true
     },
     {
-      "name": "Gboard — Sealion 5 / C-Lion 5 (64-bit)",
-      "package": "com.google.android.inputmethod.latin",
-      "versionCode": 176050037,
-      "version": "18.5.10",
-      "url": "https://cdn.jsdelivr.net/gh/guyazran95-del/-azrancontrol-releases@main/store/Gboard-18.5.10-arm64.apk",
-      "description": "מקלדת Google לרכבי 64-ביט בלבד (Sealion 5 / C-Lion 5). התקן את זה אם ה-Gboard הרגיל מראה שגיאת 'לא מתאימה למעבד של הרכב (ABI)'.",
-      "icon": "https://cdn.jsdelivr.net/gh/guyazran95-del/-azrancontrol-releases@main/store/icons/com.google.android.inputmethod.latin.png"
-    },
-    {
       "name": "Google",
       "package": "com.google.android.googlequicksearchbox",
       "versionCode": 301657238,
