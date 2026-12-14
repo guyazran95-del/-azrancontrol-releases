@@ -91,6 +91,34 @@
       "url": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/store/microG-Services-0.3.13.3.250932.apk.001",
       "description": "מימוש קוד-פתוח של שירותי Google Play — מאפשר התחברות לחשבון Google באפליקציות שתומכות ב-microG. (קובץ גדול בחלקים.)",
       "icon": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/store/icons/app.revanced.android.gms.png"
+    },
+    {
+      "name": "JDrive",
+      "package": "com.azran.jdrive",
+      "versionCode": 11,
+      "version": "0.6.2",
+      "url": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/jdrive/JDrive-0.6.2.apk",
+      "description": "JDrive — עדכון עם מצלמות.",
+      "icon": null,
+      "recommended": true
+    },
+    {
+      "name": "YouTube ReVanced",
+      "package": "app.revanced.android.youtube",
+      "versionCode": 1561068412,
+      "version": "ReVanced",
+      "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/store/default.apk",
+      "description": "יוטיוב ReVanced — גרסה מתוקנת ללא פרסומות עם תוספות. מותאם לרכב.",
+      "icon": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/store/icons/app.revanced.android.youtube.png"
+    },
+    {
+      "name": "MediaBox HD",
+      "package": "com.box.iceage.plus",
+      "versionCode": 1076,
+      "version": "1.0.76",
+      "url": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/store/MediaBox-HD-1.0.76.apk",
+      "description": "צפייה בסרטים וסדרות.",
+      "icon": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/store/mediabox.png"
     }
   ]
 }
