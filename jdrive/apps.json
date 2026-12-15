@@ -86,9 +86,9 @@
     {
       "name": "JDrive",
       "package": "com.azran.jdrive",
-      "versionCode": 18,
-      "version": "0.8.1",
-      "url": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/JDrive-0.8.1.apk",
+      "versionCode": 19,
+      "version": "0.8.2",
+      "url": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/JDrive-0.8.2.apk",
       "description": "JDrive — עדכון עם מצלמות.",
       "icon": null,
       "recommended": true
