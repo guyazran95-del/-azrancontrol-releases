@@ -96,10 +96,10 @@
     {
       "name": "Pilot",
       "package": "com.azran.jdrive",
-      "versionCode": 32,
-      "version": "0.9.8",
-      "url": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/JDrive-0.9.8.apk",
-      "description": "Pilot 0.9.8 — עוזר צף עם קיצורים, מחוות, אפליקציות אחרונות, הקרנה ללוח המחוונים, הקלטה מארבע מצלמות.",
+      "versionCode": 33,
+      "version": "0.9.9",
+      "url": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/JDrive-0.9.9.apk",
+      "description": "Pilot 0.9.9 — עוזר צף עם קיצורים, מחוות, אפליקציות אחרונות, הקרנה ללוח המחוונים, הקלטה מארבע מצלמות.",
       "icon": null,
       "recommended": true
     },
