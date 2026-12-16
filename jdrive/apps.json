@@ -1,6 +1,16 @@
 {
   "apps": [
     {
+      "name": "Aurora Store",
+      "package": "com.aurora.store",
+      "versionCode": 77,
+      "version": "4.8.5",
+      "url": "https://raw.githubusercontent.com/guyazran95-del/jdrive-installer/main/Aurora-Store-4.8.5.apk",
+      "description": "חנות קוד פתוח להורדת אפליקציות מ-Google Play (הבנייה של F-Droid).",
+      "icon": null,
+      "recommended": true
+    },
+    {
       "name": "Waze",
       "package": "com.waze",
       "versionCode": 1030454,
@@ -84,12 +94,12 @@
       "icon": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/store/icons/app.revanced.android.gms.png"
     },
     {
-      "name": "JDrive",
+      "name": "Pilot",
       "package": "com.azran.jdrive",
-      "versionCode": 19,
-      "version": "0.8.2",
-      "url": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/JDrive-0.8.2.apk",
-      "description": "JDrive — עדכון עם מצלמות.",
+      "versionCode": 30,
+      "version": "0.9.6",
+      "url": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/JDrive-0.9.6.apk",
+      "description": "Pilot 0.9.6 — עוזר צף עם קיצורים, מחוות, גלריית הקלטות ותיקוני מצלמות.",
       "icon": null,
       "recommended": true
     },
