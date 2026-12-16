@@ -96,10 +96,10 @@
     {
       "name": "Pilot",
       "package": "com.azran.jdrive",
-      "versionCode": 38,
-      "version": "0.9.14",
-      "url": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/JDrive-0.9.14.apk",
-      "description": "Pilot 0.9.14 — עיצוב בהיר חדש, הודעות צפות מ-WhatsApp ו-Telegram, מצלמות על מסך מלא, אישור מיקום אוטומטי ל-Waze, הסרת אפליקציה בהחלקה במשימות אחרונות.",
+      "versionCode": 39,
+      "version": "0.9.15",
+      "url": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/JDrive-0.9.15.apk",
+      "description": "Pilot 0.9.15 — ניהול אפליקציות עם הסרה מהמסך, אישור התראות אוטומטי להודעות צפות, עיצוב בהיר, מצלמות על מסך מלא, אישור מיקום אוטומטי ל-Waze.",
       "icon": null,
       "recommended": true
     },
