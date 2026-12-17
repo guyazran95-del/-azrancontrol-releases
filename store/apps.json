@@ -17,12 +17,12 @@
       "icon": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/store/icons/com.google.android.inputmethod.latin.png"
     },
     {
-      "name": "microG Services",
+      "name": "MicroG RE",
       "package": "app.revanced.android.gms",
-      "versionCode": 250932006,
-      "version": "0.3.13.3.250932",
-      "url": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/store/microG-Services-0.3.13.3.250932.apk.001",
-      "description": "רכיב עזר שנדרש להתחברות לחשבון ב-YouTube ReVanced. (דורש AZ Drive 0.314+ להתקנה — קובץ גדול בחלקים.)",
+      "versionCode": 255070343,
+      "version": "7.6.2",
+      "url": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/store/MicroG-RE-7.6.2.apk.001",
+      "description": "שירותי MicroG RE — נדרש עבור YouTube Morphe / ReVanced (יש להסיר microG ישן לפני ההתקנה)",
       "icon": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/store/icons/app.revanced.android.gms.png"
     },
     {
@@ -116,37 +116,21 @@
       "icon": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/store/icons/com.revanced.net.revancedmanager.png"
     },
     {
-      "name": "Drama Live — ערוצי טלוויזיה (64-bit)",
-      "package": "com.sneig.livedrama",
-      "versionCode": 178,
-      "version": "13.0.2",
-      "url": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/store/DramaLive-13.0.2-arm64.apk",
-      "description": "נגן ערוצי טלוויזיה / IPTV — מנגן רשימות M3U/M3U8. גרסת 64-ביט לרכבי Sealion 5 / C-Lion 5."
-    },
-    {
-      "name": "מנוע קול עברי — Google TTS (לעוזרת הקולית)",
-      "package": "com.google.android.tts",
-      "versionCode": 210610883,
-      "version": "2025.12.22",
-      "url": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/store/GoogleTTS-SpeechServices.apk",
-      "description": "מנוע הקול של גוגל — נדרש כדי שהעוזרת הקולית תדבר בעברית בקול. עובד על 32 ו-64 ביט. אחרי התקנה: הגדרות הרכב ← נגישות/שפה ← פלט טקסט לדיבור (Text-to-speech) ← בחר 'Speech Services by Google' והורד את השפה עברית.",
-      "icon": null
-    },
-    {
-      "name": "YouTube Premium",
-      "versionCode": 200343,
-      "version": "20.03.43",
-      "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/store/Youtube_premium.apk",
-      "description": "יוטיוב פרימיום — צפייה בלי פרסומות, ניגון ברקע, ו-Picture-in-Picture. מותאם לרכב.",
-      "icon": null
-    },
-    {
       "name": "YouTube ReVanced",
       "versionCode": 200343,
       "version": "ReVanced",
       "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/store/default.apk",
       "description": "יוטיוב ReVanced — גרסה מתוקנת ללא פרסומות עם תוספות. מותאם לרכב.",
       "icon": null
+    },
+    {
+      "name": "YouTube Morphe",
+      "package": "app.morphe.android.youtube",
+      "versionCode": 1561295329,
+      "version": "21.35.448",
+      "url": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/store/YouTube-Morphe-21.35.448-arm64.apk.001",
+      "description": "יוטיוב ללא פרסומות (Morphe, 64-bit) — דורש MicroG RE",
+      "icon": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/store/icons/app.morphe.android.youtube.png"
     },
     {
       "name": "NewPipe",
