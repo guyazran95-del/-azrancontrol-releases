@@ -13,10 +13,10 @@
     {
       "name": "Waze",
       "package": "com.waze",
-      "versionCode": 1030760,
-      "version": "5.28.5.0-pilot1",
-      "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/store/Waze-5.28.5.0-pilot1.apk",
-      "description": "ניווט Waze מותאם לג׳אקו/צ׳רי (טקסט מוגדל ותיקון מסך כחול של Android Auto — יש להסיר Waze קודם לפני ההתקנה)",
+      "versionCode": 1030454,
+      "version": "4.102.0.2",
+      "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/store/Waze-4.102.0.2.apk",
+      "description": "ניווט עם דיווחי תנועה בזמן אמת.",
       "icon": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/store/icons/com.waze.png",
       "recommended": true
     },
