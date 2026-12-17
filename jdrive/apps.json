@@ -1,12 +1,12 @@
 {
   "apps": [
     {
-      "name": "Aurora Store",
+      "name": "Pilot Store",
       "package": "com.aurora.store",
       "versionCode": 77,
       "version": "4.8.5",
       "url": "https://raw.githubusercontent.com/guyazran95-del/jdrive-installer/main/Aurora-Store-4.8.5.apk",
-      "description": "חנות קוד פתוח להורדת אפליקציות מ-Google Play (הבנייה של F-Droid).",
+      "description": "חנות האפליקציות של Pilot — התקנת אפליקציות ועדכונים.",
       "icon": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/store/icons/com.aurora.store.png",
       "recommended": true
     },
@@ -39,14 +39,6 @@
       "description": "אפליקציית Google — חיפוש ועוזר קולי.",
       "icon": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/store/icons/com.google.android.googlequicksearchbox.png",
       "recommended": true
-    },
-    {
-      "name": "מנוע קול עברי — Google TTS (לעוזרת הקולית)",
-      "package": "com.google.android.tts",
-      "versionCode": 210610883,
-      "version": "2025.12.22",
-      "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/store/GoogleTTS-SpeechServices.apk",
-      "description": "מנוע הקול של גוגל — נדרש כדי שהעוזרת הקולית תדבר בעברית בקול. עובד על 32 ו-64 ביט. אחרי התקנה: הגדרות ← נגישות/שפה ← פלט טקסט לדיבור (Text-to-speech) ← בחר 'Speech Services by Google' והורד עברית."
     },
     {
       "name": "Telegram",
