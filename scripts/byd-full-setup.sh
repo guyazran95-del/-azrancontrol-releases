@@ -101,19 +101,54 @@ swipe_left() {
   nap 1
 }
 
+SCROLL_MAX=8
 scroll_find() { # MODE TEXT...
   dump && find_text "$@" && return 0
   I=0
-  while [ $I -lt 8 ]; do
+  while [ $I -lt $SCROLL_MAX ]; do
     swipe_up; I=$((I+1))
     dump && find_text "$@" && return 0
   done
   I=0
-  while [ $I -lt 10 ]; do
+  while [ $I -lt $((SCROLL_MAX + 2)) ]; do
     swipe_down; I=$((I+1))
     dump && find_text "$@" && return 0
   done
   return 1
+}
+
+# popup_pass LIST...  one dump: tap the first matching popup button (exact text, or android:id/button1 if "@button1" in list)
+# returns 0 if something was tapped
+popup_pass() {
+  dump || return 1
+  for T in "$@"; do
+    if [ "$T" = "@button1" ]; then
+      if find_id "android:id/button1"; then tap_found; return 0; fi
+    elif [ "$T" = "@perm_allow" ]; then
+      LINE=$(grep -F 'resource-id="com.android.permissioncontroller:id/permission_allow' "$NODES" | head -n1)
+      [ -z "$LINE" ] && LINE=$(grep -F 'resource-id="com.android.packageinstaller:id/permission_allow' "$NODES" | head -n1)
+      if [ -n "$LINE" ]; then tap_found; return 0; fi
+    else
+      if find_text exact "$T"; then tap_found; return 0; fi
+    fi
+  done
+  return 1
+}
+
+# dismiss_popups ROUNDS LIST...  keep tapping popups until none is found (or ROUNDS reached)
+dismiss_popups() {
+  ROUNDS=$1; shift
+  HIT=0; N=0
+  while [ $N -lt "$ROUNDS" ]; do
+    N=$((N+1))
+    if popup_pass "$@"; then HIT=$((HIT+1)); nap 1; else break; fi
+  done
+  [ $HIT -gt 0 ] && log "   dismissed $HIT popup(s)"
+  return 0
+}
+
+grant_perm() { # $1 pkg $2 perm
+  pm grant --user "$U" "$1" "$2" >/dev/null 2>&1 || pm grant "$1" "$2" >/dev/null 2>&1
 }
 
 # checkable control on the same row as Y=RCLY -> CLINE
@@ -170,9 +205,29 @@ confirm_dialog() {
   if find_text exact "确认" "確認" "Confirm" "CONFIRM" "OK" "确定" "אישור"; then tap_found; fi
 }
 
-launch() {
-  monkey -p "$1" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1
+launch() { # $1 pkg  (multi-user safe: user 0 and user 10)
+  LP=$1
+  for PERM in android.permission.ACCESS_FINE_LOCATION android.permission.ACCESS_COARSE_LOCATION android.permission.READ_EXTERNAL_STORAGE android.permission.WRITE_EXTERNAL_STORAGE android.permission.POST_NOTIFICATIONS; do
+    grant_perm "$LP" "$PERM"
+  done
+  ACT=$(cmd package resolve-activity --brief --user "$U" -a android.intent.action.MAIN -c android.intent.category.LAUNCHER "$LP" 2>/dev/null | tr -d '\r' | grep '/' | tail -n1 | tr -d ' ')
+  case "$ACT" in *.*) ;; *) ACT="" ;; esac
+  if [ "$U" = 0 ]; then
+    monkey -p "$LP" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1
+    if [ -n "$ACT" ]; then nap 2; cur_pkg_is "$LP" || am start -n "$ACT" >/dev/null 2>&1; fi
+  else
+    if [ -n "$ACT" ]; then
+      am start --user "$U" -n "$ACT" >/dev/null 2>&1
+    else
+      am start --user "$U" -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -p "$LP" >/dev/null 2>&1 || warn "could not launch $LP for user $U"
+    fi
+  fi
   nap 4
+}
+
+# cur_pkg_is PKG -> 0 if PKG is on screen (foreground)
+cur_pkg_is() {
+  dumpsys window 2>/dev/null | grep -E 'mCurrentFocus|mFocusedApp' | grep -q "$1"
 }
 
 back() { input keyevent 4 >/dev/null 2>&1; nap 2; }
@@ -342,6 +397,43 @@ else
   warn "MicroG RE is not installed"
 fi
 
+# turn ON the XEQ enable switch (top-right). Idempotent: taps only when checked="false".
+xeq_enable() {
+  dump
+  SWL=""
+  if find_id "$PKG_XEQ:id/switchEnable"; then SWL=$LINE
+  elif find_text exact "Enable Equalizer" "启用均衡器" "הפעל אקולייזר"; then SWL=$LINE
+  else
+    # fallback: right-most checkable switch in the top third of the screen, left of the gear icon
+    screen_wh
+    BESTX=-1
+    grep 'checkable="true"' "$NODES" > "$CHK" 2>/dev/null
+    while IFS= read -r C; do
+      bounds_of "$C" || continue
+      [ $BY -gt $((SH*35/100)) ] && continue
+      [ $BX -lt $((SW*55/100)) ] && continue
+      [ $BX -gt $((SW*97/100)) ] && continue
+      if [ $BX -gt $BESTX ]; then BESTX=$BX; SWL=$C; fi
+    done < "$CHK"
+    rm -f "$CHK"
+  fi
+  if [ -n "$SWL" ]; then
+    if echo "$SWL" | grep -q 'checked="true"'; then log "   XEQ enable switch already ON"; return 0; fi
+    bounds_of "$SWL" && tap_xy "$BX" "$BY"
+    nap 1; dump
+    if find_id "$PKG_XEQ:id/switchEnable" && echo "$LINE" | grep -q 'checked="false"'; then
+      warn "XEQ enable switch still OFF after tap"
+    else
+      log "   XEQ enable switch turned ON"
+    fi
+    return 0
+  fi
+  # last resort: fixed position of the top-right switch on 1920x1080-style landscape screens
+  screen_wh
+  tap_xy $((SW*88/100)) $((SH*17/100))
+  log "   XEQ enable switch not readable - tapped top-right switch position (fallback)"
+}
+
 # ================================================================ [3/5]
 log "[3/5] XEQ Equalizer"
 if have "$PKG_XEQ"; then
@@ -362,14 +454,91 @@ if have "$PKG_XEQ"; then
     log "   XEQ: no onboarding on screen (already done)"
     break
   done
+  # popups that appear AFTER onboarding DONE (permissions / battery / notices)
+  nap 2
+  dismiss_popups 8 "@perm_allow" "@button1" "Allow" "ALLOW" "OK" "Ok" "אישור" "אפשר" "Continue" "CONTINUE" "Accept" "ACCEPT" "Got it" "GOT IT" "Next" "NEXT" "Skip" "SKIP" "Close" "CLOSE" "允许" "确定" "确认" "同意" "我知道了"
+  # make sure XEQ main screen is in front, then turn the top-right EQ enable switch ON
+  cur_pkg_is "$PKG_XEQ" || { launch "$PKG_XEQ"; dismiss_popups 4 "@perm_allow" "@button1" "Allow" "OK" "אישור" "אפשר" "Continue" "Got it" "Close" "确定" "我知道了"; }
+  xeq_enable
+  input keyevent 3 >/dev/null 2>&1; nap 1
 else
   log "   XEQ not installed, skipped"
 fi
 
+# ================================================================ [3b] first launch of Waze / MediaBox HD / Televizo / YouTube
+log "[3b] First launch: Waze, MediaBox HD, Televizo, YouTube"
+if have com.waze; then
+  log "   Waze"
+  grant_perm com.waze android.permission.ACCESS_FINE_LOCATION
+  grant_perm com.waze android.permission.ACCESS_COARSE_LOCATION
+  grant_perm com.waze android.permission.ACCESS_BACKGROUND_LOCATION
+  launch com.waze
+  nap 3
+  I=0
+  while [ $I -lt 8 ]; do
+    I=$((I+1))
+    dump || break
+    if find_text exact "המשך כאורח" "Continue as guest" "המשך כאורח "; then tap_found; log "   Waze: Continue as guest"; nap 2; break; fi
+    if popup_pass "@perm_allow" "While using the app" "WHILE USING THE APP" "בזמן השימוש באפליקציה" "Allow" "ALLOW" "אפשר"; then nap 1; continue; fi
+    if find_text exact "מתחילים" "Get started" "GET STARTED" "בואו נתחיל" "Start" "START"; then tap_found; log "   Waze: Get started"; nap 2; continue; fi
+    if popup_pass "@button1" "OK" "אישור" "Continue" "Next" "Skip" "Got it"; then nap 1; continue; fi
+    nap 2
+  done
+  input keyevent 3 >/dev/null 2>&1; nap 1
+else
+  log "   Waze not installed, skipped"
+fi
+
+if have com.box.iceage.plus; then
+  log "   MediaBox HD"
+  launch com.box.iceage.plus
+  nap 3
+  dump
+  if find_text exact "אישור" "OK" "Ok" "Allow" "Confirm" "אפשר" "确定"; then tap_found; log "   MediaBox HD: popup confirmed"
+  elif find_id "android:id/button1"; then tap_found; log "   MediaBox HD: popup confirmed"
+  else log "   MediaBox HD: no popup on screen"; fi
+  nap 1
+  dismiss_popups 3 "@perm_allow" "אישור" "OK" "Allow" "אפשר"
+  input keyevent 3 >/dev/null 2>&1; nap 1
+else
+  log "   MediaBox HD not installed, skipped"
+fi
+
+if have com.ottplay.ottplay; then
+  log "   Televizo"
+  launch com.ottplay.ottplay
+  dismiss_popups 5 "@perm_allow" "@button1" "Allow" "ALLOW" "OK" "אישור" "אפשר" "Continue" "Got it" "Skip" "Accept"
+  nap 2
+  input keyevent 3 >/dev/null 2>&1; nap 1
+else
+  log "   Televizo not installed, skipped"
+fi
+
+YT=""
+if have app.morphe.android.youtube; then YT=app.morphe.android.youtube
+elif have app.revanced.android.youtube; then YT=app.revanced.android.youtube
+fi
+if [ -n "$YT" ]; then
+  log "   YouTube [$YT]"
+  launch "$YT"
+  dismiss_popups 5 "@perm_allow" "@button1" "Allow" "ALLOW" "OK" "אישור" "אפשר" "Continue" "Got it" "Skip" "Accept" "Dismiss" "Not now" "לא עכשיו"
+  nap 2
+  input keyevent 3 >/dev/null 2>&1; nap 1
+else
+  log "   YouTube (Morphe/ReVanced) not installed, skipped"
+fi
+
 # ================================================================ [4/5]
 log "[4/5] Magic Manager + Magic Sentry (cameras)"
+# Chinese / English popups on entering Magic Manager / Magic Sentry: always the positive (white) button.
+# Never taps exit/disagree buttons (不同意并退出软件 / Disagree and Exit Software).
+magic_popups() {
+  dismiss_popups "${1:-6}" "我知道了" "知道了" "确定" "确认" "同意协议" "同意" "允许" "始终允许" "一律允许" "跳过" "关闭" "Got it" "GOT IT" "OK" "Confirm" "Agree to Terms" "Agree" "Allow" "Skip" "Close" "אישור" "אפשר" "@button1"
+}
+
 if have "$PKG_MM"; then
   launch "$PKG_MM"
+  magic_popups 4
   I=0
   while [ $I -lt 10 ]; do
     I=$((I+1))
@@ -400,13 +569,19 @@ fi
 # Camera settings live in Magic Sentry (智能守卫): Settings -> DVR / Sentry / Remote View / Storage
 sentry_page() {
   launch "$PKG_MS"
+  magic_popups 5
   dump
-  if ! find_text exact "DVR Recording Settings" "行车录制设置" "行车记录仪设置" "Storage Settings" "存储管理"; then
-    tap_text exact "Settings" "设置" "הגדרות" >/dev/null 2>&1
+  if ! find_text contains "DVR Recording Settings" "行车录制设置" "行车记录仪设置" "Storage Settings" "存储管理"; then
+    tap_text contains "Settings" "设置" "הגדרות" >/dev/null 2>&1
     nap 1
+    magic_popups 3
   fi
-  scroll_find exact "$@" || { warn "settings entry not found: $1"; return 1; }
+  OLDMAX=$SCROLL_MAX; SCROLL_MAX=3
+  scroll_find contains "$@"; R=$?
+  SCROLL_MAX=$OLDMAX
+  [ $R -eq 0 ] || { warn "settings entry not found: $1"; return 1; }
   tap_found; nap 2
+  magic_popups 2
   return 0
 }
 
@@ -496,6 +671,7 @@ if have "$PKG_MS"; then
 
   log "   Home -> Driving Recording Switch ON"
   launch "$PKG_MS"
+  magic_popups 4
   tap_text exact "Home" "首页" "בית" >/dev/null 2>&1
   nap 1
   set_row true exact "Driving Recording Switch" "行车录制开关" "行车记录开关"
@@ -505,55 +681,62 @@ else
 fi
 
 # ================================================================ [5/5]
-log "[5/5] BYD Settings -> Disable Auto-start (turn ON)"
+log "[5/5] BYD Settings -> Disable Auto-start (turn OFF every blue switch, as in the video)"
 if [ -n "$SKIP_AUTOSTART" ]; then
   log "   skipped (SKIP_AUTOSTART)"
 else
   am start --user "$U" -a android.settings.SETTINGS >/dev/null 2>&1 || am start -a android.settings.SETTINGS >/dev/null 2>&1
   nap 3
+  dump
+  if ! find_text contains "כללי" "General" "通用" "הגדרות" "Settings" "设置"; then
+    for SP in com.byd.carsettings com.byd.settings com.android.settings; do
+      pm list packages 2>/dev/null | grep -qx "package:$SP" || continue
+      ACT=$(cmd package resolve-activity --brief --user "$U" -a android.intent.action.MAIN -c android.intent.category.LAUNCHER "$SP" 2>/dev/null | grep '/' | tail -n1 | tr -d ' ')
+      [ -n "$ACT" ] && am start --user "$U" -n "$ACT" >/dev/null 2>&1
+      nap 3; dump
+      find_text contains "כללי" "General" "通用" && break
+    done
+  fi
   OKA=1
-  scroll_find exact "כללי" "General" "通用" || OKA=0
+  scroll_find contains "כללי" "General" "通用" || OKA=0
   [ "$OKA" = 1 ] && { tap_found; nap 2; }
-  if [ "$OKA" = 1 ]; then scroll_find exact "אפליקציות" "Apps" "Applications" "应用" "应用程序" || OKA=0; fi
+  if [ "$OKA" = 1 ]; then scroll_find contains "אפליקציות" "Apps" "Applications" "应用" "应用程序" || OKA=0; fi
   [ "$OKA" = 1 ] && { tap_found; nap 2; }
   if [ "$OKA" = 1 ]; then scroll_find contains "השבת הפעלה אוטומטית" "Disable Auto-start" "Disable autostart" "禁用自动启动" "禁止自动启动" || OKA=0; fi
   [ "$OKA" = 1 ] && { tap_found; nap 2; }
   if [ "$OKA" = 0 ]; then
     warn "could not reach 'Disable Auto-start' automatically - do step 5 manually"
   else
-    LABELS="ReVanced Manager Plus|Google|WhatsApp|NewPipe|雷达探测器|XEQ Equalizer|XEQ|智能守卫|Magic Sentry|YouTube Morphe|YouTube ReVanced|YouTube|MicroG RE|microG Services|MicroG|AZ Drive|AzranControl|Electro-Car|Electro|App Manager|BYD ADB Rescue|Televizo|魔法管理器|Magic Manager|Aptoide|YT Music Morphe|YT Music ReVanced|YT Music|Overdrive|OverDrive"
-    SEEN=/data/local/tmp/ui_seen.txt; : > "$SEEN"
+    # In Guy's video every BLUE switch on this page is tapped so it becomes grey (OFF).
+    # So: tap every checkable switch that is checked="true"; never tap a grey one.
     screen_wh
-    STALL=0; LAST=""; PASS=0
-    while [ $PASS -lt 25 ]; do
+    OFFN=0; STALL=0; LAST=""; PASS=0
+    while [ $PASS -lt 30 ]; do
       PASS=$((PASS+1))
       dump || break
-      OLDIFS=$IFS; IFS='|'
-      for L in $LABELS; do
-        IFS=$OLDIFS
-        if grep -Fxq " $L" "$SEEN"; then IFS='|'; continue; fi
-        LINE=$(grep -F " text=\"$L\"" "$NODES" | head -n1)
-        if [ -n "$LINE" ] && bounds_of "$LINE"; then
-          if row_control "$BY"; then
-            if is_checked "$CLINE"; then
-              log "   already ON: $L"
-            else
-              bounds_of "$CLINE" && tap_xy "$BX" "$BY"
-              log "   turned ON: $L"
-            fi
-            echo " $L" >> "$SEEN"
-          fi
-        fi
-        IFS='|'
-      done
-      IFS=$OLDIFS
+      TAPS=0
+      grep 'checkable="true"' "$NODES" | grep 'checked="true"' > "$CHK" 2>/dev/null
+      while IFS= read -r C; do
+        [ -n "$C" ] || continue
+        bounds_of "$C" || continue
+        tap_xy "$BX" "$BY"
+        TAPS=$((TAPS+1)); OFFN=$((OFFN+1))
+      done < "$CHK"
+      rm -f "$CHK"
+      if [ $TAPS -gt 0 ]; then
+        nap 1
+        dump || break
+        LEFT=$(grep 'checkable="true"' "$NODES" | grep -c 'checked="true"')
+        # if taps did not turn them off, stop to avoid toggling forever
+        if [ "${LEFT:-0}" -ge $TAPS ] && [ $PASS -gt 1 ]; then warn "some switches stayed blue after tapping"; fi
+      fi
       SIG=$(cksum "$NODES" 2>/dev/null | cut -d' ' -f1)
-      if [ "$SIG" = "$LAST" ]; then STALL=$((STALL+1)); else STALL=0; fi
+      if [ "$SIG" = "$LAST" ] && [ $TAPS -eq 0 ]; then STALL=$((STALL+1)); else STALL=0; fi
       LAST=$SIG
       [ $STALL -ge 2 ] && break
       swipe_up
     done
-    rm -f "$SEEN"
+    log "   Disable Auto-start: turned OFF $OFFN blue switch(es)"
   fi
 fi
 
