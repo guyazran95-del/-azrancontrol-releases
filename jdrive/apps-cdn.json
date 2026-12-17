@@ -88,10 +88,10 @@
     {
       "name": "Pilot",
       "package": "com.azran.jdrive",
-      "versionCode": 39,
-      "version": "0.9.15",
-      "url": "https://cdn.jsdelivr.net/gh/guyazran95-del/-azrancontrol-releases@main/JDrive-0.9.15.apk",
-      "description": "Pilot 0.9.15 — ניהול אפליקציות עם הסרה מהמסך, אישור התראות אוטומטי להודעות צפות, עיצוב בהיר, מצלמות על מסך מלא, אישור מיקום אוטומטי ל-Waze.",
+      "versionCode": 43,
+      "version": "0.9.19",
+      "url": "https://cdn.jsdelivr.net/gh/guyazran95-del/-azrancontrol-releases@main/JDrive-0.9.19.apk",
+      "description": "Pilot 0.9.19 — בורר אפליקציות ללוח המחוונים שזוכר את הבחירה, הקרנה יציבה ללוח, אווטארים חדשים לנהגים, Pilot Store, ועיצוב בהיר.",
       "icon": "https://cdn.jsdelivr.net/gh/guyazran95-del/-azrancontrol-releases@main/store/icons/com.azran.jdrive.png",
       "recommended": true
     },
