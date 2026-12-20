@@ -105,6 +105,15 @@
       "icon": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/store/icons/app.revanced.android.youtube.png"
     },
     {
+      "name": "YouTube Morphe",
+      "package": "app.morphe.android.youtube",
+      "versionCode": 1561295329,
+      "version": "21.35.448",
+      "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/store/YouTube-Morphe-21.35.448-arm64.apk",
+      "description": "יוטיוב ללא פרסומות (Morphe, 64-bit) — דורש MicroG RE",
+      "icon": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/store/icons/app.morphe.android.youtube.png"
+    },
+    {
       "name": "MediaBox HD",
       "package": "com.box.iceage.plus",
       "versionCode": 1076,
