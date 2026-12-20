@@ -2,5 +2,5 @@
   "version": "0.9.22",
   "versionCode": 46,
   "url": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/JDrive-0.9.22.apk",
-  "notes": "Pilot 0.9.22: freeform split/floating fixes, zero-flicker translucent popups, responsive Jaecoo 5 layout, driver profiles, cluster projection picker, recents UsageStats, camera & sunroof fixes"
+  "notes": "JDrive auto build (GitHub Actions)"
 }
