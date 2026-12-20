@@ -2,5 +2,5 @@
   "version": "0.9.24",
   "versionCode": 48,
   "url": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/JDrive-0.9.24.apk",
-  "notes": "הגנת מצלמת רוורס ו-360 מקורית (reverse_yield — משחרר אוטומטית את /dev/hab ברוורס/AVM וחוזר להקלטה אחרי 3 שניות), אפליקציית שלט Pilot לטלפון (:8099) עם התקנה למסך הבית ו-4 טאבים, תיקון מסך מפוצל 1/3 ו-2/3 לרוחב, כפתור קיצורים צף בתפריט מעגלי שנסגר אוטומטית, ושמירת סיסמאות Wi-Fi עם התחברות אוטומטית לרשתות שמורות."
+  "notes": "JDrive auto build (GitHub Actions)"
 }
