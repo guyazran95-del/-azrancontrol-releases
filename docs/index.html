@@ -1,0 +1,854 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+<title>AZ Drive</title>
+<meta name="theme-color" content="#0B0F14">
+<link rel="manifest" href="manifest.webmanifest">
+<!-- iOS: add to home screen as a full-screen app -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="AZ Drive">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    /* Premium EV look — same token NAMES as before (JS/inline refs keep working), new values. */
+    --bg:#090C12; --card:#131A26; --card2:#1A2432; --line:#242F40; --line2:#2E3A4D;
+    --ink:#ECF2FB; --sub:#7E8CA1; --dim:#56657C;
+    --accent:#46A9FF; --accent2:#2F6FB0; --ok:#34D8A6; --warn:#ffb020; --bad:#FF5B60;
+    --heb:'Rubik',system-ui,-apple-system,sans-serif;
+    --inst:'Rajdhani','Rubik',sans-serif;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;height:100%;color:var(--ink);font-family:var(--heb);overscroll-behavior:none;
+    background:
+      radial-gradient(1100px 620px at 50% -8%, #122034 0%, transparent 55%),
+      radial-gradient(820px 560px at 100% 112%, #0c1a24 0%, transparent 60%),
+      var(--bg);}
+  body{display:flex;flex-direction:column;}
+
+  /* header — instrument brand + connected-car chip */
+  .hdr{padding:calc(env(safe-area-inset-top) + 15px) 18px 13px;display:flex;align-items:center;gap:12px;
+    border-bottom:1px solid var(--line);background:rgba(10,13,19,.72);backdrop-filter:blur(12px);
+    position:sticky;top:0;z-index:50;}
+  .hdr img{width:34px;height:34px;border-radius:10px;}
+  .hdr .t{flex:1;font-family:var(--inst);font-weight:700;font-size:23px;letter-spacing:.14em;direction:ltr;
+    background:linear-gradient(92deg,#eef4fc,#9cc6f0);-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .hdr .code{font-size:12.5px;color:var(--accent);background:rgba(70,169,255,.1);padding:6px 12px;border-radius:999px;
+    border:1px solid rgba(70,169,255,.28);font-weight:600;}
+  main{flex:1;overflow:auto;position:relative;}
+
+  /* bottom nav */
+  .tabbar{display:flex;border-top:1px solid var(--line);background:rgba(9,12,18,.72);backdrop-filter:blur(12px);
+    padding-bottom:env(safe-area-inset-bottom);}
+  .tabbar button{flex:1;background:none;border:0;color:var(--dim);padding:11px 4px 13px;font-size:11.5px;font-weight:600;
+    display:flex;flex-direction:column;align-items:center;gap:4px;font-family:var(--heb);transition:color .15s;}
+  .tabbar button .ic{font-size:21px;}
+  .tabbar button.on{color:var(--accent);}
+  .view{display:none;height:100%;}
+  .view.on{display:block;}
+  .profBtn{display:block;width:100%;padding:15px;margin:7px 0;font-size:18px;font-weight:600;border-radius:12px;border:1px solid var(--line);background:var(--card);color:#e8eef7;}
+  .profBtn:active{background:var(--line);}
+  /* TV remote */
+  .remote{max-width:300px;margin:4px auto 0;}
+  .rrow{display:flex;gap:10px;justify-content:center;margin:11px 0;}
+  .rkey{flex:1;background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:14px;
+    padding:16px 8px;font-size:15px;font-weight:600;font-family:var(--heb);cursor:pointer;transition:background .1s;}
+  .rkey:active{background:#20406a;color:#fff;}
+  .rkey.big{font-size:18px;padding:20px 8px;}
+  .rkey.accent{background:linear-gradient(180deg,#20406a,#17304f);color:#fff;border:0;}
+  .dpad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:240px;margin:13px auto;}
+  .dpad .rkey{padding:18px 0;font-size:18px;}
+  .dpad .sp{visibility:hidden;}
+  .numpad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:260px;margin:10px auto 0;}
+  .numpad .rkey{padding:16px 0;font-size:20px;}
+  .pad{padding:18px;}
+
+  .card{background:linear-gradient(180deg,rgba(255,255,255,.015),transparent),var(--card);
+    border:1px solid var(--line);border-radius:18px;padding:17px;margin-bottom:14px;}
+  h2{font-size:17px;margin:0 0 6px;font-weight:600;letter-spacing:-.01em;}
+  p.sub{color:var(--sub);font-size:14px;margin:0 0 4px;line-height:1.55;}
+
+  .btn{display:block;width:100%;color:#fff;border:0;border-radius:14px;padding:15px;font-size:16px;font-weight:600;
+    font-family:var(--heb);margin-top:10px;cursor:pointer;
+    background:linear-gradient(180deg,#3f84cf,#2a63a6);
+    box-shadow:0 10px 24px -12px rgba(70,169,255,.7), 0 0 0 1px rgba(70,169,255,.25) inset;}
+  .btn.ghost{background:var(--card);border:1px solid var(--line);color:var(--ink);box-shadow:none;}
+  input{width:100%;background:#0b1019;border:1px solid var(--line2);border-radius:14px;color:var(--ink);
+    padding:15px;font-size:20px;text-align:center;letter-spacing:4px;text-transform:uppercase;font-family:var(--inst);}
+
+  /* pairing overlay */
+  #pair{position:absolute;inset:0;z-index:100;display:none;flex-direction:column;align-items:center;justify-content:center;
+    padding:28px;text-align:center;
+    background:radial-gradient(900px 600px at 50% 0%, #122034 0%, transparent 55%), var(--bg);}
+  #pair.on{display:flex;}
+  #pair img{width:86px;height:86px;border-radius:22px;margin-bottom:18px;box-shadow:0 20px 50px -18px rgba(70,169,255,.5);}
+  #pair h2{font-family:var(--inst);letter-spacing:.04em;}
+
+  #map{position:absolute;inset:0;}
+  .hud{position:absolute;z-index:500;top:12px;inset-inline:12px;display:flex;gap:8px;pointer-events:none;}
+  .pill{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 12px;box-shadow:0 4px 16px #0007;}
+  .pill b{font-size:20px;font-family:var(--inst);} .pill span{display:block;color:var(--sub);font-size:11px;}
+  .empty{color:var(--sub);text-align:center;padding:40px 20px;font-size:15px;line-height:1.7;}
+  .live-dot{width:9px;height:9px;border-radius:50%;background:var(--bad);display:inline-block;margin-inline-end:6px;
+    box-shadow:0 0 9px var(--bad);animation:pulse 1.4s infinite;}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+
+  #camWrap.ctl{touch-action:none;}
+  #camWrap.ctl img{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none;-webkit-touch-callout:none;}
+  .cam{width:100%;border-radius:18px;background:#05070b;aspect-ratio:16/9;object-fit:contain;display:block;
+    border:1px solid var(--line2);box-shadow:0 20px 50px -26px #000, 0 0 0 4px #0b1119;transition:filter .3s;}
+  .cam.stale{filter:grayscale(.8) brightness(.38);}
+  #camWrap{position:relative;}
+  #camStale{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;
+    gap:8px;text-align:center;padding:16px;border-radius:18px;pointer-events:none;}
+  #camStale.on{display:flex;}
+  #camStale .dot{width:12px;height:12px;border-radius:50%;background:#ff5a5f;box-shadow:0 0 14px #ff5a5f;}
+  #camStale .t1{font-weight:700;font-size:17px;color:#fff;}
+  #camStale .t2{font-size:14px;color:#c6d2e2;max-width:260px;}
+
+  /* segmented control */
+  .seg{display:flex;gap:4px;margin-bottom:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px;}
+  .seg button{flex:1;background:transparent;border:0;color:var(--sub);border-radius:10px;
+    padding:10px;font-size:14px;font-weight:600;font-family:var(--heb);cursor:pointer;transition:.15s;}
+  .seg button.on{background:linear-gradient(180deg,#20406a,#17304f);color:#fff;
+    box-shadow:0 4px 14px -6px rgba(70,169,255,.6), 0 0 0 1px rgba(70,169,255,.35) inset;}
+
+  .badge{display:inline-block;background:rgba(52,216,166,.1);color:var(--ok);border:1px solid rgba(52,216,166,.3);
+    border-radius:999px;padding:4px 11px;font-size:12px;font-weight:600;margin-top:8px;}
+
+  /* ---- signature: car direction picker ---- */
+  .cardir{position:relative;width:100%;max-width:290px;margin:6px auto 12px;aspect-ratio:1/1;
+    display:flex;align-items:center;justify-content:center;}
+  .cardir::before{content:"";position:absolute;width:76%;height:76%;border-radius:50%;
+    border:1px dashed rgba(70,169,255,.16);
+    background:radial-gradient(closest-side, rgba(70,169,255,.07), transparent 72%);}
+  .cardir .car{cursor:pointer;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+    width:92px;height:168px;display:flex;align-items:center;justify-content:center;
+    filter:drop-shadow(0 10px 20px rgba(0,0,0,.6));transition:filter .2s;}
+  .cardir .car svg{width:100%;height:100%;}
+  .cardir .car.on{filter:drop-shadow(0 0 16px rgba(70,169,255,.6));}
+  .cardir .pad{position:absolute;background:var(--card);border:1px solid var(--line);color:var(--sub);
+    border-radius:14px;padding:8px 7px;font-size:12.5px;font-weight:600;text-align:center;cursor:pointer;
+    display:flex;flex-direction:column;align-items:center;gap:3px;min-width:70px;font-family:var(--heb);transition:.18s;}
+  .cardir .pad .ic{font-size:16px;line-height:1;}
+  .cardir .pad.on{background:linear-gradient(180deg,#1f3f68,#15294a);color:#fff;border-color:rgba(70,169,255,.6);
+    box-shadow:0 0 22px -4px rgba(70,169,255,.7);}
+  .cardir .pad.on .ic{filter:none;}
+  .cardir .pad.front{top:-2px;left:50%;transform:translateX(-50%);}
+  .cardir .pad.rear{bottom:-2px;left:50%;transform:translateX(-50%);}
+  .cardir .pad.left{left:-2px;top:50%;transform:translateY(-50%);}
+  .cardir .pad.right{right:-2px;top:50%;transform:translateY(-50%);}
+  .camextra{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px;justify-content:center;}
+  .camextra button{flex:1;min-width:120px;background:var(--card);border:1px solid var(--line);color:var(--sub);border-radius:12px;
+    padding:11px 12px;font-size:13.5px;font-weight:600;font-family:var(--heb);cursor:pointer;transition:.15s;}
+  .camextra button.on{background:linear-gradient(180deg,#1f3f68,#15294a);color:#fff;border-color:rgba(70,169,255,.6);
+    box-shadow:0 0 18px -6px rgba(70,169,255,.6);}
+
+[hidden]{display:none!important}
+img.full{aspect-ratio:auto;position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;max-width:none;object-fit:contain;background:#000;z-index:9999;border-radius:0;margin:0}
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <img src="icon-192.png" alt="">
+  <div class="t">AZ Drive</div>
+  <div class="code" id="hdrCode"></div>
+</div>
+
+<main>
+  <!-- CAMERAS + AI -->
+  <section class="view on" id="v-cam">
+    <div class="pad">
+      <div class="card">
+        <h2>📷 מצלמות הרכב</h2>
+        <p class="sub">צפייה חיה במצלמות הרכב. פעיל כשהרכב דלוק, מחובר לאינטרנט, ו"מצלמות והקלטות בטלפון" מופעל באפליקציית הרכב.</p>
+      </div>
+      <div class="cardir" id="camDir"><div class="car" id="carHub" title="כל המצלמות">
+        <svg viewBox="0 0 92 168" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs><linearGradient id="cbody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c3a4f"/><stop offset="1" stop-color="#19222f"/></linearGradient>
+          <linearGradient id="cglass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#37506e"/><stop offset="1" stop-color="#22344b"/></linearGradient></defs>
+          <rect x="1" y="32" width="10" height="28" rx="5" fill="#0c1119"/><rect x="81" y="32" width="10" height="28" rx="5" fill="#0c1119"/>
+          <rect x="1" y="108" width="10" height="28" rx="5" fill="#0c1119"/><rect x="81" y="108" width="10" height="28" rx="5" fill="#0c1119"/>
+          <rect x="10" y="4" width="72" height="160" rx="25" fill="url(#cbody)" stroke="#3a4a60" stroke-width="1"/>
+          <path d="M22 36 Q46 24 70 36 L67 74 Q46 69 25 74 Z" fill="url(#cglass)" opacity=".9"/>
+          <rect x="25" y="82" width="42" height="48" rx="12" fill="#141d29"/>
+          <path d="M25 136 Q46 129 67 136 L65 148 Q46 143 27 148 Z" fill="url(#cglass)" opacity=".75"/>
+          <rect x="18" y="9" width="16" height="6" rx="3" fill="#bfe0ff"/><rect x="58" y="9" width="16" height="6" rx="3" fill="#bfe0ff"/>
+          <rect x="20" y="156" width="52" height="5" rx="2.5" fill="#ff5b60" opacity=".9"/>
+        </svg></div></div>
+      <div class="camextra" id="camExtra"></div>
+      <div id="camWrap"></div>
+      <div id="screenCtl" style="display:none;gap:8px;margin:10px 0;justify-content:center">
+        <button class="btn ghost" style="width:auto;padding:8px 18px" onclick="carKey(4)">‹ חזור</button>
+        <button class="btn ghost" style="width:auto;padding:8px 18px" onclick="carKey(3)">⌂ בית</button>
+        <span class="sub" style="align-self:center">גע או גרור על המסך כדי לשלוט</span>
+      </div>
+      <div style="display:flex;justify-content:center;margin:10px 0">
+        <button class="btn ghost" id="micBtn" style="width:auto;padding:10px 22px" onclick="toggleMic()">🔇 האזנה לרכב: כבויה</button>
+      </div>
+      <p class="sub" id="micMsg" style="text-align:center;margin:0 0 6px"></p>
+      <p class="sub" id="camStatus" style="text-align:center;margin:10px 0"></p>
+      <p class="sub" id="camDiag" style="text-align:center;margin:10px 0;font-size:12px;opacity:.75;direction:ltr"></p>
+      <div class="empty" id="camEmpty">
+        <span class="live-dot"></span>ממתין לשידור מהרכב…<br>
+        ודא שהרכב דלוק ומחובר לאינטרנט, ושהמתג "מצלמות והקלטות בטלפון" מופעל בלשונית רכב.
+      </div>
+    </div>
+  </section>
+
+  <!-- RECORDINGS -->
+  <section class="view" id="v-rec">
+    <div class="pad">
+      <div class="seg">
+        <button class="on" data-rec="drive">🚗 נסיעה</button>
+        <button data-rec="park">🅿️ חנייה</button>
+      </div>
+      <div class="card" id="player" hidden>
+        <h2 id="playTitle"></h2>
+        <img id="playImg" class="cam" alt="" onclick="toggleFull(this)">
+        <video id="playVid" class="cam" controls playsinline hidden></video>
+        <div id="playBar" style="display:flex;align-items:center;gap:10px;margin:10px 0 0;direction:ltr">
+          <button class="btn ghost" id="playPause" onclick="togglePause()" style="width:auto;padding:8px 14px;margin:0">⏸</button>
+          <input type="range" id="playSeek" min="0" max="0" value="0" style="flex:1" oninput="seekTo(this.value)">
+        </div>
+        <p class="sub" id="playMsg" style="text-align:center;margin:10px 0"></p>
+        <p class="sub" id="playHint" style="text-align:center;margin:0 0 10px">זו תצוגה מהירה בלי קול. הקש על התמונה להגדלה. כדי לשמוע, נגן את הסרטון המלא (לא נשמר בטלפון אלא אם תבחר):</p>
+        <button class="btn" id="saveBtn" onclick="saveClip()">🔊 נגן את הסרטון המלא עם קול</button>
+        <p class="sub" id="saveMsg" style="text-align:center;margin:8px 0"></p>
+        <button class="btn ghost" onclick="stopClip()">סגור</button>
+      </div>
+      <div id="recList"></div>
+      <div class="empty" id="recEmpty">אין הקלטות זמינות עדיין.<br>הקלטות נסיעה וחנייה יופיעו כאן כשהרכב מחובר.</div>
+    </div>
+  </section>
+
+  <!-- REMOTE -->
+  <section class="view" id="v-remote">
+    <div class="pad">
+      <div class="seg" id="remoteApps">
+        <button class="on" data-app="tv">📺 טלוויזיה</button>
+        <button data-app="yt">▶️ יוטיוב</button>
+      </div>
+      <p class="sub" id="remoteHint" style="text-align:center;margin-bottom:6px">שלט לטלוויזיה. פתח את Televizo ברכב, ולחץ ערוץ ▲/▼ או חיצים.</p>
+      <div class="remote">
+        <div class="rrow" data-mode="tv">
+          <button class="rkey big accent" onclick="carKey(166)">ערוץ ▲</button>
+          <button class="rkey big accent" onclick="carKey(167)">ערוץ ▼</button>
+        </div>
+        <div class="rrow" data-mode="tv">
+          <button class="rkey accent" onclick="channelList()">📋 רשימת ערוצים</button>
+        </div>
+        <div class="rrow" data-mode="yt" style="display:none">
+          <button class="rkey" onclick="carKey(88)">⏮ הקודם</button>
+          <button class="rkey" onclick="carKey(87)">⏭ הבא</button>
+        </div>
+        <div class="dpad">
+          <button class="rkey sp"></button>
+          <button class="rkey" onclick="carKey(19)">▲</button>
+          <button class="rkey sp"></button>
+          <button class="rkey" onclick="carKey(21)">◀</button>
+          <button class="rkey accent" onclick="carKey(23)">OK</button>
+          <button class="rkey" onclick="carKey(22)">▶</button>
+          <button class="rkey sp"></button>
+          <button class="rkey" onclick="carKey(20)">▼</button>
+          <button class="rkey sp"></button>
+        </div>
+        <div class="rrow">
+          <button class="rkey accent" onclick="carKey(85)">⏯ נגן / השהה</button>
+        </div>
+        <div class="rrow">
+          <button class="rkey" onclick="carKey(25)">🔉 −</button>
+          <button class="rkey" onclick="carKey(24)">🔊 +</button>
+        </div>
+        <div class="rrow">
+          <button class="rkey" onclick="carKey(4)">‹ חזור</button>
+          <button class="rkey" onclick="carKey(3)">⌂ בית</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+  <section class="view" id="v-profiles">
+    <div class="card">
+      <h2>🔐 נעילה ופתיחה</h2>
+      <p style="color:var(--sub);font-size:14px;margin:.3em 0 1em">
+        נעל או פתח את הרכב מהטלפון — גיבוי למקרה שהלכת בלי מפתח או שהנעילה לפי בלוטוס לא תפסה. דורש שהרכב מחובר לאינטרנט.
+      </p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button class="profBtn" id="doorUnlock" onclick="doorCmd('unlock')" style="flex:1;min-width:140px">🔓 פתח רכב</button>
+        <button class="profBtn" id="doorLock" onclick="doorCmd('lock')" style="flex:1;min-width:140px">🔒 נעל רכב</button>
+      </div>
+      <p id="doorStatus" style="color:var(--sub);font-size:14px;margin-top:1em"></p>
+    </div>
+
+    <div class="card">
+      <h2>👤 פרופיל נהג</h2>
+      <p id="profHint" style="color:var(--sub);font-size:14px;margin:.3em 0 1em">בחר פרופיל — הרכב יחיל אותו עכשיו, גם בדרך אליו.</p>
+      <div id="profList"></div>
+      <p id="profStatus" style="color:var(--sub);font-size:14px;margin-top:1em"></p>
+    </div>
+
+    <div class="card">
+      <h2>📱 מסך הרכב</h2>
+      <p style="color:var(--sub);font-size:14px;margin:.3em 0 1em">
+        נעלמו אפליקציות ממסך הרכב? לחיצה אחת מחזירה את הכול. אפשר גם להסתיר את כל האפליקציות ולהחזירן מתי שתרצה.
+      </p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button class="profBtn" id="appsRestore" onclick="appsCmd('show')" style="flex:1;min-width:140px">↩️ החזר הכול למסך</button>
+        <button class="profBtn" id="appsHide" onclick="appsCmd('hide')" style="flex:1;min-width:140px">🙈 הסתר אפליקציות</button>
+      </div>
+      <p id="appsStatus" style="color:var(--sub);font-size:14px;margin-top:1em"></p>
+    </div>
+  </section>
+
+<nav class="tabbar">
+  <button class="on" data-tab="cam"><span class="ic">📷</span>מצלמות</button>
+  <button data-tab="rec"><span class="ic">⏺️</span>הקלטות</button>
+  <button data-tab="remote"><span class="ic">📺</span>שלט</button>
+  <button data-tab="profiles"><span class="ic">👤</span>פרופיל</button>
+</nav>
+
+<!-- PAIRING -->
+<div id="pair">
+  <img src="icon-512.png" alt="">
+  <h2 style="font-size:24px;margin:0 0 6px;">ברוך הבא ל-AZ Drive</h2>
+  <div id="stepLogin">
+    <p class="sub" style="max-width:300px;">התחבר פעם אחת עם חשבון Google. רק החשבון שלך יוכל לצפות ברכב ולשלוט בו.</p>
+    <button class="btn" id="googleBtn" style="max-width:320px;">התחבר עם Google</button>
+    <p class="sub" id="loginErr" style="color:#ff6b6b;max-width:300px;"></p>
+    <p class="sub" style="font-size:12px;margin-top:18px;"><a href="#" id="legacyLink" style="color:inherit">כניסה עם קוד רכב ישן</a></p>
+  </div>
+  <div id="stepCar" style="display:none">
+    <p class="sub" style="max-width:300px;">מחובר כ-<b id="whoami"></b>.<br>ברכב: לשונית רכב → "קשר טלפון חדש", והזן כאן את <b>קוד הקישור</b> שמופיע (או סרוק את ה-QR).</p>
+    <input id="codeInput" maxlength="8" placeholder="קוד קישור" autocapitalize="characters" autocomplete="off">
+    <button class="btn" id="pairBtn" style="max-width:320px;">קשר רכב</button>
+    <p class="sub" id="pairErr" style="color:#ff6b6b;max-width:300px;"></p>
+    <p class="sub" style="font-size:12px;margin-top:14px;"><a href="#" id="logoutLink" style="color:inherit">התנתק</a></p>
+  </div>
+  <div id="stepLegacy" style="display:none">
+    <p class="sub" style="max-width:300px;">הזן את קוד הרכב הישן (5 תווים).</p>
+    <input id="legacyInput" maxlength="14" placeholder="קוד רכב" autocapitalize="characters" autocomplete="off">
+    <button class="btn" id="legacyBtn" style="max-width:320px;">חבר</button>
+  </div>
+  <p class="sub" style="font-size:12px;margin-top:14px;">אפשר להוסיף את האפליקציה הזו למסך הבית: שתף → "הוסף למסך הבית".</p>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+const DB = "https://azrancontrole-default-rtdb.europe-west1.firebasedatabase.app";
+const $ = s => document.querySelector(s);
+const $$ = s => document.querySelectorAll(s);
+
+/* ---------- connection: secure (Google account, /cars/{id}) or legacy (/track/{code}) ---------- */
+const QP = new URLSearchParams(location.search);
+if (QP.get("code")) localStorage.setItem("carCode", QP.get("code").toUpperCase());
+let CODE = "";      // non-empty once a car is connected (used as an "is connected" flag + header label)
+let ROOT = "";      // database path of the connected car
+let TOKEN = "";     // Google sign-in token (secure mode only)
+let USER = null, started = false;
+const u = p => `${DB}${ROOT}/${p}.json${TOKEN ? "?auth=" + TOKEN : ""}`;
+const raw = p => `${DB}/${p}.json${TOKEN ? "?auth=" + TOKEN : ""}`;
+
+// Live streams that survive a token refresh: listeners are kept and re-attached on reopen.
+const STREAMS = [];
+function sse(path){
+  const o = { path, ls: [], onerror: null, es: null,
+    addEventListener(t, f){ this.ls.push([t, f]); if(this.es) this.es.addEventListener(t, f); },
+    open(){ if(this.es) this.es.close(); this.es = new EventSource(u(this.path));
+      this.ls.forEach(([t, f]) => this.es.addEventListener(t, f));
+      this.es.onerror = e => { if(this.onerror) this.onerror(e); }; } };
+  o.open(); STREAMS.push(o); return o;
+}
+
+function showPair(on){ $("#pair").classList.toggle("on", on); }
+function step(id){ ["stepLogin","stepCar","stepLegacy"].forEach(x => $("#"+x).style.display = x===id ? "block" : "none"); }
+function connect(root, label){
+  ROOT = root; CODE = label; $("#hdrCode").textContent = label; showPair(false);
+  if(!started){ started = true; startAll(); }
+}
+
+firebase.initializeApp({ apiKey: "AIzaSyAeT_i7ds4iBJrgRPtY11_3Z2XgNa-U9nA", authDomain: "azrancontrole.firebaseapp.com",
+  projectId: "azrancontrole", databaseURL: DB });
+const auth = firebase.auth();
+
+async function claimCar(code){
+  code = code.toUpperCase().trim();
+  const r = await fetch(raw("pair/" + code));
+  const j = r.ok ? await r.json() : null;
+  if(!j || !j.car) throw new Error("קוד הקישור לא נמצא או שפג תוקפו. צור קוד חדש ברכב.");
+  const w = await fetch(raw(`cars/${j.car}/claims/${USER.uid}`), { method: "PUT", body: JSON.stringify(code) });
+  if(!w.ok) throw new Error("הקישור נדחה (" + w.status + "). צור קוד חדש ברכב ונסה שוב.");
+  localStorage.setItem("carUid", j.car);
+}
+
+auth.onAuthStateChanged(async user => {
+  USER = user;
+  if(user){
+    TOKEN = await user.getIdToken();
+    $("#whoami").textContent = user.email || "";
+    const pc = QP.get("pair");
+    if(pc && !localStorage.getItem("carUid")){ try{ await claimCar(pc); }catch(e){ $("#pairErr").textContent = e.message; } }
+    const car = localStorage.getItem("carUid");
+    if(car) connect("/cars/" + car, "🔒 " + (user.email || "מחובר"));
+    else { showPair(true); step("stepCar"); }
+  } else {
+    TOKEN = "";
+    const legacy = localStorage.getItem("carCode");
+    if(legacy && !QP.get("pair")) connect("/track/" + legacy, "רכב " + legacy);
+    else { showPair(true); step("stepLogin"); }
+  }
+});
+// Google tokens last an hour: refresh and reopen the live streams with the new one.
+setInterval(async () => { if(USER){ try{ TOKEN = await USER.getIdToken(true); STREAMS.forEach(s => s.open()); }catch(e){} } }, 40*60*1000);
+
+$("#googleBtn").onclick = async () => {
+  $("#loginErr").textContent = "";
+  const prov = new firebase.auth.GoogleAuthProvider();
+  try{ await auth.signInWithPopup(prov); }
+  catch(e){
+    if(String(e.code).includes("popup")){ try{ await auth.signInWithRedirect(prov); return; }catch(e2){ e = e2; } }
+    $("#loginErr").textContent = "ההתחברות נכשלה: " + (e.code || e.message);
+  }
+};
+$("#pairBtn").onclick = async () => {
+  const c = $("#codeInput").value.trim(); $("#pairErr").textContent = "";
+  if(c.length < 6){ $("#codeInput").focus(); return; }
+  try{ await claimCar(c); connect("/cars/" + localStorage.getItem("carUid"), "🔒 " + (USER.email || "מחובר")); }
+  catch(e){ $("#pairErr").textContent = e.message; }
+};
+$("#logoutLink").onclick = e => { e.preventDefault(); localStorage.removeItem("carUid"); auth.signOut(); };
+$("#legacyLink").onclick = e => { e.preventDefault(); step("stepLegacy"); };
+$("#legacyBtn").onclick = () => {
+  const c = $("#legacyInput").value.trim().toUpperCase(); if(c.length < 4) return;
+  localStorage.setItem("carCode", c); connect("/track/" + c, "רכב " + c);
+};
+// header chip: tap to switch car / sign out
+$("#hdrCode").onclick = () => { if(confirm("להתנתק מהרכב הזה?")){ localStorage.removeItem("carUid"); localStorage.removeItem("carCode"); if(USER) auth.signOut(); location.href = location.pathname; } };
+
+// tabs
+$$(".tabbar button").forEach(b => b.onclick = () => {
+  $$(".tabbar button").forEach(x => x.classList.remove("on"));
+  $$(".view").forEach(x => x.classList.remove("on"));
+  b.classList.add("on");
+  $("#v-" + b.dataset.tab).classList.add("on");
+  if (b.dataset.tab === "route"){ initMap(); setTimeout(()=>{ if(map) map.invalidateSize(); }, 200); }
+  if (b.dataset.tab === "profiles") loadProfiles();
+});
+
+// ---- Driver profiles: read the car's list, send a pick, wait for the car to confirm ----
+async function loadProfiles(){
+  const box = $("#profList"), hint = $("#profHint"), st = $("#profStatus"); st.textContent = "";
+  box.innerHTML = "טוען…";
+  try{
+    const r = await fetch(u("profiles")); const list = r.ok ? await r.json() : null;
+    if(!Array.isArray(list) || !list.length){ box.innerHTML = ""; hint.textContent = "לא נמצאו פרופילים ברכב. צור פרופיל באפליקציה שברכב."; return; }
+    hint.textContent = "בחר פרופיל — הרכב יחיל אותו עכשיו.";
+    box.innerHTML = "";
+    list.forEach(p => { const b = document.createElement("button"); b.className = "profBtn"; b.textContent = p.name || p.id; b.onclick = () => pickProfile(p.id, p.name); box.appendChild(b); });
+  }catch(e){ box.innerHTML = "שגיאה בטעינה"; }
+}
+async function pickProfile(id, name){
+  const st = $("#profStatus"); st.textContent = "שולח לרכב…";
+  try{
+    await fetch(u("profileResult"), { method:"DELETE" }).catch(()=>{});   // clear any old confirmation
+    await fetch(u("ctl/profile"), { method:"PUT", body: JSON.stringify({ id: id, ts: Date.now() }) });
+    for(let i=0;i<12;i++){
+      await new Promise(r=>setTimeout(r,1000));
+      const r = await fetch(u("profileResult")); const j = r.ok ? await r.json() : null;
+      if(j && j.id === id){ st.textContent = j.ok ? ("✓ הוחל ברכב: " + (j.name||name)) : ("✗ " + (j.msg||"נכשל")); return; }
+    }
+    st.textContent = "נשלח ✓ (אם הרכב כבוי/מנותק — יוחל כשיתחבר).";
+  }catch(e){ st.textContent = "שגיאת רשת"; }
+}
+
+// ---- Car-screen apps: hide all / restore all to the car's home screen ----
+async function appsCmd(action){
+  const st = $("#appsStatus");
+  if(action === "hide" && !confirm("להסתיר את כל האפליקציות ממסך הרכב? אפשר להחזיר הכול בלחיצה אחת מכאן.")) return;
+  st.textContent = action === "hide" ? "מסתיר…" : "מחזיר למסך…";
+  try{
+    await fetch(u("appsResult"), { method:"DELETE" }).catch(()=>{});   // clear any old confirmation
+    const ts = Date.now();
+    await fetch(u("ctl/apps"), { method:"PUT", body: JSON.stringify({ action: action, ts: ts }) });
+    for(let i=0;i<15;i++){
+      await new Promise(r=>setTimeout(r,1000));
+      const r = await fetch(u("appsResult")); const j = r.ok ? await r.json() : null;
+      if(j && j.ts && j.ts !== 0){ st.textContent = j.ok ? ("✓ " + (j.msg || "בוצע")) : ("✗ " + (j.msg || "נכשל")); return; }
+    }
+    st.textContent = "נשלח ✓ (אם הרכב כבוי/מנותק — יבוצע כשיתחבר).";
+  }catch(e){ st.textContent = "שגיאת רשת"; }
+}
+
+// ---- Remote lock / unlock: fallback when the owner has no key and BT didn't catch it ----
+async function doorCmd(action){
+  const st = $("#doorStatus");
+  st.textContent = action === "lock" ? "נועל…" : "פותח…";
+  try{
+    await fetch(u("doorResult"), { method:"DELETE" }).catch(()=>{});   // clear any old confirmation
+    const ts = Date.now();
+    await fetch(u("ctl/door"), { method:"PUT", body: JSON.stringify({ action: action, ts: ts }) });
+    for(let i=0;i<15;i++){
+      await new Promise(r=>setTimeout(r,1000));
+      const r = await fetch(u("doorResult")); const j = r.ok ? await r.json() : null;
+      if(j && j.ts && j.ts !== 0){ st.textContent = j.ok ? ("✓ " + (j.msg || "בוצע")) : ("✗ " + (j.msg || "נכשל")); return; }
+    }
+    st.textContent = "נשלח ✓ (אם הרכב מנותק מהאינטרנט — יבוצע כשיתחבר).";
+  }catch(e){ st.textContent = "שגיאת רשת"; }
+}
+
+// remote: pick which app the remote is tuned to (TV / YouTube)
+$$("#remoteApps button").forEach(b => b.onclick = () => {
+  $$("#remoteApps button").forEach(x => x.classList.remove("on")); b.classList.add("on");
+  const app = b.dataset.app;
+  $$('[data-mode]').forEach(el => { el.style.display = el.dataset.mode === app ? (el.classList.contains("rrow") ? "flex" : "block") : "none"; });
+  $("#remoteHint").textContent = app === "tv"
+    ? "שלט לטלוויזיה. פתח את Televizo ברכב, ולחץ ערוץ ▲/▼ או חיצים."
+    : "שלט ליוטיוב. פתח יוטיוב ברכב, ולחץ הקודם/הבא, נגן/השהה או חיצים ו-OK.";
+});
+
+// recordings segment
+$$("[data-rec]").forEach(b => b.onclick = () => {
+  $$("[data-rec]").forEach(x => x.classList.remove("on")); b.classList.add("on");
+  loadRecordings(b.dataset.rec);
+});
+
+/* ---------- LIVE ROUTE ---------- */
+let map, line, marker, pts = [], firstFix = true, mapInit = false;
+function initMap(){
+  if (mapInit) return; mapInit = true;
+  map = L.map("map", { zoomControl:true, attributionControl:false }).setView([32.08,34.78], 12);
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"&copy; OpenStreetMap"}).addTo(map);
+  line = L.polyline([], { color:"#39b6ff", weight:5 }).addTo(map);
+  loadRoute();
+  setTimeout(()=>{ if(map) map.invalidateSize(); }, 300);
+}
+function addPoint(lat,lng){
+  pts.push([lat,lng]); line.setLatLngs(pts); $("#pts").textContent = pts.length;
+  $("#routeEmpty").style.display = "none"; $("#routeHud").hidden = false;
+  if(!marker) marker = L.circleMarker([lat,lng],{radius:8,color:"#fff",weight:2,fillColor:"#39b6ff",fillOpacity:1}).addTo(map);
+  else marker.setLatLng([lat,lng]);
+  if(firstFix){ map.setView([lat,lng],16); firstFix=false; } else map.panTo([lat,lng],{animate:true});
+}
+async function loadRoute(){
+  if(!CODE) return;
+  try{ const j = await (await fetch(u(`pts`))).json();
+    if(j) Object.keys(j).sort().forEach(k=>{ if(j[k]) addPoint(j[k].lat,j[k].lng); }); }catch(e){}
+  const es = sse(`live`);
+  const on = ev => { try{ const d=JSON.parse(ev.data).data;
+    if(d&&typeof d.lat==="number"){ $("#rstatus").textContent="חי";
+      if(typeof d.spd==="number"&&d.spd>=0)$("#kmh").textContent=d.spd; addPoint(d.lat,d.lng);} }catch(e){} };
+  es.addEventListener("put",on); es.addEventListener("patch",on);
+  es.onerror = () => $("#rstatus").textContent="…";
+}
+
+/* ---------- LIVE CAMERA: the car streams only while this app keeps "watch" fresh ---------- */
+let camSel = localStorage.getItem("camSel") || "", camOn = true, lastFrameAt = 0, pendingReq = null;
+function writeCtl(){
+  if(!CODE) return;
+  const body = { watch: (camOn && !document.hidden) ? Date.now() : 0, sel: camSel };
+  if(pendingReq) body.req = pendingReq;
+  if(pendingDl) body.dl = pendingDl;
+  body.mic = (micOn && camOn && !document.hidden) ? Date.now() : 0;
+  // PATCH (merge) so we never wipe ctl/touch that carCtl writes between heartbeats.
+  fetch(u(`ctl`),{method:"PATCH",body:JSON.stringify(body)}).catch(()=>{});
+}
+/* ---------- LIVE LISTENING: one-second pieces of cabin sound, played back to back ---------- */
+let micOn = false, actx = null, micEs = null, micNext = 0, micSeq = -1, micGot = 0, micWatch = null;
+const MULAW = (()=>{ const t=new Float32Array(256); for(let i=0;i<256;i++){ const u=~i&0xff, sign=u&0x80, exp=(u>>4)&7, man=u&15;
+  let v=((man<<3)+132)<<exp; v-=132; t[i]=(sign?-v:v)/32768; } return t; })();
+function micPiece(d){
+  if(!actx || !d || !d.d || d.s===micSeq) return;
+  micSeq=d.s; micGot=Date.now();
+  const bin=atob(d.d), buf=actx.createBuffer(1, bin.length, d.r||8000), ch=buf.getChannelData(0);
+  for(let i=0;i<bin.length;i++) ch[i]=MULAW[bin.charCodeAt(i)];
+  const src=actx.createBufferSource(); src.buffer=buf; src.connect(actx.destination);
+  const now=actx.currentTime;
+  if(micNext < now+0.05 || micNext > now+4) micNext = now+0.25;   // first piece, or we fell behind / ran ahead
+  src.start(micNext); micNext += buf.duration;
+  $("#micMsg").textContent="";
+}
+function toggleMic(){
+  micOn = !micOn;
+  $("#micBtn").textContent = micOn ? "🔊 האזנה לרכב: פועלת" : "🔇 האזנה לרכב: כבויה";
+  $("#micBtn").classList.toggle("ghost", !micOn);
+  if(micOn){
+    // The sound system may only be started from a tap, which is exactly where we are.
+    try{ actx = actx || new (window.AudioContext||window.webkitAudioContext)(); actx.resume(); }catch(e){}
+    micNext=0; micSeq=-1; micGot=0; $("#micMsg").textContent="מתחבר למיקרופון של הרכב…";
+    if(!micEs){ micEs = sse(`cam/aud`);
+      const on = ev => { try{ micPiece(JSON.parse(ev.data).data); }catch(e){} };
+      micEs.addEventListener("put",on); micEs.addEventListener("patch",on); }
+    clearInterval(micWatch);
+    const t0=Date.now();
+    micWatch = setInterval(()=>{ if(!micOn) return;
+      if(!micGot && Date.now()-t0>12000) $("#micMsg").textContent='לא מתקבל קול. ודא שברכב מופעל "אפשר האזנה חיה מהטלפון" (לשונית רכב).';
+      else if(micGot && Date.now()-micGot>8000) $("#micMsg").textContent="הקול נקטע. ממתין לרכב…"; }, 3000);
+  } else {
+    clearInterval(micWatch); $("#micMsg").textContent="";
+    if(actx) actx.suspend().catch(()=>{});
+  }
+  writeCtl();
+}
+function camDirOf(label,id){
+  const s=((label||"")+" "+(id||"")).toLowerCase();
+  if(/קדמ|front/.test(s))return"front";
+  if(/אחור|rear|back/.test(s))return"rear";
+  if(/שמאל|left/.test(s))return"left";
+  if(/ימין|right/.test(s))return"right";
+  if(/מסך|screen/.test(s))return"screen";
+  return"other";
+}
+const DIRMETA={front:{ic:"\u2B06\uFE0F",t:"קדמית"},rear:{ic:"\u2B07\uFE0F",t:"אחורית"},left:{ic:"\u2B05\uFE0F",t:"שמאל"},right:{ic:"\u27A1\uFE0F",t:"ימין"}};
+function selectCam(id){ camSel=id; localStorage.setItem("camSel",camSel); loadSources(); writeCtl(); syncScreenMode(); $("#camStatus").textContent="מחליף מקור…"; }
+async function loadSources(){
+  try{
+    const list = await (await fetch(u(`cam/list`))).json();
+    const dir=$("#camDir"), extra=$("#camExtra");
+    dir.querySelectorAll(".pad").forEach(p=>p.remove());
+    extra.innerHTML="";
+    const used={}; let allId=null;
+    (list||[]).forEach(c=>{
+      const s2=((c.label||"")+" "+(c.id||"")).toLowerCase();
+      if(/כל המצל|all/.test(s2)) allId=c.id;
+      const d=camDirOf(c.label,c.id), sel=c.id===camSel;
+      if(DIRMETA[d] && !used[d]){
+        used[d]=1;
+        const p=document.createElement("div");
+        p.className="pad "+d+(sel?" on":"");
+        p.innerHTML='<span class="ic">'+DIRMETA[d].ic+'</span>'+(c.label||DIRMETA[d].t);
+        p.onclick=()=>selectCam(c.id);
+        dir.appendChild(p);
+      }else{
+        const b=document.createElement("button");
+        if(sel)b.className="on";
+        b.textContent=(d==="screen"?"\u{1F5A5}\uFE0F ":"")+(c.label||c.id);
+        b.onclick=()=>selectCam(c.id);
+        extra.appendChild(b);
+      }
+    });
+    const hub=$("#carHub");
+    if(hub){
+      hub.classList.toggle("on", allId!=null && camSel===allId);
+      hub.onclick = allId!=null ? (()=>selectCam(allId)) : null;
+      hub.style.cursor = allId!=null ? "pointer" : "default";
+    }
+  }catch(e){}
+}
+/* Plain-words connection check, shown under the picture, so a screenshot tells what is missing. */
+async function camDiag(){
+  const out=[];
+  const get = async (path) => { try{ const r=await fetch(u(`${path}`)); return {s:r.status, j: r.ok ? await r.json() : null}; }catch(e){ return {s:"net", j:null}; } };
+  const info=await get("info"), list=await get("cam/list"), st=await get("cam/status"), fr=await get("cam/frame/t"), hb=await get("cam/hb");
+  let w="?"; try{ const r=await fetch(u(`ctl/ping`),{method:"PUT",body:JSON.stringify(Date.now())}); w=r.status; }catch(e){ w="net"; }
+  out.push(`read ${list.s} · write ${w}`);
+  out.push(`car app ${info.j&&info.j.app||"-"}${info.j&&info.j.appCode?"/"+info.j.appCode:""} · sources ${list.j?list.j.length:0}`);
+  out.push(`last frame ${fr.j? Math.round((Date.now()-fr.j)/1000)+"s ago":"none"} · ${st.j&&st.j.msg||"no status"}`);
+  // Car heartbeat: compare server time to server time, so clock differences don't matter.
+  let now=Date.now(); try{ await fetch(u(`ctl/now`),{method:"PUT",body:'{".sv":"timestamp"}'}); const n=await get("ctl/now"); if(n.j) now=n.j; }catch(e){}
+  out.push(hb.j&&hb.j.t ? `car alive ${Math.max(0,Math.round((now-hb.j.t)/1000))}s ago (${hb.j.what||""})` : "car alive: unknown");
+  $("#camDiag").textContent=out.join("  |  ");
+}
+function syncScreenMode(){ const on = camSel==="screen"; $("#camWrap").classList.toggle("ctl", on); $("#screenCtl").style.display = on ? "flex" : "none"; }
+function carCtl(body){ if(CODE) fetch(u(`ctl/touch`),{method:"PUT",body:JSON.stringify(Object.assign({id:Math.random().toString(36).slice(2)},body))}).catch(()=>{}); }
+function carKey(k){ carCtl({type:"key",key:k}); }
+function channelList(){ carCtl({type:"swipe",fx:0.5,fy:0.22,fx2:0.5,fy2:0.74,ms:260}); }
+// Map a pointer position on the <img> (object-fit:contain) to fractional image coords 0..1.
+function imgFrac(img, clientX, clientY){
+  const r = img.getBoundingClientRect();
+  const nw = img.naturalWidth||r.width, nh = img.naturalHeight||r.height;
+  const scale = Math.min(r.width/nw, r.height/nh);
+  const dw = nw*scale, dh = nh*scale;
+  const ox = r.left + (r.width-dw)/2, oy = r.top + (r.height-dh)/2;
+  const fx = (clientX-ox)/dw, fy = (clientY-oy)/dh;
+  if(fx<0||fx>1||fy<0||fy>1) return null;
+  return {fx:+fx.toFixed(4), fy:+fy.toFixed(4)};
+}
+let downPt=null, downT=0;
+function wireScreenTouch(){
+  const wrap = $("#camWrap");
+  const handler = (down) => (e) => {
+    const img = $("#camImg"); if(!img || camSel!=="screen") return;
+    const pt = e.touches? e.touches[0] : e;
+    const f = imgFrac(img, pt.clientX, pt.clientY); if(!f) return;
+    if(down){ downPt=f; downT=Date.now(); }
+    else if(downPt){
+      const dx=Math.abs(f.fx-downPt.fx), dy=Math.abs(f.fy-downPt.fy);
+      if(dx<0.02 && dy<0.02) carCtl({type:"tap",fx:downPt.fx,fy:downPt.fy});
+      else carCtl({type:"swipe",fx:downPt.fx,fy:downPt.fy,fx2:f.fx,fy2:f.fy,ms:Math.min(600,Math.max(100,Date.now()-downT))});
+      downPt=null;
+    }
+    e.preventDefault();
+  };
+  wrap.addEventListener("pointerdown", e => { if(camSel==="screen"){ try{ wrap.setPointerCapture(e.pointerId); }catch(_){} } handler(true)(e); });
+  wrap.addEventListener("pointerup", handler(false));
+  wrap.addEventListener("pointercancel", () => { downPt=null; });
+  // iOS scrolls the page on a drag unless the touch itself is cancelled.
+  wrap.addEventListener("touchmove", e => { if(camSel==="screen") e.preventDefault(); }, {passive:false});
+  syncScreenMode();
+}
+function startCamera(){
+  if(!CODE) return;
+  loadSources(); camDiag(); wireScreenTouch(); setInterval(()=>{ camDiag(); if(!$("#camDir").querySelector(".pad") && !$("#camExtra").children.length) loadSources(); }, 8000);
+  const es = sse(`cam/frame`);
+  const on = ev => { try{ const d=JSON.parse(ev.data).data;
+    if(d&&d.d){
+      lastFrameAt = Date.now();
+      $("#camEmpty").style.display="none";
+      let img = $("#camImg");
+      if(!img){ img=document.createElement("img"); img.id="camImg"; img.className="cam"; $("#camWrap").appendChild(img); }
+      img.src = "data:image/jpeg;base64," + d.d;
+      img.classList.remove("stale"); const sv=$("#camStale"); if(sv) sv.classList.remove("on");
+    }}catch(e){} };
+  es.addEventListener("put",on); es.addEventListener("patch",on);
+  const st = sse(`cam/status`);
+  const onSt = ev => { try{ const d=JSON.parse(ev.data).data; if(d&&d.msg) $("#camStatus").textContent=d.msg; }catch(e){} };
+  st.addEventListener("put",onSt); st.addEventListener("patch",onSt);
+  writeCtl(); setInterval(writeCtl, 3000);
+  // Stale guard: if no fresh frame for 12s, dim the frozen image and show a clear "not live" overlay,
+  // so an old frame is never mistaken for a live feed.
+  if(!$("#camStale")){ const o=document.createElement("div"); o.id="camStale";
+    o.innerHTML='<div class="dot"></div><div class="t1">אין שידור חי</div><div class="t2">זו תמונה קפואה. ייתכן שהרכב ישן או לא מחובר לאינטרנט.</div>';
+    $("#camWrap").appendChild(o); }
+  setInterval(()=>{
+    const img=$("#camImg"), sv=$("#camStale"); if(!sv) return;
+    const stale = lastFrameAt && Date.now()-lastFrameAt>12000;
+    if(img) img.classList.toggle("stale", !!stale);
+    sv.classList.toggle("on", !!stale);
+    if(stale) $("#camStatus").textContent="אין תמונה חדשה מהרכב (הרכב כבוי או בלי אינטרנט?)";
+  }, 3000);
+}
+
+/* ---------- RECORDINGS: list from the car, played back as one frame per second ---------- */
+let playTimer = null, playPoll = null;
+async function loadRecordings(kind){
+  if(!CODE) return;
+  $("#recList").innerHTML="";
+  try{
+    const j = await (await fetch(u(`rec/${kind}`))).json();
+    const keys = j ? Object.keys(j).sort().reverse() : [];
+    if(!keys.length){ $("#recEmpty").style.display="block"; return; }
+    $("#recEmpty").style.display="none";
+    keys.forEach(k=>{
+      const r=j[k]; const el=document.createElement("div"); el.className="card";
+      const h=document.createElement("h2"); h.textContent=(kind==='drive'?'🚗 ':'🅿️ ')+(r.name||k);
+      const p=document.createElement("p"); p.className="sub"; p.textContent=[r.time,r.size].filter(Boolean).join(" · ");
+      const b=document.createElement("button"); b.className="btn ghost"; b.textContent="נגן";
+      b.onclick=()=>playClip(r.path, h.textContent);
+      el.append(h,p,b); $("#recList").appendChild(el);
+    });
+  }catch(e){ $("#recEmpty").style.display="block"; }
+}
+function toggleFull(img){ img.classList.toggle("full"); }
+let vidUrl=null, playFrames=[], playShown=0, playPaused=false, playTotal=0;
+function togglePause(){ playPaused=!playPaused; $("#playPause").textContent = playPaused ? "▶" : "⏸"; }
+function showFrame(i){ if(playFrames[i]) $("#playImg").src="data:image/jpeg;base64,"+playFrames[i];
+  $("#playSeek").value=i; $("#playMsg").textContent=`שנייה ${i+1}`+(playTotal?` מתוך ${playTotal}`:""); }
+function seekTo(v){ playShown=Math.min(+v, Math.max(0,playFrames.length-1)); showFrame(playShown); }
+let pendingDl = null, curClip = null, savePoll = null;
+function stopSave(){ clearInterval(savePoll); savePoll=null;
+  if(pendingDl){ pendingDl=null; fetch(u(`ctl`),{method:"PATCH",body:JSON.stringify({dl:null})}).catch(()=>{}); }
+  $("#saveBtn").disabled=false; }
+function b64bytes(b){ const bin=atob(b), a=new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) a[i]=bin.charCodeAt(i); return a; }
+/* Save to phone: the car uploads the file in pieces, we stitch them and hand the result to the browser. */
+function saveClip(){
+  if(!curClip || savePoll) return;
+  const id = Math.random().toString(36).slice(2,10), clip = curClip;
+  pendingDl = { id, path: clip.path }; writeCtl();
+  $("#saveBtn").disabled=true; $("#saveMsg").textContent="מבקש את הקובץ מהרכב…";
+  const parts=[]; let busy=false, started=Date.now();
+  savePoll = setInterval(async ()=>{
+    if(busy) return; busy=true;
+    try{
+      const m = await (await fetch(u(`rec/dl`))).json();
+      if(!m || m.id!==id){ if(Date.now()-started>40000){ $("#saveMsg").textContent="הרכב לא הגיב. ודא שהוא דלוק ומחובר."; stopSave(); } return; }
+      if(m.state==="error"){ $("#saveMsg").textContent="שגיאה: "+(m.msg||""); stopSave(); return; }
+      while(parts.length < (m.n||0)){
+        const c = await (await fetch(u(`rec/dlc/${parts.length}`))).json();
+        if(typeof c!=="string") break;
+        parts.push(b64bytes(c));
+      }
+      const mb = m.size ? (m.size/1e6).toFixed(0)+" MB" : "";
+      $("#saveMsg").textContent = m.total ? `מוריד ${Math.round(100*parts.length/m.total)}% · ${mb}` : "הרכב מכין את הקובץ…";
+      if(m.state==="ready" && parts.length>=m.total){
+        const name = "AZDrive-"+clip.title.replace(/[^0-9]+/g,"-").replace(/^-|-$/g,"")+".mp4";
+        const file = new File(parts, name, {type:"video/mp4"});
+        stopSave();
+        // Play the real file: the browser's own player gives the seek bar, volume and full screen.
+        clearInterval(playTimer); clearInterval(playPoll); pendingReq=null;
+        const v=$("#playVid"); if(vidUrl) URL.revokeObjectURL(vidUrl);
+        vidUrl=URL.createObjectURL(file); v.src=vidUrl; v.hidden=false; v.volume=1;
+        $("#playImg").hidden=true; $("#playBar").style.display="none"; $("#playHint").hidden=true; $("#playMsg").textContent="";
+        v.play().catch(()=>{});
+        // Nothing is saved by itself: the clip only plays. Saving is a separate, explicit button.
+        $("#saveMsg").textContent="";
+        const b=document.createElement("button"); b.className="btn ghost"; b.textContent="⬇️ שמור את הסרטון בטלפון";
+        b.onclick=async()=>{
+          if(navigator.canShare && navigator.canShare({files:[file]})){ try{ await navigator.share({files:[file]}); }catch(e){} }
+          else { const a=document.createElement("a"); a.href=vidUrl; a.download=name; document.body.appendChild(a); a.click(); a.remove(); }
+        };
+        $("#saveMsg").append(b);
+      }
+    }catch(e){} finally{ busy=false; }
+  }, 1500);
+}
+function stopClip(){ clearInterval(playTimer); clearInterval(playPoll); pendingReq=null; stopSave(); $("#saveMsg").textContent="";
+  const v=$("#playVid"); v.pause(); v.removeAttribute("src"); v.load(); v.hidden=true; if(vidUrl){ URL.revokeObjectURL(vidUrl); vidUrl=null; }
+  $("#playImg").hidden=false; $("#playBar").style.display="flex"; $("#playHint").hidden=false;
+  $("#playImg").classList.remove("full"); $("#player").hidden=true; }
+function playClip(path, title){
+  stopClip();
+  curClip = { path, title };
+  const id = Math.random().toString(36).slice(2,10);
+  pendingReq = { id, path }; writeCtl();
+  $("#player").hidden=false; $("#playTitle").textContent=title; $("#playImg").removeAttribute("src");
+  $("#playMsg").textContent="מבקש את ההקלטה מהרכב…";
+  playFrames=[]; playShown=0; playTotal=0; playPaused=false; $("#playPause").textContent="⏸";
+  $("#playSeek").max=0; $("#playSeek").value=0;
+  let n=0, state="";
+  playPoll = setInterval(async ()=>{
+    try{
+      const m = await (await fetch(u(`rec/play`))).json();
+      if(!m || m.id!==id) return;
+      state=m.state; n=m.n||0; playTotal=m.total||0;
+      if(state==="error"){ $("#playMsg").textContent="שגיאה: "+(m.msg||""); clearInterval(playPoll); return; }
+      for(let i=playFrames.length;i<n;i++){
+        const f = await (await fetch(u(`rec/playf/${i}`))).json();
+        playFrames.push(f||"");
+        $("#playSeek").max=Math.max(0,playFrames.length-1);
+      }
+      if(state==="ready" && playFrames.length>=playTotal) clearInterval(playPoll);
+    }catch(e){}
+  }, 1500);
+  playTimer = setInterval(()=>{
+    if(playPaused) return;
+    if(playShown<playFrames.length){ showFrame(playShown); playShown++;
+      if(state!=="ready") $("#playMsg").textContent+=" · טוען…"; }
+    else if(state==="ready" && playTotal && playShown>=playTotal){ playShown=0; }
+  }, 500);
+}
+
+$$(".tabbar button").forEach(b => b.addEventListener("click", () => { camOn = b.dataset.tab === "cam"; writeCtl(); }));
+
+function startAll(){
+  startCamera();
+  loadRecordings("drive");
+  // route starts when its tab is opened (map needs a visible container)
+}
+
+// service worker (installability + offline shell)
+if("serviceWorker" in navigator){ navigator.serviceWorker.register("sw.js").catch(()=>{}); }
+</script>
+</body>
+</html>

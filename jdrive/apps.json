@@ -1,0 +1,126 @@
+{
+  "apps": [
+    {
+      "name": "Pilot Store",
+      "package": "com.aurora.store",
+      "versionCode": 77,
+      "version": "4.8.5",
+      "url": "https://raw.githubusercontent.com/guyazran95-del/jdrive-installer/main/Aurora-Store-4.8.5.apk",
+      "description": "חנות האפליקציות של Pilot — התקנת אפליקציות ועדכונים.",
+      "icon": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/store/icons/com.aurora.store.png",
+      "recommended": true
+    },
+    {
+      "name": "Waze",
+      "package": "com.waze",
+      "versionCode": 1030760,
+      "version": "5.28.5.0-pilot1",
+      "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/store/Waze-5.28.5.0-pilot1.apk",
+      "description": "ניווט Waze מותאם לג׳אקו/צ׳רי (טקסט מוגדל ותיקון מסך כחול של Android Auto — יש להסיר Waze קודם לפני ההתקנה)",
+      "icon": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/store/icons/com.waze.png",
+      "recommended": true
+    },
+    {
+      "name": "Gboard",
+      "package": "com.google.android.inputmethod.latin",
+      "versionCode": 176050037,
+      "version": "18.5.10",
+      "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/store/Gboard-18.5.10.apk",
+      "description": "מקלדת Google — הקלדה בעברית, הקלדה קולית והחלקה.",
+      "icon": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/store/icons/com.google.android.inputmethod.latin.png",
+      "recommended": true
+    },
+    {
+      "name": "Google",
+      "package": "com.google.android.googlequicksearchbox",
+      "versionCode": 301657238,
+      "version": "16.50.55",
+      "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/store/Google-16.50.55.apk",
+      "description": "אפליקציית Google — חיפוש ועוזר קולי.",
+      "icon": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/store/icons/com.google.android.googlequicksearchbox.png",
+      "recommended": true
+    },
+    {
+      "name": "Telegram",
+      "package": "org.telegram.messenger.web",
+      "versionCode": 63419,
+      "version": "12.2.10",
+      "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/store/Telegram-12.2.10.apk",
+      "description": "אפליקציית המסרים טלגרם.",
+      "icon": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/store/icons/org.telegram.messenger.web.png"
+    },
+    {
+      "name": "NewPipe",
+      "package": "org.schabi.newpipe",
+      "versionCode": 1017,
+      "version": "0.29.3",
+      "url": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/store/NewPipe-0.29.3.apk",
+      "description": "נגן וידאו ומוזיקה קוד-פתוח.",
+      "icon": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/store/icons/org.schabi.newpipe.png"
+    },
+    {
+      "name": "XEQ Equalizer",
+      "package": "com.frack.xeq",
+      "versionCode": 201,
+      "version": "25.16.0",
+      "url": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/store/XEQ-Equalizer-25.16.0.apk",
+      "description": "אקולייזר לשיפור איכות הסאונד ברכב.",
+      "icon": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/store/icons/com.frack.xeq.png"
+    },
+    {
+      "name": "Televizo",
+      "package": "com.ottplay.ottplay",
+      "versionCode": 350,
+      "version": "1.9.4.0",
+      "url": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/store/Televizo-1.9.4.0.apk",
+      "description": "נגן IPTV — מנגן רשימות ערוצים (M3U) שהמשתמש מספק.",
+      "icon": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/store/icons/com.ottplay.ottplay.png"
+    },
+    {
+      "name": "microG Services",
+      "package": "app.revanced.android.gms",
+      "versionCode": 250932006,
+      "version": "0.3.13.3.250932",
+      "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/store/microG-Services-0.3.13.3.250932.apk",
+      "description": "מימוש קוד-פתוח של שירותי Google Play — מאפשר התחברות לחשבון Google באפליקציות שתומכות ב-microG. (קובץ גדול בחלקים.)",
+      "icon": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/store/icons/app.revanced.android.gms.png"
+    },
+    {
+      "name": "Pilot",
+      "package": "com.azran.jdrive",
+      "versionCode": 43,
+      "version": "0.9.19",
+      "url": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/JDrive-0.9.19.apk",
+      "description": "Pilot 0.9.19 — בורר אפליקציות ללוח המחוונים שזוכר את הבחירה, הקרנה יציבה ללוח, אווטארים חדשים לנהגים, Pilot Store, ועיצוב בהיר.",
+      "icon": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/store/icons/com.azran.jdrive.png",
+      "recommended": true
+    },
+    {
+      "name": "YouTube ReVanced",
+      "package": "app.revanced.android.youtube",
+      "versionCode": 1561068412,
+      "version": "ReVanced",
+      "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/store/default.apk",
+      "description": "יוטיוב ReVanced — גרסה מתוקנת ללא פרסומות עם תוספות. מותאם לרכב.",
+      "icon": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/store/icons/app.revanced.android.youtube.png"
+    },
+    {
+      "name": "MediaBox HD",
+      "package": "com.box.iceage.plus",
+      "versionCode": 1076,
+      "version": "1.0.76",
+      "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/store/MediaBox-HD-1.0.76.apk",
+      "description": "צפייה בסרטים וסדרות.",
+      "icon": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/store/mediabox.png"
+    },
+    {
+      "name": "Firefox",
+      "package": "org.mozilla.firefox",
+      "versionCode": 2016200154,
+      "version": "162.0",
+      "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/store/Firefox-162.0-arm64.apk",
+      "description": "דפדפן Firefox — גלישה באינטרנט ברכב.",
+      "icon": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/store/icons/org.mozilla.firefox.png"
+    }
+  ]
+}
