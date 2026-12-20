@@ -77,12 +77,12 @@
       "icon": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/store/icons/com.ottplay.ottplay.png"
     },
     {
-      "name": "microG Services",
+      "name": "MicroG RE",
       "package": "app.revanced.android.gms",
-      "versionCode": 250932006,
-      "version": "0.3.13.3.250932",
-      "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/store/microG-Services-0.3.13.3.250932.apk",
-      "description": "מימוש קוד-פתוח של שירותי Google Play — מאפשר התחברות לחשבון Google באפליקציות שתומכות ב-microG. (קובץ גדול בחלקים.)",
+      "versionCode": 255070343,
+      "version": "7.6.2",
+      "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/store/MicroG-RE-7.6.2.apk",
+      "description": "שירותי MicroG RE — נדרש עבור YouTube Morphe / ReVanced (יש להסיר microG ישן לפני ההתקנה)",
       "icon": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/store/icons/app.revanced.android.gms.png"
     },
     {
