@@ -88,10 +88,10 @@
     {
       "name": "Pilot",
       "package": "com.azran.jdrive",
-      "versionCode": 43,
-      "version": "0.9.19",
-      "url": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/JDrive-0.9.19.apk",
-      "description": "Pilot 0.9.19 — בורר אפליקציות ללוח המחוונים שזוכר את הבחירה, הקרנה יציבה ללוח, אווטארים חדשים לנהגים, Pilot Store, ועיצוב בהיר.",
+      "versionCode": 46,
+      "version": "0.9.22",
+      "url": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/JDrive-0.9.22.apk",
+      "description": "Pilot 0.9.22 — פיצול מסך וחלון צף משופרים, ביטול ריצודים, פריסה מותאמת לג׳אקו 5, פרופיל נהג והקרנה נוחה ללוח המחוונים, ותיקוני מצלמות וגג.",
       "icon": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/store/icons/com.azran.jdrive.png",
       "recommended": true
     },
