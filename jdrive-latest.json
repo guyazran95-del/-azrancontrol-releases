@@ -1,6 +1,6 @@
 {
-  "version": "0.9.22",
-  "versionCode": 46,
-  "url": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/JDrive-0.9.22.apk",
-  "notes": "JDrive auto build (GitHub Actions)"
+  "version": "0.9.23",
+  "versionCode": 47,
+  "url": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/JDrive-0.9.23.apk",
+  "notes": "תיקון פיצול מסך וחלון צף לכל הדגמים, תיקון פתיחת גג נפתח ווילון, שידור מצלמות בשליטה מרחוק (:8099), שיפור זיכרון כיסא ולוח מחוונים ותיקון הבהוב אייקונים בחנות."
 }

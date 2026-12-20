@@ -88,10 +88,10 @@
     {
       "name": "Pilot",
       "package": "com.azran.jdrive",
-      "versionCode": 46,
-      "version": "0.9.22",
-      "url": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/JDrive-0.9.22.apk",
-      "description": "Pilot 0.9.22 — פיצול מסך וחלון צף משופרים, ביטול ריצודים, פריסה מותאמת לג׳אקו 5, פרופיל נהג והקרנה נוחה ללוח המחוונים, ותיקוני מצלמות וגג.",
+      "versionCode": 47,
+      "version": "0.9.23",
+      "url": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/JDrive-0.9.23.apk",
+      "description": "Pilot 0.9.23 — תיקון פיצול מסך וחלון צף לכל הדגמים, תיקון פתיחת גג נפתח ווילון, שידור מצלמות בשליטה מרחוק (:8099), שיפור זיכרון כיסא ולוח מחוונים ותיקון הבהוב אייקונים בחנות.",
       "icon": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/store/icons/com.azran.jdrive.png",
       "recommended": true
     },
