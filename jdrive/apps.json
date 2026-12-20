@@ -88,10 +88,10 @@
     {
       "name": "Pilot",
       "package": "com.azran.jdrive",
-      "versionCode": 47,
-      "version": "0.9.23",
-      "url": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/JDrive-0.9.23.apk",
-      "description": "Pilot 0.9.23 — תיקון פיצול מסך וחלון צף לכל הדגמים, תיקון פתיחת גג נפתח ווילון, שידור מצלמות בשליטה מרחוק (:8099), שיפור זיכרון כיסא ולוח מחוונים ותיקון הבהוב אייקונים בחנות.",
+      "versionCode": 48,
+      "version": "0.9.24",
+      "url": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/JDrive-0.9.24.apk",
+      "description": "Pilot 0.9.24 — הגנת מצלמת רוורס ו-360 מקורית, שלט Pilot לטלפון (:8099), תיקון מסך מפוצל 1/3 ו-2/3, כפתור קיצורים צף, ושמירת סיסמאות Wi-Fi.",
       "icon": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/store/icons/com.azran.jdrive.png",
       "recommended": true
     },
