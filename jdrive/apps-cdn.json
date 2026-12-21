@@ -88,10 +88,10 @@
     {
       "name": "Pilot",
       "package": "com.azran.jdrive",
-      "versionCode": 61,
-      "version": "0.9.37",
-      "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.37/JDrive-0.9.37.apk",
-      "description": "פיילוט 0.9.37 — תיקון סריקת וחיבור Wi-Fi (קליטת נקודות חמות של אייפון/אנדרואיד עם עברית/גרש ו-WPA2/WPA3, ניקוי הגדרות ישנות, רשת ידנית וכפתור הגדרות Wi-Fi של המערכת). תיקון הודעות קופצות מהוואטסאפ, עם כפתור בדיקה וסטטוס הרשאות בהגדרות.",
+      "versionCode": 62,
+      "version": "0.9.38",
+      "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.38/JDrive-0.9.38.apk",
+      "description": "פיילוט 0.9.38 — זיהוי אוטומטי של צבע מצלמות (UYVY/YUYV) ישירות מהפריים החי ובורר ידני. סידור מסך מצלמות ו-DVR במסך אנכי לרוחב מלא. ייצוב מסך ה-Wi-Fi, תיקון סריקה וחיבור לנקודות חמות, רשת ידנית וכפתור הגדרות Wi-Fi. תיקון הודעות קופצות מהוואטסאפ, עם כפתור בדיקה וסטטוס הרשאות.",
       "icon": "https://cdn.jsdelivr.net/gh/guyazran95-del/-azrancontrol-releases@main/store/icons/com.azran.jdrive.png",
       "recommended": true
     },
