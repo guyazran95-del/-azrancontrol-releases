@@ -1,6 +1,8 @@
 {
-  "version": "0.9.39",
-  "versionCode": 63,
-  "url": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/JDrive-0.9.39.apk",
-  "notes": "JDrive auto build (GitHub Actions)"
+  "version": "0.9.40",
+  "versionCode": 64,
+  "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.40/JDrive-0.9.40.apk",
+  "sha256": "48ae1ba59fb74393d65a2f60f2527d59649bc1a1383862f7657b324555a0dc52",
+  "size": 18526009,
+  "notes": "הסרת חסימת לחיצה על כפתור ההתקנה (הסתרה אוטומטית של מחוות הקצה והבועה הצפה בזמן חלון התקנה/הרשאות) והפעלת אישור התקנה אוטומטי כברירת מחדל."
 }

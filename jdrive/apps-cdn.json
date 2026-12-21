@@ -88,10 +88,10 @@
     {
       "name": "Pilot",
       "package": "com.azran.jdrive",
-      "versionCode": 63,
-      "version": "0.9.39",
-      "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.39/JDrive-0.9.39.apk",
-      "description": "פיילוט 0.9.39 — מצלמות חלקות בציור Native ישיר (גם בזמן הקלטה), זיהוי צבע מדויק לפי פורמט, ותיקון ריצוד וחיבור Wi-Fi.",
+      "versionCode": 64,
+      "version": "0.9.40",
+      "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.40/JDrive-0.9.40.apk",
+      "description": "פיילוט 0.9.40 — ביטול חסימת כפתור ההתקנה (הסתרת שכבות אוטומטית) ואישור התקנה אוטומטי פעיל כברירת מחדל.",
       "icon": "https://cdn.jsdelivr.net/gh/guyazran95-del/-azrancontrol-releases@main/store/icons/com.azran.jdrive.png",
       "recommended": true
     },
