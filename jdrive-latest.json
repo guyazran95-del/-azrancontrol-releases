@@ -1,8 +1,6 @@
 {
   "version": "0.9.43",
   "versionCode": 67,
-  "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.43/JDrive-0.9.43.apk",
-  "sha256": "dc4c4aa7408c67b45fe91c60740da3f7be958297aca4b8f7b76fa5358e5afd9f",
-  "size": 18558777,
-  "notes": "תיקון מלא של ה-Wi-Fi וחיבור אוטומטי (כמו Cockpit: שמירת רשתות בלי מחיקה/ניתוק באמצע חיבור, כיבוי נקודה חמה לפני הדלקת Wi-Fi ושחזור רשתות שנחסמו), כולל תיקון תקיעת המצלמות, עדכונים ישירים מ-GitHub ואישור התקנה אוטומטי."
+  "url": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/JDrive-0.9.43.apk",
+  "notes": "JDrive auto build (GitHub Actions)"
 }
