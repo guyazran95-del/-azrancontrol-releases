@@ -1,8 +1,6 @@
 {
   "version": "0.9.46",
   "versionCode": 70,
-  "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.46/JDrive-0.9.46.apk",
-  "sha256": "4a6587d6a53b23a9244fb6d7996ec99ef92028d58a97be9fe3cd6a407f46a40f",
-  "size": 18624313,
-  "notes": "מסוף Shell מובנה בתוך Pilot (שורה ראשונה בהגדרות, בלי סיסמה) דרך ADB מקומי / Shizuku / Shell, עם קיצורים, היסטוריה והתאמה למסך הרחב. טיפ מובנה בחיבור Wi-Fi לאייפון (הגדלת תאימות) כשהחיבור נכשל."
+  "url": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/JDrive-0.9.46.apk",
+  "notes": "JDrive auto build (GitHub Actions)"
 }
