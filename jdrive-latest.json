@@ -1,6 +1,8 @@
 {
-  "version": "0.9.38",
-  "versionCode": 62,
-  "url": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/JDrive-0.9.38.apk",
-  "notes": "JDrive auto build (GitHub Actions)"
+  "version": "0.9.39",
+  "versionCode": 63,
+  "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.39/JDrive-0.9.39.apk",
+  "sha256": "06c92085bc6f0f92dc744fba8d5475bba305a1c9c6ed3d9805468b689a0d3c5e",
+  "size": 18526009,
+  "notes": "מצלמות חלקות בציור Native ישיר (גם בזמן הקלטה), זיהוי צבע מדויק לפי פורמט, ותיקון ריצוד וחיבור Wi-Fi."
 }

@@ -88,10 +88,10 @@
     {
       "name": "Pilot",
       "package": "com.azran.jdrive",
-      "versionCode": 62,
-      "version": "0.9.38",
-      "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.38/JDrive-0.9.38.apk",
-      "description": "פיילוט 0.9.38 — זיהוי אוטומטי של צבע מצלמות (UYVY/YUYV) ישירות מהפריים החי ובורר ידני. סידור מסך מצלמות ו-DVR במסך אנכי לרוחב מלא. ייצוב מסך ה-Wi-Fi, תיקון סריקה וחיבור לנקודות חמות, רשת ידנית וכפתור הגדרות Wi-Fi. תיקון הודעות קופצות מהוואטסאפ, עם כפתור בדיקה וסטטוס הרשאות.",
+      "versionCode": 63,
+      "version": "0.9.39",
+      "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.39/JDrive-0.9.39.apk",
+      "description": "פיילוט 0.9.39 — מצלמות חלקות בציור Native ישיר (גם בזמן הקלטה), זיהוי צבע מדויק לפי פורמט, ותיקון ריצוד וחיבור Wi-Fi.",
       "icon": "https://cdn.jsdelivr.net/gh/guyazran95-del/-azrancontrol-releases@main/store/icons/com.azran.jdrive.png",
       "recommended": true
     },
