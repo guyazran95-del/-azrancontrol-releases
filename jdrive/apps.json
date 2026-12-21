@@ -88,10 +88,10 @@
     {
       "name": "Pilot",
       "package": "com.azran.jdrive",
-      "versionCode": 58,
-      "version": "0.9.34",
-      "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.34/JDrive-0.9.34.apk",
-      "description": "פיילוט 0.9.34 — תיקון מסכי תנאי שימוש והפעלה למסכים רחבים ונמוכים (אומודה 9) — כפתור האישור וכפתורי המותגים תמיד גלויים. ביטול מסך מלא של המקלדת בהקלדה כך שהמקלדת לא מסתירה את כל המסך.",
+      "versionCode": 59,
+      "version": "0.9.35",
+      "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.35/JDrive-0.9.35.apk",
+      "description": "פיילוט 0.9.35 — חיבור מחוות חלון צף לפעולת החלון הצף הפעילה (והסרת התווית \"בקרוב\").",
       "icon": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/store/icons/com.azran.jdrive.png",
       "recommended": true
     },

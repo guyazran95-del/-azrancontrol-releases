@@ -1,6 +1,8 @@
 {
-  "version": "0.9.34",
-  "versionCode": 58,
-  "url": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/JDrive-0.9.34.apk",
-  "notes": "JDrive auto build (GitHub Actions)"
+  "version": "0.9.35",
+  "versionCode": 59,
+  "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.35/JDrive-0.9.35.apk",
+  "sha256": "ab2b3cea04e2b23f5ffbb915a5e281b6c90ebe088917494bee6afe191f9ff7b9",
+  "size": 18468665,
+  "notes": "חיבור מחוות חלון צף לפעולת החלון הצף הפעילה (והסרת התווית \"בקרוב\")."
 }
