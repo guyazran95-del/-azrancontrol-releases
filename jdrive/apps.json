@@ -88,10 +88,10 @@
     {
       "name": "Pilot",
       "package": "com.azran.jdrive",
-      "versionCode": 52,
-      "version": "0.9.28",
-      "url": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/JDrive-0.9.28.apk",
-      "description": "פיילוט 0.9.28 — ממשק טלפון :8099 חדש ומעוצב, מצלמות 360° עם מבט-על שקוף, ובחירת דגם רכב (ג׳אקו 7/5/8, טיגו 8/7/4)",
+      "versionCode": 53,
+      "version": "0.9.29",
+      "url": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/JDrive-0.9.29.apk",
+      "description": "פיילוט 0.9.29 — תיקון דחוף: גלילה תקינה במסך תנאי השימוש במצב אנכי, אישור מיידי ללא חסימת 98%, ובדיקת עדכון אוטומטית בהפעלה",
       "icon": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/store/icons/com.azran.jdrive.png",
       "recommended": true
     },

@@ -1,6 +1,8 @@
 {
-  "version": "0.9.28",
-  "versionCode": 52,
-  "url": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/JDrive-0.9.28.apk",
-  "notes": "JDrive auto build (GitHub Actions)"
+  "version": "0.9.29",
+  "versionCode": 53,
+  "url": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/JDrive-0.9.29.apk",
+  "sha256": "2f831b313c1c7523d11b20b83a76ac920cd450a24eaa32aa88dda2977e666401",
+  "size": 18448185,
+  "notes": "תיקון דחוף: גלילה תקינה במסך תנאי השימוש במצב אנכי, אישור מיידי ללא חסימת 98%, ובדיקת עדכון אוטומטית בהפעלה"
 }
