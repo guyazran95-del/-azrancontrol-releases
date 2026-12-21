@@ -88,10 +88,10 @@
     {
       "name": "Pilot",
       "package": "com.azran.jdrive",
-      "versionCode": 60,
-      "version": "0.9.36",
-      "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.36/JDrive-0.9.36.apk",
-      "description": "פיילוט 0.9.36 — תיקון הודעות קופצות מהוואטסאפ (חילוץ טקסט ההודעה לפני סינון, אחידות הגדרות ההפעלה, וגיבוי דרך שירות הנגישות). הוספת סטטוס הרשאות וכפתור בדיקה בהגדרות ההודעות הקופצות.",
+      "versionCode": 61,
+      "version": "0.9.37",
+      "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.37/JDrive-0.9.37.apk",
+      "description": "פיילוט 0.9.37 — תיקון סריקת וחיבור Wi-Fi (קליטת נקודות חמות של אייפון/אנדרואיד עם עברית/גרש ו-WPA2/WPA3, ניקוי הגדרות ישנות, רשת ידנית וכפתור הגדרות Wi-Fi של המערכת). תיקון הודעות קופצות מהוואטסאפ, עם כפתור בדיקה וסטטוס הרשאות בהגדרות.",
       "icon": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/store/icons/com.azran.jdrive.png",
       "recommended": true
     },

@@ -1,8 +1,8 @@
 {
-  "version": "0.9.36",
-  "versionCode": 60,
-  "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.36/JDrive-0.9.36.apk",
-  "sha256": "0e7f015d83d20c29cb548432d2ba93865d72492798d2f7c2ed35c70af9b76f47",
+  "version": "0.9.37",
+  "versionCode": 61,
+  "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.37/JDrive-0.9.37.apk",
+  "sha256": "f1f24c113a0181dbebdca3978f3e00f0cf0ca59dd419eca7f8bd2e8bbd70b940",
   "size": 18485049,
-  "notes": "תיקון הודעות קופצות מהוואטסאפ (חילוץ טקסט ההודעה לפני סינון, אחידות הגדרות ההפעלה, וגיבוי דרך שירות הנגישות). הוספת סטטוס הרשאות וכפתור בדיקה בהגדרות ההודעות הקופצות."
+  "notes": "תיקון סריקת וחיבור Wi-Fi (קליטת נקודות חמות של אייפון/אנדרואיד עם עברית/גרש ו-WPA2/WPA3, ניקוי הגדרות ישנות, רשת ידנית וכפתור הגדרות Wi-Fi של המערכת). תיקון הודעות קופצות מהוואטסאפ, עם כפתור בדיקה וסטטוס הרשאות בהגדרות."
 }
