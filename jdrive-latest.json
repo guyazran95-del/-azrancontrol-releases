@@ -2,7 +2,5 @@
   "version": "0.9.28",
   "versionCode": 52,
   "url": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/JDrive-0.9.28.apk",
-  "sha256": "d81e405f1a888e4ae5cf6c1c351a5fc7a82428a3dd2dac1f55d9120f4cb433b1",
-  "size": 18431801,
-  "notes": "ממשק טלפון :8099 חדש ומעוצב, מצלמות 360° עם מבט-על שקוף, ובחירת דגם רכב (ג׳אקו 7/5/8, טיגו 8/7/4)"
+  "notes": "JDrive auto build (GitHub Actions)"
 }
