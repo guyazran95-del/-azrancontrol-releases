@@ -88,10 +88,10 @@
     {
       "name": "Pilot",
       "package": "com.azran.jdrive",
-      "versionCode": 53,
-      "version": "0.9.29",
-      "url": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/JDrive-0.9.29.apk",
-      "description": "פיילוט 0.9.29 — תיקון דחוף: גלילה תקינה במסך תנאי השימוש במצב אנכי, אישור מיידי ללא חסימת 98%, ובדיקת עדכון אוטומטית בהפעלה",
+      "versionCode": 54,
+      "version": "0.9.30",
+      "url": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/JDrive-0.9.30.apk",
+      "description": "פיילוט 0.9.30 — זיהוי ושמירת USB אמיתית (בלי נפילה שקטה לזיכרון הפנימי), הפחתת עומס הדיסק והמעבד למניעת תקיעת מסך בהקלטה, ותיקון סנכרון מעלות המזגן באפליקציה לטלפון.",
       "icon": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/store/icons/com.azran.jdrive.png",
       "recommended": true
     },

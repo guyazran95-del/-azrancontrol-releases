@@ -1,6 +1,8 @@
 {
-  "version": "0.9.29",
-  "versionCode": 53,
-  "url": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/JDrive-0.9.29.apk",
-  "notes": "JDrive auto build (GitHub Actions)"
+  "version": "0.9.30",
+  "versionCode": 54,
+  "url": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/JDrive-0.9.30.apk",
+  "sha256": "eeb7761978cbcfab8e8b5a1e54e6656db4627a2d781a9a8a689f37a0a9c9f677",
+  "size": 18452281,
+  "notes": "זיהוי ושמירת USB אמיתית (בלי נפילה שקטה לזיכרון הפנימי), הפחתת עומס הדיסק והמעבד למניעת תקיעת מסך בהקלטה, ותיקון סנכרון מעלות המזגן באפליקציה לטלפון."
 }
