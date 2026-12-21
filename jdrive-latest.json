@@ -1,8 +1,6 @@
 {
   "version": "0.9.41",
   "versionCode": 65,
-  "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.41/JDrive-0.9.41.apk",
-  "sha256": "1d51c48bc74b7a56a8067646336819d00054a8c2ef6b8c9870c4be6b22b4191e",
-  "size": 18526009,
-  "notes": "תיקון קבלת עדכונים בחנות — משיכה ישירה מ-GitHub Raw קודם (בלי עיכוב של jsDelivr), בנוסף לביטול חסימת כפתור ההתקנה ואישור התקנה אוטומטי."
+  "url": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/JDrive-0.9.41.apk",
+  "notes": "JDrive auto build (GitHub Actions)"
 }
