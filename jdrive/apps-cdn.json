@@ -88,10 +88,10 @@
     {
       "name": "Pilot",
       "package": "com.azran.jdrive",
-      "versionCode": 69,
-      "version": "0.9.45",
-      "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.45/JDrive-0.9.45.apk",
-      "description": "פיילוט 0.9.45 — מצלמות נקיות בלי שלג צבעוני, צבעים תקינים בטלפון, תצוגת 360° מלאה, שליטה ברכב והקלטות DVR.",
+      "versionCode": 70,
+      "version": "0.9.46",
+      "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.46/JDrive-0.9.46.apk",
+      "description": "פיילוט 0.9.46 — מסוף Shell מובנה בהגדרות, וטיפ לחיבור Wi-Fi לאייפון כשהחיבור נכשל.",
       "icon": "https://cdn.jsdelivr.net/gh/guyazran95-del/-azrancontrol-releases@main/store/icons/com.azran.jdrive.png",
       "recommended": true
     },
