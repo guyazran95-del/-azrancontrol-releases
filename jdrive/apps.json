@@ -88,10 +88,10 @@
     {
       "name": "Pilot",
       "package": "com.azran.jdrive",
-      "versionCode": 70,
-      "version": "0.9.46",
-      "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.46/JDrive-0.9.46.apk",
-      "description": "פיילוט 0.9.46 — מסוף Shell מובנה בהגדרות, וטיפ לחיבור Wi-Fi לאייפון כשהחיבור נכשל.",
+      "versionCode": 71,
+      "version": "0.9.47",
+      "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.47/JDrive-0.9.47.apk",
+      "description": "פיילוט 0.9.47 — ייצוב מצלמות (רוורס, דיסק און קי, מיפוי אחורית/ימין) ושדרוג מלא לעדכונים אוטומטיים באוויר (OTA)",
       "icon": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/store/icons/com.azran.jdrive.png",
       "recommended": true
     },

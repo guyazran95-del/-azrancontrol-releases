@@ -1,6 +1,9 @@
 {
-  "version": "0.9.46",
-  "versionCode": 70,
-  "url": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/JDrive-0.9.46.apk",
-  "notes": "JDrive auto build (GitHub Actions)"
+  "version": "0.9.47",
+  "versionCode": 71,
+  "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.47/JDrive-0.9.47.apk",
+  "sha256": "1861bae1fb2ce4d868b74193e39aab586cdaf7e4c8b857967e7c24f9bfeb743d",
+  "size": 18657081,
+  "notes": "ייצוב מצלמות (רוורס, דיסק און קי, מיפוי אחורית/ימין) ושדרוג מלא לעדכונים אוטומטיים באוויר (OTA)",
+  "changelog": "ייצוב מצלמות (רוורס, דיסק און קי, מיפוי אחורית/ימין) ושדרוג מלא לעדכונים אוטומטיים באוויר (OTA)"
 }
