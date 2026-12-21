@@ -1,6 +1,8 @@
 {
-  "version": "0.9.44",
-  "versionCode": 68,
-  "url": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/JDrive-0.9.44.apk",
-  "notes": "JDrive auto build (GitHub Actions)"
+  "version": "0.9.45",
+  "versionCode": 69,
+  "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.45/JDrive-0.9.45.apk",
+  "sha256": "85f331f4e9b6a0337785ac13797790bd97255a38a938d91dbd7fd711194f0c85",
+  "size": 18591545,
+  "notes": "תיקון קריטי במצלמות הרכב: סשן HAB יחיד ונקי (ללא שלג צבעוני וללא התנגשות עם הרכב). תיקון צבעים ב-Pilot Remote, תצוגת 360° בלי כיסוי המצלמה האחורית והגדלה למסך מלא, כולל פקודות שליטה, טיימאאוט להקלטות DVR ואייקון למסך הבית."
 }
