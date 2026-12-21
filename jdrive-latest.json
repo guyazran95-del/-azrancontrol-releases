@@ -1,6 +1,8 @@
 {
-  "version": "0.9.43",
-  "versionCode": 67,
-  "url": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/JDrive-0.9.43.apk",
-  "notes": "JDrive auto build (GitHub Actions)"
+  "version": "0.9.44",
+  "versionCode": 68,
+  "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.44/JDrive-0.9.44.apk",
+  "sha256": "56e0f8f22cc2d458220cdb62a57b2b2f64123ef3731918398199742572a2b7cf",
+  "size": 18558777,
+  "notes": "תיקון שידור המצלמות החי בטלפון (360° ו-2x2), חיבור פקודות השליטה ברכב והצגת שגיאות, טעינת הקלטות DVR, אייקון Pilot במסך הבית, ופתיחה הדרגתית של 4 ערוצי המצלמות עם שחזור אוטומטי לערוץ 3."
 }

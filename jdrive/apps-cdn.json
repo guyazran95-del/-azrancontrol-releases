@@ -88,10 +88,10 @@
     {
       "name": "Pilot",
       "package": "com.azran.jdrive",
-      "versionCode": 67,
-      "version": "0.9.43",
-      "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.43/JDrive-0.9.43.apk",
-      "description": "פיילוט 0.9.43 — חיבור Wi-Fi אוטומטי ויציב (מנגנון Cockpit), תיקון תקיעת המצלמות, עדכונים מיידיים בחנות ואישור התקנה אוטומטי.",
+      "versionCode": 68,
+      "version": "0.9.44",
+      "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.44/JDrive-0.9.44.apk",
+      "description": "פיילוט 0.9.44 — שידור מצלמות חי בטלפון, שליטה ברכב, הקלטות DVR, אייקון למסך הבית, ופתיחה הדרגתית של ערוצי המצלמות.",
       "icon": "https://cdn.jsdelivr.net/gh/guyazran95-del/-azrancontrol-releases@main/store/icons/com.azran.jdrive.png",
       "recommended": true
     },
