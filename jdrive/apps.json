@@ -88,10 +88,10 @@
     {
       "name": "Pilot",
       "package": "com.azran.jdrive",
-      "versionCode": 64,
-      "version": "0.9.40",
-      "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.40/JDrive-0.9.40.apk",
-      "description": "פיילוט 0.9.40 — ביטול חסימת כפתור ההתקנה (הסתרת שכבות אוטומטית) ואישור התקנה אוטומטי פעיל כברירת מחדל.",
+      "versionCode": 65,
+      "version": "0.9.41",
+      "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.41/JDrive-0.9.41.apk",
+      "description": "פיילוט 0.9.41 — עדכונים מיידיים בחנות ישירות מ-GitHub (בלי עיכוב CDN), ביטול חסימת כפתור ההתקנה ואישור התקנה אוטומטי.",
       "icon": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/store/icons/com.azran.jdrive.png",
       "recommended": true
     },
