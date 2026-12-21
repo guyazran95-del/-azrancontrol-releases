@@ -1,6 +1,8 @@
 {
-  "version": "0.9.31",
-  "versionCode": 55,
-  "url": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/JDrive-0.9.31.apk",
-  "notes": "JDrive auto build (GitHub Actions)"
+  "version": "0.9.32",
+  "versionCode": 56,
+  "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.32/JDrive-0.9.32.apk",
+  "sha256": "2e6bbf1a654c518e63b3da50d41413dcf2968bb374e5fcad33417262f12e2805",
+  "size": 18468665,
+  "notes": "תיקון העברת אפליקציה (כמו וויז) ממסך מפוצל ללוח השעונים — נפתח במסך מלא בלוח השעונים ומחזיר את האפליקציה שנותרה למסך מלא במסך הראשי."
 }
