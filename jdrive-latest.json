@@ -1,6 +1,8 @@
 {
-  "version": "0.9.41",
-  "versionCode": 65,
-  "url": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/JDrive-0.9.41.apk",
-  "notes": "JDrive auto build (GitHub Actions)"
+  "version": "0.9.42",
+  "versionCode": 66,
+  "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.42/JDrive-0.9.42.apk",
+  "sha256": "f11ac86ef0eab35359760252faa84b3abd692209e23f5dc98767d6ff7cd3f13c",
+  "size": 18542393,
+  "notes": "תיקון תקיעה וריצוד במסך המצלמות (מניעת נעילת Main thread ויצירה חוזרת של Surface). כולל עדכון ישיר מ-GitHub Raw ואישור התקנה אוטומטי."
 }

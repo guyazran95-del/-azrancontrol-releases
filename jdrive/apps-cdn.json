@@ -88,10 +88,10 @@
     {
       "name": "Pilot",
       "package": "com.azran.jdrive",
-      "versionCode": 65,
-      "version": "0.9.41",
-      "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.41/JDrive-0.9.41.apk",
-      "description": "פיילוט 0.9.41 — עדכונים מיידיים בחנות ישירות מ-GitHub (בלי עיכוב CDN), ביטול חסימת כפתור ההתקנה ואישור התקנה אוטומטי.",
+      "versionCode": 66,
+      "version": "0.9.42",
+      "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.42/JDrive-0.9.42.apk",
+      "description": "פיילוט 0.9.42 — תיקון תקיעה וריצוד במצלמות, עדכונים מיידיים בחנות, ואישור התקנה אוטומטי.",
       "icon": "https://cdn.jsdelivr.net/gh/guyazran95-del/-azrancontrol-releases@main/store/icons/com.azran.jdrive.png",
       "recommended": true
     },
