@@ -1,8 +1,6 @@
 {
-  "version": "0.9.37",
-  "versionCode": 61,
-  "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.37/JDrive-0.9.37.apk",
-  "sha256": "f1f24c113a0181dbebdca3978f3e00f0cf0ca59dd419eca7f8bd2e8bbd70b940",
-  "size": 18485049,
-  "notes": "תיקון סריקת וחיבור Wi-Fi (קליטת נקודות חמות של אייפון/אנדרואיד עם עברית/גרש ו-WPA2/WPA3, ניקוי הגדרות ישנות, רשת ידנית וכפתור הגדרות Wi-Fi של המערכת). תיקון הודעות קופצות מהוואטסאפ, עם כפתור בדיקה וסטטוס הרשאות בהגדרות."
+  "version": "0.9.36",
+  "versionCode": 60,
+  "url": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/JDrive-0.9.36.apk",
+  "notes": "JDrive auto build (GitHub Actions)"
 }
