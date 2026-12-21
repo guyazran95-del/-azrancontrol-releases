@@ -88,10 +88,10 @@
     {
       "name": "Pilot",
       "package": "com.azran.jdrive",
-      "versionCode": 54,
-      "version": "0.9.30",
-      "url": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/JDrive-0.9.30.apk",
-      "description": "פיילוט 0.9.30 — זיהוי ושמירת USB אמיתית (בלי נפילה שקטה לזיכרון הפנימי), הפחתת עומס הדיסק והמעבד למניעת תקיעת מסך בהקלטה, ותיקון סנכרון מעלות המזגן באפליקציה לטלפון.",
+      "versionCode": 55,
+      "version": "0.9.31",
+      "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.31/JDrive-0.9.31.apk",
+      "description": "פיילוט 0.9.31 — תיקון צבעי המצלמות (UYVY) בטיגו 8 / רכבי צ'רי, תיקון חפיפת הכפתורים בעוזר הצף בעברית (פריסה מעגלית תקינה ורקע קריא), תיקון כיוון הזנת קוד ההפעלה (משמאל לימין), והדגשת הבחירה והודעת סטטוס במסך אנרגיה ומצב נהיגה.",
       "icon": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/store/icons/com.azran.jdrive.png",
       "recommended": true
     },
