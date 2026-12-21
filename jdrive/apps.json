@@ -88,10 +88,10 @@
     {
       "name": "Pilot",
       "package": "com.azran.jdrive",
-      "versionCode": 57,
-      "version": "0.9.33",
-      "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.33/JDrive-0.9.33.apk",
-      "description": "פיילוט 0.9.33 — תיקון צבעי המצלמות בג׳אקו 5 ושאר דגמי צ׳רי/ג׳אקו (החזרת YUYV כברירת מחדל, עם UYVY רק לטיגו 8 T22).",
+      "versionCode": 58,
+      "version": "0.9.34",
+      "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.34/JDrive-0.9.34.apk",
+      "description": "פיילוט 0.9.34 — תיקון מסכי תנאי שימוש והפעלה למסכים רחבים ונמוכים (אומודה 9) — כפתור האישור וכפתורי המותגים תמיד גלויים. ביטול מסך מלא של המקלדת בהקלדה כך שהמקלדת לא מסתירה את כל המסך.",
       "icon": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/store/icons/com.azran.jdrive.png",
       "recommended": true
     },

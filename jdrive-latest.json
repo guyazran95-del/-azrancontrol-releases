@@ -1,6 +1,8 @@
 {
   "version": "0.9.34",
   "versionCode": 58,
-  "url": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/JDrive-0.9.34.apk",
-  "notes": "JDrive auto build (GitHub Actions)"
+  "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.34/JDrive-0.9.34.apk",
+  "sha256": "b5461881401b0ac16d10f3d0b28d3d083cc7c037c6bbdd39cde111a0763cac38",
+  "size": 18468665,
+  "notes": "תיקון מסכי תנאי שימוש והפעלה למסכים רחבים ונמוכים (אומודה 9) — כפתור האישור וכפתורי המותגים תמיד גלויים. ביטול מסך מלא של המקלדת בהקלדה כך שהמקלדת לא מסתירה את כל המסך."
 }
