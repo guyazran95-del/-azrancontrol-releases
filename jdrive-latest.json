@@ -1,8 +1,6 @@
 {
   "version": "0.9.33",
   "versionCode": 57,
-  "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.33/JDrive-0.9.33.apk",
-  "sha256": "c0360dca14ca68c7815c05a7ac095c1e573d93e2b665fae63d98f5fbba9c2098",
-  "size": 18468665,
-  "notes": "תיקון צבעי המצלמות בג׳אקו 5 ושאר דגמי צ׳רי/ג׳אקו (החזרת YUYV כברירת מחדל, עם UYVY רק לטיגו 8 T22)."
+  "url": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/JDrive-0.9.33.apk",
+  "notes": "JDrive auto build (GitHub Actions)"
 }
