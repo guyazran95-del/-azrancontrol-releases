@@ -90,7 +90,7 @@
       "package": "com.azran.jdrive",
       "versionCode": 54,
       "version": "0.9.30",
-      "url": "https://cdn.jsdelivr.net/gh/guyazran95-del/-azrancontrol-releases@main/JDrive-0.9.30.apk",
+      "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.30/JDrive-0.9.30.apk",
       "description": "פיילוט 0.9.30 — זיהוי ושמירת USB אמיתית (בלי נפילה שקטה לזיכרון הפנימי), הפחתת עומס הדיסק והמעבד למניעת תקיעת מסך בהקלטה, ותיקון סנכרון מעלות המזגן באפליקציה לטלפון.",
       "icon": "https://cdn.jsdelivr.net/gh/guyazran95-del/-azrancontrol-releases@main/store/icons/com.azran.jdrive.png",
       "recommended": true
