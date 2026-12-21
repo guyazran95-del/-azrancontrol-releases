@@ -1,6 +1,8 @@
 {
-  "version": "0.9.35",
-  "versionCode": 59,
-  "url": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/JDrive-0.9.35.apk",
-  "notes": "JDrive auto build (GitHub Actions)"
+  "version": "0.9.36",
+  "versionCode": 60,
+  "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.36/JDrive-0.9.36.apk",
+  "sha256": "0e7f015d83d20c29cb548432d2ba93865d72492798d2f7c2ed35c70af9b76f47",
+  "size": 18485049,
+  "notes": "תיקון הודעות קופצות מהוואטסאפ (חילוץ טקסט ההודעה לפני סינון, אחידות הגדרות ההפעלה, וגיבוי דרך שירות הנגישות). הוספת סטטוס הרשאות וכפתור בדיקה בהגדרות ההודעות הקופצות."
 }

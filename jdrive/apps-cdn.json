@@ -88,10 +88,10 @@
     {
       "name": "Pilot",
       "package": "com.azran.jdrive",
-      "versionCode": 59,
-      "version": "0.9.35",
-      "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.35/JDrive-0.9.35.apk",
-      "description": "פיילוט 0.9.35 — חיבור מחוות חלון צף לפעולת החלון הצף הפעילה (והסרת התווית \"בקרוב\").",
+      "versionCode": 60,
+      "version": "0.9.36",
+      "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.36/JDrive-0.9.36.apk",
+      "description": "פיילוט 0.9.36 — תיקון הודעות קופצות מהוואטסאפ (חילוץ טקסט ההודעה לפני סינון, אחידות הגדרות ההפעלה, וגיבוי דרך שירות הנגישות). הוספת סטטוס הרשאות וכפתור בדיקה בהגדרות ההודעות הקופצות.",
       "icon": "https://cdn.jsdelivr.net/gh/guyazran95-del/-azrancontrol-releases@main/store/icons/com.azran.jdrive.png",
       "recommended": true
     },
