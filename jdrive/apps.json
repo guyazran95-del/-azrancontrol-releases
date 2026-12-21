@@ -88,10 +88,10 @@
     {
       "name": "Pilot",
       "package": "com.azran.jdrive",
-      "versionCode": 51,
-      "version": "0.9.27",
-      "url": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/JDrive-0.9.27.apk",
-      "description": "פיילוט 0.9.27 — עדכון ענק הכולל: התאמת ממשק אנכי לג׳אקו 5/7, פרופילי נהגים עם 12 אוואטרים והחלפה אוטומטית לפי בלוטות׳/שלט, מחוות 2/3/4 אצבעות, חלונות שליטה צפים למזגן/מושבים/ווליום, תזכורת טיפולים ולוח אנרגיה, נגן הקלטות DVR מובנה עם תאריך ושעה והגנת קבצים, העברה מהירה ללוח שעונים, מסך תקנון וחתימה דיגיטלית, אקטיבציה אופליין בקוד 6 ספרות, QR לשלט הרחוק, התראות וואטסאפ צפות עם תגובות מהירות (עובד מההתקנה הראשונה), התקנת APK שקטה אוטומטית מ-USB והורדות, נעילת אפליקציות בקוד PIN והסתרת אפליקציות (מצב שטיפה), עוזר קולי בלחיצה ארוכה על כפתור ההגה, וכפתור X צף לסגירה מהירה של חלונות.",
+      "versionCode": 52,
+      "version": "0.9.28",
+      "url": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/JDrive-0.9.28.apk",
+      "description": "פיילוט 0.9.28 — ממשק טלפון :8099 חדש ומעוצב, מצלמות 360° עם מבט-על שקוף, ובחירת דגם רכב (ג׳אקו 7/5/8, טיגו 8/7/4)",
       "icon": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/store/icons/com.azran.jdrive.png",
       "recommended": true
     },
