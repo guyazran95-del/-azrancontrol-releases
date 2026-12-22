@@ -88,10 +88,10 @@
     {
       "name": "Pilot",
       "package": "com.azran.jdrive",
-      "versionCode": 76,
-      "version": "0.9.52",
-      "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.52/JDrive-0.9.52.apk",
-      "description": "פיילוט 0.9.52 — בחירת אפליקציה אחת או פיצול מסך של 2 אפליקציות בכל פרופיל נהג, עם פתיחה אוטומטית בהדלקת הרכב, מפופאפ הפרופילים ומעמוד ה-QR בטלפון.",
+      "versionCode": 77,
+      "version": "0.9.53",
+      "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.53/JDrive-0.9.53.apk",
+      "description": "פיילוט 0.9.53 — תיקון הריבוע השחור של המצלמה הימנית בהקלטות ה-DVR, ושיפור תצוגת נגן ההקלטות במסך אנכי.",
       "icon": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/store/icons/com.azran.jdrive.png",
       "recommended": true
     },

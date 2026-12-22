@@ -1,9 +1,9 @@
 {
-  "version": "0.9.52",
-  "versionCode": 76,
-  "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.52/JDrive-0.9.52.apk",
-  "sha256": "552bdeba0d66881bab309ba456c49d9c85940a3f3cb3edbca89783143df9df28",
+  "version": "0.9.53",
+  "versionCode": 77,
+  "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.53/JDrive-0.9.53.apk",
+  "sha256": "8daa01f9582604a359d8c2b8057493a7ac00906c83f5355c5c9a572865e2452a",
   "size": 18804537,
-  "notes": "בחירת אפליקציה אחת או פיצול מסך של 2 אפליקציות בכל פרופיל נהג, עם פתיחה אוטומטית בהדלקת הרכב, מפופאפ הפרופילים ומעמוד ה-QR בטלפון.",
-  "changelog": "בחירת אפליקציה אחת או פיצול מסך של 2 אפליקציות בכל פרופיל נהג, עם פתיחה אוטומטית בהדלקת הרכב, מפופאפ הפרופילים ומעמוד ה-QR בטלפון."
+  "notes": "תיקון הריבוע השחור של המצלמה הימנית בהקלטות ה-DVR, ושיפור תצוגת נגן ההקלטות במסך אנכי.",
+  "changelog": "תיקון הריבוע השחור של המצלמה הימנית בהקלטות ה-DVR, ושיפור תצוגת נגן ההקלטות במסך אנכי."
 }
