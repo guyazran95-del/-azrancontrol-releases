@@ -88,10 +88,10 @@
     {
       "name": "Pilot",
       "package": "com.azran.jdrive",
-      "versionCode": 72,
-      "version": "0.9.48",
-      "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.48/JDrive-0.9.48.apk",
-      "description": "פיילוט 0.9.48 — מסך פרופיל נהג חדש עם טוגל DMS לרכבי Chery/Jaecoo, גלגל צף משודרג עם אייקוני אפליקציות ומסכים מפוצלים, ומסך תנאי שימוש ואישור מקורי של Pilot.",
+      "versionCode": 73,
+      "version": "0.9.49",
+      "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.49/JDrive-0.9.49.apk",
+      "description": "פיילוט 0.9.49 — מתג חדש להחלה אוטומטית של פרופיל הנהג והבקרות בהדלקת הרכב, ופופאפ צף להחלפת פרופיל עם אווטאר ושם.",
       "icon": "https://cdn.jsdelivr.net/gh/guyazran95-del/-azrancontrol-releases@main/store/icons/com.azran.jdrive.png",
       "recommended": true
     },

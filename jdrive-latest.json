@@ -1,9 +1,9 @@
 {
-  "version": "0.9.48",
-  "versionCode": 72,
-  "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.48/JDrive-0.9.48.apk",
-  "sha256": "ae9d44c2955540e7fdc7647ab8f852072c921a86006886d1649426b1bc17a9da",
-  "size": 18706233,
-  "notes": "מסך פרופיל נהג חדש עם טוגל DMS לרכבי Chery/Jaecoo, גלגל צף משודרג עם אייקוני אפליקציות ומסכים מפוצלים, ומסך תנאי שימוש ואישור מקורי של Pilot.",
-  "changelog": "מסך פרופיל נהג חדש עם טוגל DMS לרכבי Chery/Jaecoo, גלגל צף משודרג עם אייקוני אפליקציות ומסכים מפוצלים, ומסך תנאי שימוש ואישור מקורי של Pilot."
+  "version": "0.9.49",
+  "versionCode": 73,
+  "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.49/JDrive-0.9.49.apk",
+  "sha256": "b42ddac1d556cbfb751afed2b438ea6437f5f7d8ee53725d1bd96a7826e97b31",
+  "size": 18722617,
+  "notes": "מתג חדש להחלה אוטומטית של פרופיל הנהג והבקרות בהדלקת הרכב, ופופאפ צף להחלפת פרופיל עם אווטאר ושם.",
+  "changelog": "מתג חדש להחלה אוטומטית של פרופיל הנהג והבקרות בהדלקת הרכב, ופופאפ צף להחלפת פרופיל עם אווטאר ושם."
 }
