@@ -88,10 +88,10 @@
     {
       "name": "Pilot",
       "package": "com.azran.jdrive",
-      "versionCode": 78,
-      "version": "0.9.54",
-      "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.54/JDrive-0.9.54.apk",
-      "description": "פיילוט 0.9.54 — מצב מוסך מהטלפון, תיקון חיפוש קולי ב-Waze, תיקון הריבוע השחור של המצלמה הימנית בהקלטות ה-DVR ושיפור נגן ההקלטות במסך אנכי.",
+      "versionCode": 81,
+      "version": "0.9.57",
+      "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.57/JDrive-0.9.57.apk",
+      "description": "פיילוט 0.9.57 — עדכון גדול לטלפון ולרכב: מצבי הסתרה מוכנים (מוסך / ולט / שטיפה / ילדים / הכול גלוי) + הסתרה והחזרה לכל אפליקציה בנפרד, כפתור צילום ואבחון לשיתוף ב-WhatsApp, מעבר פרופיל נהג אוטומטי לפי Bluetooth, שדרוג שידור לוח השעונים עם תיקון Waze וכפתור החזרה צף, ובדיקת מוכנות USB לפני הקלטת מצלמות.",
       "icon": "https://cdn.jsdelivr.net/gh/guyazran95-del/-azrancontrol-releases@main/store/icons/com.azran.jdrive.png",
       "recommended": true
     },
