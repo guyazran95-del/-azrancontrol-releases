@@ -88,10 +88,10 @@
     {
       "name": "Pilot",
       "package": "com.azran.jdrive",
-      "versionCode": 74,
-      "version": "0.9.50",
-      "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.50/JDrive-0.9.50.apk",
-      "description": "פיילוט 0.9.50 — עיצוב חדש לפרופיל הנהג, בוררי חלון צף ופיצול מסך ויזואליים, בחירת מקלדת מיידית, והגדרות התראות WhatsApp נקיות.",
+      "versionCode": 75,
+      "version": "0.9.51",
+      "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.51/JDrive-0.9.51.apk",
+      "description": "פיילוט 0.9.51 — פופאפ כהה להתראות WhatsApp עם תשובה קולית, וכפתור בדיקת פופאפ בהגדרות.",
       "icon": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/store/icons/com.azran.jdrive.png",
       "recommended": true
     },
