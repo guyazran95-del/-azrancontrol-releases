@@ -88,10 +88,10 @@
     {
       "name": "Pilot",
       "package": "com.azran.jdrive",
-      "versionCode": 71,
-      "version": "0.9.47",
-      "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.47/JDrive-0.9.47.apk",
-      "description": "פיילוט 0.9.47 — ייצוב מצלמות (רוורס, דיסק און קי, מיפוי אחורית/ימין) ושדרוג מלא לעדכונים אוטומטיים באוויר (OTA)",
+      "versionCode": 72,
+      "version": "0.9.48",
+      "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.48/JDrive-0.9.48.apk",
+      "description": "פיילוט 0.9.48 — מסך פרופיל נהג חדש עם טוגל DMS לרכבי Chery/Jaecoo, גלגל צף משודרג עם אייקוני אפליקציות ומסכים מפוצלים, ומסך תנאי שימוש ואישור מקורי של Pilot.",
       "icon": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/store/icons/com.azran.jdrive.png",
       "recommended": true
     },
