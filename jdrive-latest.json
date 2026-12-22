@@ -1,9 +1,9 @@
 {
-  "version": "0.9.51",
-  "versionCode": 75,
-  "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.51/JDrive-0.9.51.apk",
-  "sha256": "20b00ba8dcc4fd4996dab0981352496769650e49fe476d86a069f48bcb25e827",
-  "size": 18771769,
-  "notes": "פופאפ כהה להתראות WhatsApp עם תשובה קולית, וכפתור בדיקת פופאפ בהגדרות.",
-  "changelog": "פופאפ כהה להתראות WhatsApp עם תשובה קולית, וכפתור בדיקת פופאפ בהגדרות."
+  "version": "0.9.52",
+  "versionCode": 76,
+  "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.52/JDrive-0.9.52.apk",
+  "sha256": "552bdeba0d66881bab309ba456c49d9c85940a3f3cb3edbca89783143df9df28",
+  "size": 18804537,
+  "notes": "בחירת אפליקציה אחת או פיצול מסך של 2 אפליקציות בכל פרופיל נהג, עם פתיחה אוטומטית בהדלקת הרכב, מפופאפ הפרופילים ומעמוד ה-QR בטלפון.",
+  "changelog": "בחירת אפליקציה אחת או פיצול מסך של 2 אפליקציות בכל פרופיל נהג, עם פתיחה אוטומטית בהדלקת הרכב, מפופאפ הפרופילים ומעמוד ה-QR בטלפון."
 }
