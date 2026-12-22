@@ -1,9 +1,9 @@
 {
-  "version": "0.9.54",
-  "versionCode": 78,
-  "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.54/JDrive-0.9.54.apk",
-  "sha256": "2b524f52d31f08f3e39bc0106e59d4a284abc8c62c66e9858db9761fe68dd810",
-  "size": 18825017,
-  "notes": "מצב מוסך מהטלפון, תיקון חיפוש קולי ב-Waze, תיקון הריבוע השחור של המצלמה הימנית בהקלטות ה-DVR ושיפור נגן ההקלטות במסך אנכי.",
-  "changelog": "מצב מוסך מהטלפון, תיקון חיפוש קולי ב-Waze, תיקון הריבוע השחור של המצלמה הימנית בהקלטות ה-DVR ושיפור נגן ההקלטות במסך אנכי."
+  "version": "0.9.55",
+  "versionCode": 79,
+  "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.55/JDrive-0.9.55.apk",
+  "sha256": "a56dcf7b7fbff1579654f9056c655759c69cea21a742604085cb1c8a73307c49",
+  "size": 18841401,
+  "notes": "תיקון הפסים הצבעוניים בפיצול מסך בג׳אקו והוספת כפתור Shell להרצת פקודות ישירות מעמוד הטלפון.",
+  "changelog": "תיקון הפסים הצבעוניים בפיצול מסך בג׳אקו והוספת כפתור Shell להרצת פקודות ישירות מעמוד הטלפון."
 }
