@@ -130,6 +130,16 @@
       "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/store/Firefox-162.0-arm64.apk",
       "description": "דפדפן Firefox — גלישה באינטרנט ברכב.",
       "icon": "https://cdn.jsdelivr.net/gh/guyazran95-del/-azrancontrol-releases@main/store/icons/org.mozilla.firefox.png"
+    },
+    {
+      "name": "AZ AirPlay",
+      "package": "com.azdrive.airplay",
+      "versionCode": 6,
+      "version": "0.1.5",
+      "url": "https://cdn.jsdelivr.net/gh/guyazran95-del/-azrancontrol-releases@main/store/AZAirPlay-0.1.5.apk",
+      "description": "שיקוף מסך מהטלפון למסך הרכב (AirPlay לאייפון ושיקוף לאנדרואיד).",
+      "icon": "https://cdn.jsdelivr.net/gh/guyazran95-del/-azrancontrol-releases@main/store/icons/com.azdrive.airplay.png",
+      "recommended": true
     }
   ]
 }
