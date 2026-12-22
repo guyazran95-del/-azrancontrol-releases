@@ -116,14 +116,6 @@
       "icon": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/store/icons/com.revanced.net.revancedmanager.png"
     },
     {
-      "name": "YouTube ReVanced",
-      "versionCode": 200343,
-      "version": "ReVanced",
-      "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/store/default.apk",
-      "description": "יוטיוב ReVanced — גרסה מתוקנת ללא פרסומות עם תוספות. מותאם לרכב.",
-      "icon": null
-    },
-    {
       "name": "YouTube Morphe",
       "package": "app.morphe.android.youtube",
       "versionCode": 1561295329,
