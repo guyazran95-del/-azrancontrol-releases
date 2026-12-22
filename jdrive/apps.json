@@ -88,10 +88,10 @@
     {
       "name": "Pilot",
       "package": "com.azran.jdrive",
-      "versionCode": 77,
-      "version": "0.9.53",
-      "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.53/JDrive-0.9.53.apk",
-      "description": "פיילוט 0.9.53 — תיקון הריבוע השחור של המצלמה הימנית בהקלטות ה-DVR, ושיפור תצוגת נגן ההקלטות במסך אנכי.",
+      "versionCode": 78,
+      "version": "0.9.54",
+      "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.54/JDrive-0.9.54.apk",
+      "description": "פיילוט 0.9.54 — מצב מוסך מהטלפון, תיקון חיפוש קולי ב-Waze, תיקון הריבוע השחור של המצלמה הימנית בהקלטות ה-DVR ושיפור נגן ההקלטות במסך אנכי.",
       "icon": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/store/icons/com.azran.jdrive.png",
       "recommended": true
     },

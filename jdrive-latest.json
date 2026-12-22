@@ -1,9 +1,9 @@
 {
-  "version": "0.9.53",
-  "versionCode": 77,
-  "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.53/JDrive-0.9.53.apk",
-  "sha256": "8daa01f9582604a359d8c2b8057493a7ac00906c83f5355c5c9a572865e2452a",
-  "size": 18804537,
-  "notes": "תיקון הריבוע השחור של המצלמה הימנית בהקלטות ה-DVR, ושיפור תצוגת נגן ההקלטות במסך אנכי.",
-  "changelog": "תיקון הריבוע השחור של המצלמה הימנית בהקלטות ה-DVR, ושיפור תצוגת נגן ההקלטות במסך אנכי."
+  "version": "0.9.54",
+  "versionCode": 78,
+  "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.54/JDrive-0.9.54.apk",
+  "sha256": "2b524f52d31f08f3e39bc0106e59d4a284abc8c62c66e9858db9761fe68dd810",
+  "size": 18825017,
+  "notes": "מצב מוסך מהטלפון, תיקון חיפוש קולי ב-Waze, תיקון הריבוע השחור של המצלמה הימנית בהקלטות ה-DVR ושיפור נגן ההקלטות במסך אנכי.",
+  "changelog": "מצב מוסך מהטלפון, תיקון חיפוש קולי ב-Waze, תיקון הריבוע השחור של המצלמה הימנית בהקלטות ה-DVR ושיפור נגן ההקלטות במסך אנכי."
 }
