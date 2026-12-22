@@ -167,6 +167,15 @@
       "url": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/store/Overdrive-70.3.2.apk.001",
       "icon": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/store/icons/com.overdrive.app.png",
       "description": "אפליקציית התאמה אישית ל‑BYD — מסך מחוונים מותאם, פריסות, שיפורי מערכת ועוד. גרסה מעודכנת (70.3.2)."
+    },
+    {
+      "name": "AZ AirPlay",
+      "package": "com.azdrive.airplay",
+      "version": "0.1.5",
+      "versionCode": 6,
+      "url": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/store/AZAirPlay-0.1.5.apk",
+      "icon": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/store/icons/com.azdrive.airplay.png",
+      "description": "שיקוף מסך מהטלפון למסך הרכב (AirPlay לאייפון ושיקוף לאנדרואיד)."
     }
   ]
 }
