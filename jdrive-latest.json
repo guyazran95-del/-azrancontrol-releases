@@ -1,9 +1,9 @@
 {
-  "version": "0.9.49",
-  "versionCode": 73,
-  "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.49/JDrive-0.9.49.apk",
-  "sha256": "b42ddac1d556cbfb751afed2b438ea6437f5f7d8ee53725d1bd96a7826e97b31",
-  "size": 18722617,
-  "notes": "מתג חדש להחלה אוטומטית של פרופיל הנהג והבקרות בהדלקת הרכב, ופופאפ צף להחלפת פרופיל עם אווטאר ושם.",
-  "changelog": "מתג חדש להחלה אוטומטית של פרופיל הנהג והבקרות בהדלקת הרכב, ופופאפ צף להחלפת פרופיל עם אווטאר ושם."
+  "version": "0.9.50",
+  "versionCode": 74,
+  "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.50/JDrive-0.9.50.apk",
+  "sha256": "0e3743a76307450b39a0b382b5751f22655cf921d2791a1df3b8be70eaa58105",
+  "size": 18755385,
+  "notes": "עיצוב חדש לפרופיל הנהג, בוררי חלון צף ופיצול מסך ויזואליים, בחירת מקלדת מיידית, והגדרות התראות WhatsApp נקיות.",
+  "changelog": "עיצוב חדש לפרופיל הנהג, בוררי חלון צף ופיצול מסך ויזואליים, בחירת מקלדת מיידית, והגדרות התראות WhatsApp נקיות."
 }
