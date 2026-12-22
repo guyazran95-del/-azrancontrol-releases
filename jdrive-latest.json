@@ -1,9 +1,9 @@
 {
-  "version": "0.9.55",
-  "versionCode": 79,
-  "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.55/JDrive-0.9.55.apk",
-  "sha256": "a56dcf7b7fbff1579654f9056c655759c69cea21a742604085cb1c8a73307c49",
-  "size": 18841401,
-  "notes": "תיקון הפסים הצבעוניים בפיצול מסך בג׳אקו והוספת כפתור Shell להרצת פקודות ישירות מעמוד הטלפון.",
-  "changelog": "תיקון הפסים הצבעוניים בפיצול מסך בג׳אקו והוספת כפתור Shell להרצת פקודות ישירות מעמוד הטלפון."
+  "version": "0.9.56",
+  "versionCode": 80,
+  "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.56/JDrive-0.9.56.apk",
+  "sha256": "b00a951c7dff3993644fbe486ffcaac38f6eb7b2829407c9cb31ae9f24a03371",
+  "size": 18829113,
+  "notes": "שדרוג עמוד הטלפון של Pilot: התראות כהות מעוצבות במקום חלוניות הדפדפן, חיווי חי למצב החסוי, ומגירת Shell משודרגת עם פקודות מהירות וכפתור העתקה.",
+  "changelog": "שדרוג עמוד הטלפון של Pilot: התראות כהות מעוצבות במקום חלוניות הדפדפן, חיווי חי למצב החסוי, ומגירת Shell משודרגת עם פקודות מהירות וכפתור העתקה."
 }
