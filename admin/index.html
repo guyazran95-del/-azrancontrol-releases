@@ -59,8 +59,15 @@ dialog h2{font-size:20px;margin-bottom:4px}
 #screenWrap{flex:1;display:flex;align-items:center;justify-content:center;width:100%;overflow:hidden;position:relative}
 #screen{max-width:100vw;max-height:calc(100dvh - 76px - env(safe-area-inset-bottom));touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;display:block}
 #vStatus{position:absolute;top:calc(8px + env(safe-area-inset-top));left:8px;right:8px;text-align:center;color:#ddd;font-size:13px;pointer-events:none;text-shadow:0 1px 2px #000}
-.vbar{display:flex;gap:6px;padding:8px 8px calc(8px + env(safe-area-inset-bottom));width:100%;background:#111;justify-content:center}
+.vbar{display:flex;gap:6px;padding:8px 8px calc(8px + env(safe-area-inset-bottom));width:100%;background:#111;justify-content:center;flex-wrap:wrap}
 .vbar button{background:#2a2f36;color:#fff;padding:12px 0;flex:1;max-width:110px;font-size:15px}
+#tools{width:100%;background:#161616;color:#eee;padding:8px;display:none;gap:8px;flex-direction:column}
+#tools.on{display:flex}
+#tools textarea,#tools input{background:#222;color:#fff;border:1px solid #333}
+#shellOut{white-space:pre-wrap;font:13px/1.35 ui-monospace,monospace;max-height:140px;overflow:auto;background:#0c0c0c;padding:8px;border-radius:8px}
+#drop{border:1px dashed #555;border-radius:10px;padding:10px;text-align:center;color:#bbb}
+#drop.hot{border-color:#1e88e5;color:#fff}
+#camView{max-height:180px;max-width:100%;display:none}
 .vbar button.close{background:#ff3b30}
 .dot{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:rgba(30,136,229,.55);pointer-events:none;animation:pop .45s ease-out forwards}
 @keyframes pop{from{transform:scale(.5);opacity:1}to{transform:scale(1.6);opacity:0}}
@@ -124,7 +131,20 @@ dialog h2{font-size:20px;margin-bottom:4px}
     <button id="kHome">● בית</button>
     <button id="kRecents">▢ אחרונות</button>
     <button id="kText">⌨ טקסט</button>
+    <button id="kTools">כלים</button>
     <button id="kClose" class="close">סגור</button>
+  </div>
+  <div id="tools">
+    <div class="row">
+      <button id="kClipSend">שלח לוח</button>
+      <button id="kClipGet">קבל לוח</button>
+      <button id="kAudio">שמע</button>
+      <button id="kCam">מצלמה</button>
+    </div>
+    <div id="drop">גרור לכאן APK או קובץ</div>
+    <img id="camView" alt="">
+    <input id="shellIn" dir="ltr" placeholder="פקודת shell" autocomplete="off">
+    <pre id="shellOut"></pre>
   </div>
 </div>
 
@@ -560,24 +580,42 @@ setInterval(() => { if (!$("remotePane").hidden) renderSessions(); }, 10000);
 
 let viewSid = null, hbTimer = null, frameRef = null, lastFrameAt = 0, frameCount = 0, statusTimer = null;
 
+let outRef = null, camRef = null, audioRef = null, audioOn = false, camOn = false, micStream = null, micTimer = null;
+
 function openViewer(sid, info) {
   viewSid = sid;
   $("vStatus").textContent = "מתחבר לרכב " + (info.code || "") + "…";
   $("screen").removeAttribute("src");
   show("viewer", true);
-  const beat = () => set(ref(rtdb, `sessions/${sid}/in/hb`), rtNow()).catch(e => toast(friendly(e), 5000));
-  beat(); hbTimer = setInterval(beat, 4000);
+  const beat = () => set(ref(rtdb, `sessions/${sid}/in/hb`), rtNow()).catch(() => {
+    // A short laptop network drop should not close the viewer. The next beat retries.
+  });
+  beat(); hbTimer = setInterval(beat, 3000);
   frameRef = ref(rtdb, `frames/${sid}`);
   frameCount = 0;
   onValue(frameRef, snap => {
     const f = snap.val(); if (!f || !f.d) return;
     $("screen").src = "data:image/jpeg;base64," + f.d;
     lastFrameAt = Date.now(); frameCount++;
-  }, e => toast(friendly(e), 6000));
+  }, () => { $("vStatus").textContent = "החיבור לתמונה נקטע, מנסה שוב…"; });
+  outRef = ref(rtdb, `sessions/${sid}/out`);
+  onValue(outRef, snap => {
+    const o = snap.val(); if (!o) return;
+    if (o.kind === "clip" && o.s) navigator.clipboard?.writeText(o.s).catch(() => {});
+    $("shellOut").textContent = o.s || "";
+  });
+  camRef = ref(rtdb, `sessions/${sid}/cam`);
+  onValue(camRef, snap => {
+    const f = snap.val(); if (!f || !f.d) return;
+    $("camView").style.display = "block";
+    $("camView").src = "data:image/jpeg;base64," + f.d;
+  });
+  audioRef = ref(rtdb, `sessions/${sid}/audio/car`);
+  onValue(audioRef, snap => { if (audioOn) playPcm(snap.val()); });
   statusTimer = setInterval(() => {
     const age = Date.now() - lastFrameAt;
     $("vStatus").textContent = !lastFrameAt ? "ממתין לתמונה ראשונה מהרכב…"
-      : age > 8000 ? "⚠️ אין תמונה חדשה כבר " + Math.round(age / 1000) + " שניות (אולי הרכב התנתק)"
+      : age > 12000 ? "אין תמונה חדשה כבר " + Math.round(age / 1000) + " שניות — הסשן נשאר פתוח, ממתין לרכב"
       : "קוד " + (info.code || "") + " · " + (frameCount / 2).toFixed(1) + " תמונות/שנייה";
     frameCount = 0;
   }, 2000);
@@ -585,9 +623,72 @@ function openViewer(sid, info) {
 
 function closeViewer() {
   if (frameRef) off(frameRef);
+  if (outRef) off(outRef);
+  if (camRef) off(camRef);
+  if (audioRef) off(audioRef);
+  if (camOn && viewSid) sendCmd({ t: "cam", id: "" });
+  camOn = false;
+  $("kCam").textContent = "מצלמה";
+  $("camView").style.display = "none";
+  stopMic();
   clearInterval(hbTimer); clearInterval(statusTimer);
-  frameRef = null; viewSid = null; lastFrameAt = 0;
+  frameRef = outRef = camRef = audioRef = null; viewSid = null; lastFrameAt = 0;
+  $("tools").classList.remove("on");
   show("viewer", false);
+}
+
+let playCtx = null;
+function playPcm(chunk) {
+  if (!chunk || !chunk.d) return;
+  const raw = atob(chunk.d);
+  const pcm = new Int16Array(raw.length / 2);
+  for (let i = 0; i < pcm.length; i++) pcm[i] = raw.charCodeAt(i * 2) | (raw.charCodeAt(i * 2 + 1) << 8);
+  playCtx = playCtx || new AudioContext({ sampleRate: chunk.r || 8000 });
+  const buf = playCtx.createBuffer(1, pcm.length, chunk.r || 8000);
+  const ch = buf.getChannelData(0);
+  for (let i = 0; i < pcm.length; i++) ch[i] = pcm[i] / 32768;
+  const src = playCtx.createBufferSource(); src.buffer = buf; src.connect(playCtx.destination); src.start();
+}
+
+async function startMic() {
+  micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+  const ctx = new AudioContext();
+  const src = ctx.createMediaStreamSource(micStream);
+  const proc = ctx.createScriptProcessor(2048, 1, 1);
+  src.connect(proc); proc.connect(ctx.destination);
+  proc.onaudioprocess = e => {
+    if (!viewSid || !audioOn) return;
+    const input = e.inputBuffer.getChannelData(0);
+    const pcm = new Uint8Array(input.length * 2);
+    for (let i = 0; i < input.length; i++) {
+      const s = Math.max(-1, Math.min(1, input[i]));
+      const v = s < 0 ? s * 32768 : s * 32767;
+      pcm[i * 2] = v & 255; pcm[i * 2 + 1] = (v >> 8) & 255;
+    }
+    let bin = ""; for (let i = 0; i < pcm.length; i++) bin += String.fromCharCode(pcm[i]);
+    set(ref(rtdb, `sessions/${viewSid}/in/audio`), { d: btoa(bin), r: ctx.sampleRate, t: Date.now() }).catch(() => {});
+  };
+  micTimer = { ctx, proc };
+}
+function stopMic() {
+  audioOn = false;
+  if (micStream) micStream.getTracks().forEach(t => t.stop());
+  micStream = null;
+  if (micTimer) { try { micTimer.proc.disconnect(); micTimer.ctx.close(); } catch {} micTimer = null; }
+}
+
+async function sendFile(file) {
+  if (!viewSid || !file) return;
+  const buf = new Uint8Array(await file.arrayBuffer());
+  const chunk = 24_000;
+  const n = Math.ceil(buf.length / chunk) || 1;
+  for (let i = 0; i < n; i++) {
+    const part = buf.subarray(i * chunk, Math.min(buf.length, (i + 1) * chunk));
+    let bin = ""; for (let j = 0; j < part.length; j++) bin += String.fromCharCode(part[j]);
+    sendCmd({ t: "file", name: file.name, i, n, d: btoa(bin) });
+    await new Promise(r => setTimeout(r, 120));
+  }
+  toast("הקובץ נשלח לרכב");
 }
 
 function sendCmd(c) {
@@ -623,9 +724,53 @@ $("kBack").onclick = () => sendCmd({ t: "key", k: "back" });
 $("kHome").onclick = () => sendCmd({ t: "key", k: "home" });
 $("kRecents").onclick = () => sendCmd({ t: "key", k: "recents" });
 $("kText").onclick = () => {
-  const s = prompt("טקסט להקלדה ברכב (אנגלית ומספרים בלבד):");
+  const s = prompt("טקסט להקלדה ברכב (כולל עברית):");
   if (s) { sendCmd({ t: "text", s }); }
 };
+$("kTools").onclick = () => $("tools").classList.toggle("on");
+$("kClipSend").onclick = async () => {
+  const s = await navigator.clipboard.readText().catch(() => prompt("טקסט ללוח הרכב:") || "");
+  if (s) sendCmd({ t: "clip", op: "set", s, paste: true });
+};
+$("kClipGet").onclick = () => sendCmd({ t: "clip", op: "get" });
+$("kAudio").onclick = async () => {
+  audioOn = !audioOn;
+  sendCmd({ t: "audio", on: audioOn });
+  $("kAudio").textContent = audioOn ? "שמע פעיל" : "שמע";
+  if (audioOn) await startMic().catch(e => toast(friendly(e), 5000));
+  else stopMic();
+};
+$("kCam").onclick = () => {
+  camOn = !camOn;
+  sendCmd({ t: "cam", id: camOn ? "car:1" : "" });
+  $("kCam").textContent = camOn ? "כבה מצלמה" : "מצלמה";
+  if (!camOn) { $("camView").style.display = "none"; $("camView").removeAttribute("src"); }
+};
+$("shellIn").addEventListener("keydown", e => {
+  if (e.key !== "Enter") return;
+  const s = $("shellIn").value.trim();
+  if (s) sendCmd({ t: "shell", s });
+});
+const drop = $("drop");
+drop.addEventListener("dragover", e => { e.preventDefault(); drop.classList.add("hot"); });
+drop.addEventListener("dragleave", () => drop.classList.remove("hot"));
+drop.addEventListener("drop", e => {
+  e.preventDefault(); drop.classList.remove("hot");
+  const f = e.dataTransfer.files[0]; if (f) sendFile(f);
+});
+window.addEventListener("keydown", e => {
+  if (!viewSid || $("viewer").hidden) return;
+  if (e.target && (e.target.id === "shellIn" || e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
+  if (e.key === "Backspace") { e.preventDefault(); sendCmd({ t: "key", k: "del" }); return; }
+  if (e.key === "Enter") { e.preventDefault(); sendCmd({ t: "key", k: "enter" }); return; }
+  if (e.key === "Escape") { sendCmd({ t: "key", k: "back" }); return; }
+  if (e.key.length === 1 && !e.ctrlKey && !e.metaKey) { e.preventDefault(); sendCmd({ t: "text", s: e.key }); }
+});
+window.addEventListener("paste", e => {
+  if (!viewSid || $("viewer").hidden) return;
+  const s = e.clipboardData?.getData("text");
+  if (s) { e.preventDefault(); sendCmd({ t: "text", s }); }
+});
 $("kClose").onclick = closeViewer;
 
 let unsub = null;
