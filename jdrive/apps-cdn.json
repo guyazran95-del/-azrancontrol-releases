@@ -88,10 +88,10 @@
     {
       "name": "Pilot",
       "package": "com.azran.jdrive",
-      "versionCode": 82,
-      "version": "0.9.58",
-      "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.58/JDrive-0.9.58.apk",
-      "description": "פיילוט 0.9.58 — תוקן העוזר הקולי שלא שמע את הנהג בג׳אקו; לחיצה ארוכה על כפתור הקול בהגה פותחת את העוזר הקולי; באפליקציה בטלפון חזרו הלשוניות סטטוס, מצלמות, LIVE, שליטה והקלטות עם המכונית; תוקן המסך השחור אחרי עיון באפליקציות אחרונות; תוקן כפתור דבר בהגדרות.",
+      "versionCode": 83,
+      "version": "0.9.59",
+      "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.59/JDrive-0.9.59.apk",
+      "description": "פיילוט 0.9.59 — תוקנה המצלמה הקדמית שנשארה שחורה בג׳אקו 5; Pilot מזהה עכשיו דיסק און קי בנתיבים נוספים; סטטוס הדיסק און קי מוצג מתחת לשורת המצלמות.",
       "icon": "https://cdn.jsdelivr.net/gh/guyazran95-del/-azrancontrol-releases@main/store/icons/com.azran.jdrive.png",
       "recommended": true
     },
