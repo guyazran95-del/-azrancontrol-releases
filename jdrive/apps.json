@@ -88,10 +88,10 @@
     {
       "name": "Pilot",
       "package": "com.azran.jdrive",
-      "versionCode": 81,
-      "version": "0.9.57",
-      "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.57/JDrive-0.9.57.apk",
-      "description": "פיילוט 0.9.57 — עדכון גדול לטלפון ולרכב: מצבי הסתרה מוכנים (מוסך / ולט / שטיפה / ילדים / הכול גלוי) + הסתרה והחזרה לכל אפליקציה בנפרד, כפתור צילום ואבחון לשיתוף ב-WhatsApp, מעבר פרופיל נהג אוטומטי לפי Bluetooth, שדרוג שידור לוח השעונים עם תיקון Waze וכפתור החזרה צף, ובדיקת מוכנות USB לפני הקלטת מצלמות.",
+      "versionCode": 82,
+      "version": "0.9.58",
+      "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.58/JDrive-0.9.58.apk",
+      "description": "פיילוט 0.9.58 — תוקן העוזר הקולי שלא שמע את הנהג בג׳אקו; לחיצה ארוכה על כפתור הקול בהגה פותחת את העוזר הקולי; באפליקציה בטלפון חזרו הלשוניות סטטוס, מצלמות, LIVE, שליטה והקלטות עם המכונית; תוקן המסך השחור אחרי עיון באפליקציות אחרונות; תוקן כפתור דבר בהגדרות.",
       "icon": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/store/icons/com.azran.jdrive.png",
       "recommended": true
     },
