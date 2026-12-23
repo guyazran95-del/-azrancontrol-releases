@@ -171,7 +171,11 @@ async function startPeer(sdp) {
   connStatus("מתחבר לווידאו");
   pc.ontrack = (e) => {
     const v = document.getElementById("screen");
-    v.srcObject = e.streams[0];
+    let stream = (e.streams && e.streams[0]) || v.srcObject;
+    if (!stream) stream = new MediaStream();
+    if (e.track && !stream.getTracks().includes(e.track)) stream.addTrack(e.track);
+    v.srcObject = stream;
+    v.muted = true;
     v.play().catch(() => {});
     document.getElementById("screen").hidden = false;
     document.getElementById("alt").hidden = true;
@@ -181,9 +185,14 @@ async function startPeer(sdp) {
   pc.onicecandidate = (e) => {
     if (e.candidate && car) api("/cars/" + car + "/pilotRemote/viewerIce", "POST", e.candidate.toJSON()).catch(() => {});
   };
-  pc.oniceconnectionstatechange = () => connStatus("מצב חיבור");
+  pc.oniceconnectionstatechange = () => {
+    if (pc.iceConnectionState === "connected" || pc.iceConnectionState === "completed") connStatus("מחובר");
+    else if (pc.iceConnectionState === "failed" || pc.iceConnectionState === "disconnected") connStatus("מתחבר מחדש");
+    else connStatus("מצב חיבור");
+  };
   pc.onconnectionstatechange = () => {
-    if (pc.connectionState === "failed" || pc.connectionState === "disconnected") connStatus("מתחבר מחדש");
+    if (pc.connectionState === "connected") connStatus("מחובר");
+    else if (pc.connectionState === "failed" || pc.connectionState === "disconnected") connStatus("מתחבר מחדש");
     else connStatus("מצב חיבור");
   };
   await pc.setRemoteDescription({ type: "offer", sdp });
