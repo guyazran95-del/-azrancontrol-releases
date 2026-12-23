@@ -1,9 +1,9 @@
 {
-  "version": "0.9.59",
-  "versionCode": 83,
-  "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.59/JDrive-0.9.59.apk",
-  "sha256": "e50d8ef3b06a5f90d76d92914bb1c018a19445c0f20678393c9c2a169a182625",
-  "size": 18898745,
-  "notes": "תוקנה המצלמה הקדמית שנשארה שחורה בג׳אקו 5; Pilot מזהה עכשיו דיסק און קי בנתיבים נוספים; סטטוס הדיסק און קי מוצג מתחת לשורת המצלמות.",
-  "changelog": "תוקנה המצלמה הקדמית שנשארה שחורה בג׳אקו 5; Pilot מזהה עכשיו דיסק און קי בנתיבים נוספים; סטטוס הדיסק און קי מוצג מתחת לשורת המצלמות."
+  "version": "0.9.60",
+  "versionCode": 84,
+  "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.60/JDrive-0.9.60.apk",
+  "sha256": "c3ff8334b3adb793d94c2a3fa58a6c86d273f4c783e11d7d0e9f3f592ca69cbb",
+  "size": 18915129,
+  "notes": "הקלטות המצלמות כוללות עכשיו גם את הקול מהמיקרופון של הרכב. אפשר לכבות את זה במתג \"הקלטת שמע עם המצלמות\" במסך המצלמות.",
+  "changelog": "הקלטות המצלמות כוללות עכשיו גם את הקול מהמיקרופון של הרכב. אפשר לכבות את זה במתג \"הקלטת שמע עם המצלמות\" במסך המצלמות."
 }

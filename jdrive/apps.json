@@ -88,10 +88,10 @@
     {
       "name": "Pilot",
       "package": "com.azran.jdrive",
-      "versionCode": 83,
-      "version": "0.9.59",
-      "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.59/JDrive-0.9.59.apk",
-      "description": "פיילוט 0.9.59 — תוקנה המצלמה הקדמית שנשארה שחורה בג׳אקו 5; Pilot מזהה עכשיו דיסק און קי בנתיבים נוספים; סטטוס הדיסק און קי מוצג מתחת לשורת המצלמות.",
+      "versionCode": 84,
+      "version": "0.9.60",
+      "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.60/JDrive-0.9.60.apk",
+      "description": "פיילוט 0.9.60 — הקלטות המצלמות כוללות עכשיו גם את הקול מהמיקרופון של הרכב. אפשר לכבות את זה במתג \"הקלטת שמע עם המצלמות\" במסך המצלמות.",
       "icon": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/store/icons/com.azran.jdrive.png",
       "recommended": true
     },
