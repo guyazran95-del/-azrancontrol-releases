@@ -88,10 +88,10 @@
     {
       "name": "Pilot",
       "package": "com.azran.jdrive",
-      "versionCode": 84,
-      "version": "0.9.60",
-      "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.60/JDrive-0.9.60.apk",
-      "description": "פיילוט 0.9.60 — הקלטות המצלמות כוללות עכשיו גם את הקול מהמיקרופון של הרכב. אפשר לכבות את זה במתג \"הקלטת שמע עם המצלמות\" במסך המצלמות.",
+      "versionCode": 85,
+      "version": "0.9.61",
+      "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.61/JDrive-0.9.61.apk",
+      "description": "פיילוט 0.9.61 — לשונית ה-Wi-Fi מציגה שוב את הרשתות הזמינות ומאפשרת להתחבר אליהן.",
       "icon": "https://cdn.jsdelivr.net/gh/guyazran95-del/-azrancontrol-releases@main/store/icons/com.azran.jdrive.png",
       "recommended": true
     },

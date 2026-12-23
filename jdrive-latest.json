@@ -1,9 +1,9 @@
 {
-  "version": "0.9.60",
-  "versionCode": 84,
-  "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.60/JDrive-0.9.60.apk",
-  "sha256": "c3ff8334b3adb793d94c2a3fa58a6c86d273f4c783e11d7d0e9f3f592ca69cbb",
-  "size": 18915129,
-  "notes": "הקלטות המצלמות כוללות עכשיו גם את הקול מהמיקרופון של הרכב. אפשר לכבות את זה במתג \"הקלטת שמע עם המצלמות\" במסך המצלמות.",
-  "changelog": "הקלטות המצלמות כוללות עכשיו גם את הקול מהמיקרופון של הרכב. אפשר לכבות את זה במתג \"הקלטת שמע עם המצלמות\" במסך המצלמות."
+  "version": "0.9.61",
+  "versionCode": 85,
+  "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.61/JDrive-0.9.61.apk",
+  "sha256": "657161b46db6017f457a71c56c2751b3bd7dc2172d3f1d32d5b1fecf7e17886d",
+  "size": 18931513,
+  "notes": "לשונית ה-Wi-Fi מציגה שוב את הרשתות הזמינות ומאפשרת להתחבר אליהן.",
+  "changelog": "לשונית ה-Wi-Fi מציגה שוב את הרשתות הזמינות ומאפשרת להתחבר אליהן."
 }
