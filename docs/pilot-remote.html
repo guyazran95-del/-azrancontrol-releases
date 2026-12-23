@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pilot — שליטה מרחוק</title>
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; background: #0d1218; color: #e7eef5; }
+    main { display: grid; grid-template-columns: minmax(0, 1fr) 340px; height: 100vh; }
+    .stage { display: flex; flex-direction: column; min-width: 0; background: #070b10; }
+    header { display: flex; justify-content: space-between; gap: 12px; padding: 12px 16px; background: #151d27; }
+    video, img.stagepic { flex: 1; width: 100%; object-fit: contain; background: #000; min-height: 0; }
+    aside { overflow: auto; padding: 14px; background: #141c25; border-right: 1px solid #2a3848; }
+    h1 { font-size: 18px; margin: 0; }
+    h2 { font-size: 14px; margin: 16px 0 6px; color: #9ec4e6; }
+    button, input, textarea { font: inherit; width: 100%; margin: 4px 0; border-radius: 8px; border: 1px solid #314457; background: #1c2834; color: #e7eef5; padding: 8px; }
+    button { cursor: pointer; background: #1d4f78; }
+    .row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+    textarea, pre { min-height: 110px; white-space: pre-wrap; }
+    pre { background: #0d141c; padding: 8px; border-radius: 8px; max-height: 180px; overflow: auto; }
+    #status { color: #f0c36a; }
+  </style>
+</head>
+<body>
+<main>
+  <section class="stage">
+    <header>
+      <div>
+        <h1>Pilot — שליטה מרחוק</h1>
+        <div id="status">התחבר עם חשבון Google של המנהל</div>
+      </div>
+      <div id="who"></div>
+    </header>
+    <video id="screen" autoplay playsinline></video>
+    <img id="alt" class="stagepic" alt="" hidden>
+  </section>
+  <aside>
+    <button id="login">התחבר עם Google</button>
+    <input id="code" placeholder="קוד מהמסך ברכב" maxlength="8">
+    <button id="join">התחבר לרכב</button>
+    <h2>מסך</h2>
+    <div class="row">
+      <button data-key="back">חזור</button>
+      <button data-key="home">בית</button>
+      <button data-key="recents">אחרונים</button>
+    </div>
+    <div class="row">
+      <button id="main">מסך ראשי</button>
+      <button id="cluster">לוח שעונים</button>
+      <button id="cams">מצלמות</button>
+    </div>
+    <h2>מקלדת</h2>
+    <input id="text" placeholder="אפשר להקליד כאן, כולל עברית">
+    <button id="paste">הדבק מהלוח</button>
+    <h2>קבצים</h2>
+    <input id="file" type="file">
+    <button id="logs">הורד לוג</button>
+    <button id="shot">הורד צילום מסך</button>
+    <button id="clips">רשימת הקלטות</button>
+    <h2>Shell</h2>
+    <textarea id="shell" placeholder="פקודה"></textarea>
+    <button id="runShell">הרץ</button>
+    <pre id="out"></pre>
+  </aside>
+</main>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script>
+firebase.initializeApp({
+  apiKey: "AIzaSyAeT_i7ds4iBJrgRPtY11_3Z2XgNa-U9nA",
+  authDomain: "azrancontrole.firebaseapp.com",
+  databaseURL: "https://azrancontrole-default-rtdb.europe-west1.firebasedatabase.app"
+});
+const DB = "https://azrancontrole-default-rtdb.europe-west1.firebasedatabase.app";
+const auth = firebase.auth();
+let token = "", code = "", car = "", pc = null, dc = null, drag = null;
+let seenIce = new Set(), lastOffer = "", watching = false;
+const status = (t) => document.getElementById("status").textContent = t;
+const out = (t) => document.getElementById("out").textContent = t;
+auth.onAuthStateChanged(async (user) => {
+  document.getElementById("who").textContent = user ? (user.email || "") : "";
+  token = user ? await user.getIdToken() : "";
+  if (user) status("מחובר. הקלד את הקוד שמופיע ברכב.");
+});
+document.getElementById("login").onclick = () => auth.signInWithPopup(new firebase.auth.GoogleAuthProvider());
+document.getElementById("join").onclick = join;
+
+async function api(path, method, body) {
+  const r = await fetch(DB + path + ".json?auth=" + token, {
+    method: method || "GET",
+    body: body === undefined ? undefined : JSON.stringify(body)
+  });
+  if (!r.ok) throw new Error("firebase " + r.status);
+  return r.json();
+}
+async function join() {
+  if (!token) { status("קודם מתחברים עם Google"); return; }
+  code = document.getElementById("code").value.trim().toUpperCase();
+  token = await auth.currentUser.getIdToken(true);
+  const pair = await api("/pair/" + code);
+  if (!pair || !pair.car) { status("הקוד לא נמצא. ודא שהשליטה הופעלה ברכב."); return; }
+  if (pair.exp && Date.now() > pair.exp) { status("הקוד פג. הפעל שוב את השליטה ברכב."); return; }
+  car = pair.car;
+  await api("/cars/" + car + "/claims/" + auth.currentUser.uid, "PUT", code);
+  status("הקוד אושר. ממתין למסך הרכב.");
+  if (!watching) { watching = true; watch(); }
+}
+async function watch() {
+  for (;;) {
+    try {
+      if (car && token) {
+        const iceCfg = await api("/cars/" + car + "/pilotRemote/ice").catch(() => null);
+        window.pilotIce = iceCfg;
+        const offer = await api("/cars/" + car + "/pilotRemote/offer");
+        if (offer && offer.sdp && offer.sdp !== lastOffer) {
+          lastOffer = offer.sdp;
+          await startPeer(offer.sdp);
+        }
+        const ice = await api("/cars/" + car + "/pilotRemote/carIce");
+        if (ice && pc) {
+          for (const key of Object.keys(ice).sort()) {
+            if (seenIce.has(key)) continue;
+            seenIce.add(key);
+            try { await pc.addIceCandidate(ice[key]); } catch (e) {}
+          }
+        }
+      }
+    } catch (e) { status("הרשת נותקה — מתחבר מחדש"); }
+    await new Promise(r => setTimeout(r, 500));
+  }
+}
+function iceServers() {
+  const list = [{ urls: "stun:stun.l.google.com:19302" }];
+  const extra = window.pilotIce;
+  if (Array.isArray(extra)) extra.forEach(s => { if (s && s.urls) list.push(s); });
+  return list;
+}
+async function startPeer(sdp) {
+  if (pc) pc.close();
+  seenIce = new Set();
+  pc = new RTCPeerConnection({ iceServers: iceServers() });
+  pc.ontrack = (e) => {
+    document.getElementById("screen").srcObject = e.streams[0];
+    document.getElementById("screen").hidden = false;
+    document.getElementById("alt").hidden = true;
+    status("מחובר");
+  };
+  pc.ondatachannel = (e) => bind(e.channel);
+  pc.onicecandidate = (e) => {
+    if (e.candidate && car) api("/cars/" + car + "/pilotRemote/viewerIce", "POST", e.candidate.toJSON()).catch(() => {});
+  };
+  pc.onconnectionstatechange = () => {
+    if (pc.connectionState === "connected") status("מחובר");
+    else if (pc.connectionState === "failed" || pc.connectionState === "disconnected") status("מתחבר מחדש");
+  };
+  await pc.setRemoteDescription({ type: "offer", sdp });
+  const answer = await pc.createAnswer();
+  await pc.setLocalDescription(answer);
+  await api("/cars/" + car + "/pilotRemote/answer", "PUT", { type: "answer", sdp: answer.sdp });
+  try {
+    const mic = await navigator.mediaDevices.getUserMedia({ audio: true });
+    mic.getTracks().forEach(t => pc.addTrack(t, mic));
+  } catch (e) {}
+}
+function bind(channel) {
+  dc = channel;
+  dc.onmessage = (e) => {
+    if (typeof e.data !== "string") return;
+    const msg = JSON.parse(e.data);
+    if (msg.out) out(msg.out);
+    if (msg.list) out(msg.list);
+    if (msg.png || msg.jpg || msg.b64) showOrSave(msg);
+    if (msg.note) status(msg.note);
+  };
+}
+function send(obj) { if (dc && dc.readyState === "open") dc.send(JSON.stringify(obj)); }
+const screen = document.getElementById("screen");
+function pos(ev) {
+  const r = screen.getBoundingClientRect();
+  const vw = screen.videoWidth || r.width, vh = screen.videoHeight || r.height;
+  const scale = Math.min(r.width / vw, r.height / vh);
+  const dw = vw * scale, dh = vh * scale;
+  const left = r.left + (r.width - dw) / 2, top = r.top + (r.height - dh) / 2;
+  return { x: Math.min(1, Math.max(0, (ev.clientX - left) / dw)), y: Math.min(1, Math.max(0, (ev.clientY - top) / dh)) };
+}
+screen.onpointerdown = (ev) => { screen.focus(); drag = pos(ev); };
+screen.onpointerup = (ev) => {
+  if (!drag) return;
+  const p = pos(ev);
+  if (Math.hypot(p.x - drag.x, p.y - drag.y) < 0.01) send({ t: "tap", x: p.x, y: p.y });
+  else send({ t: "drag", x: drag.x, y: drag.y, x2: p.x, y2: p.y, ms: 280 });
+  drag = null;
+};
+screen.onwheel = (ev) => { ev.preventDefault(); const p = pos(ev); send({ t: "scroll", x: p.x, y: p.y, dy: Math.round(ev.deltaY) }); };
+screen.tabIndex = 0;
+window.addEventListener("keydown", (ev) => {
+  if (ev.target && (ev.target.tagName === "INPUT" || ev.target.tagName === "TEXTAREA")) return;
+  if (ev.key === "Backspace") { send({ t: "key", k: "del" }); ev.preventDefault(); }
+  else if (ev.key === "Enter") { send({ t: "key", k: "enter" }); ev.preventDefault(); }
+  else if (ev.key === "Escape") send({ t: "key", k: "back" });
+  else if (ev.key.length === 1) { send({ t: "text", s: ev.key }); ev.preventDefault(); }
+});
+document.querySelectorAll("[data-key]").forEach(b => b.onclick = () => send({ t: "key", k: b.dataset.key }));
+document.getElementById("text").addEventListener("keydown", (ev) => {
+  if (ev.key === "Enter") { send({ t: "text", s: ev.target.value }); ev.target.value = ""; }
+});
+document.getElementById("paste").onclick = async () => send({ t: "paste", s: await navigator.clipboard.readText() });
+document.getElementById("runShell").onclick = () => send({ t: "shell", cmd: document.getElementById("shell").value });
+document.getElementById("logs").onclick = () => send({ t: "logs" });
+document.getElementById("shot").onclick = () => send({ t: "shot" });
+document.getElementById("clips").onclick = () => send({ t: "clips" });
+document.getElementById("cams").onclick = () => send({ t: "cameras" });
+document.getElementById("cluster").onclick = () => send({ t: "display", which: "cluster" });
+document.getElementById("main").onclick = () => { document.getElementById("alt").hidden = true; screen.hidden = false; };
+async function sendFile(file) {
+  if (!file || !dc) return;
+  send({ t: "file-begin", name: file.name, size: file.size, kind: file.name.toLowerCase().endsWith(".apk") ? "apk" : "file" });
+  const buf = new Uint8Array(await file.arrayBuffer());
+  for (let i = 0; i < buf.length; i += 12000) {
+    while (dc.bufferedAmount > 256 * 1024) await new Promise(r => setTimeout(r, 30));
+    dc.send(buf.slice(i, i + 12000));
+  }
+  while (dc.bufferedAmount > 0) await new Promise(r => setTimeout(r, 30));
+  send({ t: "file-end" });
+  status("הקובץ נשלח");
+}
+document.getElementById("file").onchange = (ev) => sendFile(ev.target.files[0]);
+document.body.ondragover = (e) => e.preventDefault();
+document.body.ondrop = (e) => { e.preventDefault(); sendFile(e.dataTransfer.files[0]); };
+function showOrSave(msg) {
+  const raw = msg.png || msg.jpg || msg.b64;
+  if (!raw) { status(msg.note || "אין נתונים"); return; }
+  if (msg.which === "cluster" || msg.jpg) {
+    const img = document.getElementById("alt");
+    img.src = "data:image/" + (msg.jpg ? "jpeg" : "png") + ";base64," + raw;
+    img.hidden = false; screen.hidden = true;
+  }
+  const a = document.createElement("a");
+  a.href = "data:application/octet-stream;base64," + raw;
+  a.download = msg.t === "clip" ? "clip.mp4" : (msg.t === "shot" ? "pilot.png" : "pilot-remote.bin");
+  a.click();
+}
+</script>
+</body>
+</html>
