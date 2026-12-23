@@ -1,9 +1,9 @@
 {
-  "version": "0.9.63",
-  "versionCode": 87,
-  "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.63/JDrive-0.9.63.apk",
-  "sha256": "dc017510dddb3d57b68354a87bac516b5e9ddd361cfd43a686021fe44a952867",
-  "size": 30351175,
-  "notes": "הקלטות המצלמות כוללות עכשיו את הקול של הנוסעים מתא הנוסעים.",
-  "changelog": "הקלטות המצלמות כוללות עכשיו את הקול של הנוסעים מתא הנוסעים."
+  "version": "0.9.64",
+  "versionCode": 88,
+  "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.64/JDrive-0.9.64.apk",
+  "sha256": "6069d62d1da5be577d7694f55be327366a64de195aaa3e3d4a307159eb404d1a",
+  "size": 30400327,
+  "notes": "פיילוט 0.9.64 — שליטה ברכב דרך סירי. בדף הטלפון של פיילוט לחצו על הוסף את פיילוט לסירי, ואז אמרו: היי סירי, פיילוט.",
+  "changelog": "פיילוט 0.9.64 — שליטה ברכב דרך סירי. בדף הטלפון של פיילוט לחצו על הוסף את פיילוט לסירי, ואז אמרו: היי סירי, פיילוט."
 }
