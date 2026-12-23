@@ -88,10 +88,10 @@
     {
       "name": "Pilot",
       "package": "com.azran.jdrive",
-      "versionCode": 88,
-      "version": "0.9.64",
-      "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.64/JDrive-0.9.64.apk",
-      "description": "פיילוט 0.9.64 — שליטה ברכב דרך סירי. בדף הטלפון של פיילוט לחצו על הוסף את פיילוט לסירי, ואז אמרו: היי סירי, פיילוט.",
+      "versionCode": 89,
+      "version": "0.9.65",
+      "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.65/JDrive-0.9.65.apk",
+      "description": "פיילוט 0.9.65 — סידור מחדש של לשונית החנות ולשונית השליטה מרחוק במסכים רחבים ונמוכים כמו ג׳אקו 8. הכפתורים קטנים וקריאים, והאפליקציות מסודרות בעמודות בלי רווחים גדולים.",
       "icon": "https://cdn.jsdelivr.net/gh/guyazran95-del/-azrancontrol-releases@main/store/icons/com.azran.jdrive.png",
       "recommended": true
     },
