@@ -88,10 +88,10 @@
     {
       "name": "Pilot",
       "package": "com.azran.jdrive",
-      "versionCode": 90,
-      "version": "0.9.66",
-      "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.66/JDrive-0.9.66.apk",
-      "description": "פיילוט 0.9.66 — מסך המצלמות ומסך הנהגים מסודרים במסכים רחבים ונמוכים כמו ג׳אקו 8; איכות הצפייה במצלמות מהטלפון שופרה; שמע חי מהרכב בצפייה מהטלפון; תוקן חימום וקירור המושבים מהטלפון; מצב הנהיגה שנבחר בפרופיל מוחל כשמחליפים פרופיל וכשמדליקים את הרכב; זיהוי רחב יותר של דיסק און קי.",
+      "versionCode": 91,
+      "version": "0.9.67",
+      "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.67/JDrive-0.9.67.apk",
+      "description": "פיילוט 0.9.67 — תוקן המסך השחור בשליטה מרחוק; הרשאות התקנה ואחסון ל-Aurora ניתנות עכשיו אוטומטית.",
       "icon": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/store/icons/com.azran.jdrive.png",
       "recommended": true
     },
@@ -140,6 +140,15 @@
       "description": "שיקוף מסך מהטלפון למסך הרכב (AirPlay לאייפון ושיקוף לאנדרואיד).",
       "icon": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/store/icons/com.azdrive.airplay.png",
       "recommended": true
+    },
+    {
+      "name": "WhatsApp",
+      "package": "com.whatsapp",
+      "versionCode": 270107149,
+      "version": "2.27.1.71",
+      "url": "https://www.whatsapp.com/android/current/WhatsApp.apk",
+      "description": "וואטסאפ הרשמי — תמיד הגרסה המעודכנת ביותר.",
+      "icon": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/store/icons/com.whatsapp.png"
     }
   ]
 }

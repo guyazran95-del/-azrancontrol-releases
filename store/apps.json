@@ -168,6 +168,15 @@
       "url": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/store/AZAirPlay-0.1.5.apk",
       "icon": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/store/icons/com.azdrive.airplay.png",
       "description": "שיקוף מסך מהטלפון למסך הרכב (AirPlay לאייפון ושיקוף לאנדרואיד)."
+    },
+    {
+      "name": "WhatsApp",
+      "package": "com.whatsapp",
+      "versionCode": 270107149,
+      "version": "2.27.1.71",
+      "url": "https://www.whatsapp.com/android/current/WhatsApp.apk",
+      "description": "וואטסאפ הרשמי — תמיד הגרסה המעודכנת ביותר.",
+      "icon": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/store/icons/com.whatsapp.png"
     }
   ]
 }
