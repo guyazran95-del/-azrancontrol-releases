@@ -88,10 +88,10 @@
     {
       "name": "Pilot",
       "package": "com.azran.jdrive",
-      "versionCode": 86,
-      "version": "0.9.62",
-      "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.62/JDrive-0.9.62.apk",
-      "description": "פיילוט 0.9.62 — כפתור הגדרות ה-Wi-Fi של המערכת פותח עכשיו את עמוד ה-Wi-Fi של הרכב. נוספה לשונית שליטה מרחוק ממחשב נייד.",
+      "versionCode": 87,
+      "version": "0.9.63",
+      "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.63/JDrive-0.9.63.apk",
+      "description": "פיילוט 0.9.63 — הקלטות המצלמות כוללות עכשיו את הקול של הנוסעים מתא הנוסעים.",
       "icon": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/store/icons/com.azran.jdrive.png",
       "recommended": true
     },
