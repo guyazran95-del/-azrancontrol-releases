@@ -12,6 +12,7 @@
     .stage { display: flex; flex-direction: column; min-width: 0; background: #070b10; }
     header { display: flex; justify-content: space-between; gap: 12px; padding: 12px 16px; background: #151d27; }
     video, img.stagepic { flex: 1; width: 100%; object-fit: contain; background: #000; min-height: 0; }
+    video#screen { touch-action: none; user-select: none; -webkit-user-select: none; }
     aside { overflow: auto; padding: 14px; background: #141c25; border-right: 1px solid #2a3848; }
     h1 { font-size: 18px; margin: 0; }
     h2 { font-size: 14px; margin: 16px 0 6px; color: #9ec4e6; }
@@ -21,6 +22,10 @@
     textarea, pre { min-height: 110px; white-space: pre-wrap; }
     pre { background: #0d141c; padding: 8px; border-radius: 8px; max-height: 180px; overflow: auto; }
     #status { color: #f0c36a; }
+    @media (max-width: 820px) {
+      main { grid-template-columns: 1fr; grid-template-rows: 52vh auto; height: auto; min-height: 100dvh; }
+      aside { border-right: 0; border-top: 1px solid #2a3848; }
+    }
   </style>
 </head>
 <body>
@@ -33,7 +38,7 @@
       </div>
       <div id="who"></div>
     </header>
-    <video id="screen" autoplay playsinline></video>
+    <video id="screen" autoplay playsinline muted></video>
     <img id="alt" class="stagepic" alt="" hidden>
   </section>
   <aside>
@@ -51,6 +56,7 @@
       <button id="cluster">לוח שעונים</button>
       <button id="cams">מצלמות</button>
     </div>
+    <button id="audio">שמע מהרכב: כבוי</button>
     <h2>מקלדת</h2>
     <input id="text" placeholder="אפשר להקליד כאן, כולל עברית">
     <button id="paste">הדבק מהלוח</button>
@@ -79,12 +85,32 @@ let token = "", code = "", car = "", pc = null, dc = null, drag = null;
 let seenIce = new Set(), lastOffer = "", watching = false;
 const status = (t) => document.getElementById("status").textContent = t;
 const out = (t) => document.getElementById("out").textContent = t;
+function connStatus(prefix) {
+  const ice = pc ? pc.iceConnectionState : "none";
+  const conn = pc ? pc.connectionState : "none";
+  const ch = dc ? dc.readyState : "none";
+  status((prefix ? prefix + " · " : "") + "ICE " + ice + " · WebRTC " + conn + " · ערוץ " + ch);
+}
+auth.getRedirectResult().catch(() => {});
 auth.onAuthStateChanged(async (user) => {
   document.getElementById("who").textContent = user ? (user.email || "") : "";
   token = user ? await user.getIdToken() : "";
   if (user) status("מחובר. הקלד את הקוד שמופיע ברכב.");
 });
-document.getElementById("login").onclick = () => auth.signInWithPopup(new firebase.auth.GoogleAuthProvider());
+document.getElementById("login").onclick = async () => {
+  const provider = new firebase.auth.GoogleAuthProvider();
+  try {
+    await auth.signInWithPopup(provider);
+  } catch (e) {
+    const codeName = e && e.code;
+    if (codeName === "auth/popup-blocked" || codeName === "auth/operation-not-supported-in-this-environment") {
+      status("חלון ההתחברות נחסם. מעביר להתחברות בדף מלא.");
+      await auth.signInWithRedirect(provider);
+    } else {
+      status("ההתחברות נכשלה: " + ((e && (e.message || e.code)) || e));
+    }
+  }
+};
 document.getElementById("join").onclick = join;
 
 async function api(path, method, body) {
@@ -140,25 +166,31 @@ function iceServers() {
 async function startPeer(sdp) {
   if (pc) pc.close();
   seenIce = new Set();
+  dc = null;
   pc = new RTCPeerConnection({ iceServers: iceServers() });
+  connStatus("מתחבר לווידאו");
   pc.ontrack = (e) => {
-    document.getElementById("screen").srcObject = e.streams[0];
+    const v = document.getElementById("screen");
+    v.srcObject = e.streams[0];
+    v.play().catch(() => {});
     document.getElementById("screen").hidden = false;
     document.getElementById("alt").hidden = true;
-    status("מחובר");
+    connStatus("הווידאו התקבל");
   };
   pc.ondatachannel = (e) => bind(e.channel);
   pc.onicecandidate = (e) => {
     if (e.candidate && car) api("/cars/" + car + "/pilotRemote/viewerIce", "POST", e.candidate.toJSON()).catch(() => {});
   };
+  pc.oniceconnectionstatechange = () => connStatus("מצב חיבור");
   pc.onconnectionstatechange = () => {
-    if (pc.connectionState === "connected") status("מחובר");
-    else if (pc.connectionState === "failed" || pc.connectionState === "disconnected") status("מתחבר מחדש");
+    if (pc.connectionState === "failed" || pc.connectionState === "disconnected") connStatus("מתחבר מחדש");
+    else connStatus("מצב חיבור");
   };
   await pc.setRemoteDescription({ type: "offer", sdp });
   const answer = await pc.createAnswer();
   await pc.setLocalDescription(answer);
   await api("/cars/" + car + "/pilotRemote/answer", "PUT", { type: "answer", sdp: answer.sdp });
+  connStatus("נשלחה תשובה לרכב");
   try {
     const mic = await navigator.mediaDevices.getUserMedia({ audio: true });
     mic.getTracks().forEach(t => pc.addTrack(t, mic));
@@ -166,6 +198,9 @@ async function startPeer(sdp) {
 }
 function bind(channel) {
   dc = channel;
+  connStatus("ערוץ הנתונים נפתח");
+  dc.onopen = () => connStatus("ערוץ הנתונים פתוח");
+  dc.onclose = () => connStatus("ערוץ הנתונים נסגר");
   dc.onmessage = (e) => {
     if (typeof e.data !== "string") return;
     const msg = JSON.parse(e.data);
@@ -214,6 +249,11 @@ document.getElementById("clips").onclick = () => send({ t: "clips" });
 document.getElementById("cams").onclick = () => send({ t: "cameras" });
 document.getElementById("cluster").onclick = () => send({ t: "display", which: "cluster" });
 document.getElementById("main").onclick = () => { document.getElementById("alt").hidden = true; screen.hidden = false; };
+document.getElementById("audio").onclick = () => {
+  screen.muted = !screen.muted;
+  document.getElementById("audio").textContent = screen.muted ? "שמע מהרכב: כבוי" : "שמע מהרכב: פועל";
+  screen.play().catch(() => {});
+};
 async function sendFile(file) {
   if (!file || !dc) return;
   send({ t: "file-begin", name: file.name, size: file.size, kind: file.name.toLowerCase().endsWith(".apk") ? "apk" : "file" });
