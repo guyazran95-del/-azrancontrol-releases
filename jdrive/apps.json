@@ -88,10 +88,10 @@
     {
       "name": "Pilot",
       "package": "com.azran.jdrive",
-      "versionCode": 91,
-      "version": "0.9.67",
-      "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.67/JDrive-0.9.67.apk",
-      "description": "פיילוט 0.9.67 — תוקן המסך השחור בשליטה מרחוק; הרשאות התקנה ואחסון ל-Aurora ניתנות עכשיו אוטומטית.",
+      "versionCode": 92,
+      "version": "0.9.68",
+      "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.68/JDrive-0.9.68.apk",
+      "description": "פיילוט 0.9.68 — עוזר קולי משודרג (מסך מפוצל, פתיחת אפליקציות בלוח השעונים, סאנרוף, וילון גג, חלונות, מראות, מיזוג, כיסאות ומצבי נהיגה) + שיפור יציבות וידאו בשליטה מרחוק.",
       "icon": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/store/icons/com.azran.jdrive.png",
       "recommended": true
     },
