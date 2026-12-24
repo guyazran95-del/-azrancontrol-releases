@@ -177,6 +177,15 @@
       "url": "https://www.whatsapp.com/android/current/WhatsApp.apk",
       "description": "וואטסאפ הרשמי — תמיד הגרסה המעודכנת ביותר.",
       "icon": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/store/icons/com.whatsapp.png"
+    },
+    {
+      "name": "Commander",
+      "package": "com.byd.autocommander",
+      "versionCode": 1,
+      "version": "1.0",
+      "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/store-commander-v1.0/Commander.apk",
+      "description": "אפליקציית אוטומציה ושליטה מתקדמת לרכבי BYD.",
+      "icon": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/store/icons/com.byd.autocommander.png"
     }
   ]
 }
