@@ -88,10 +88,10 @@
     {
       "name": "Pilot",
       "package": "com.azran.jdrive",
-      "versionCode": 97,
-      "version": "0.9.73",
-      "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.73/JDrive-0.9.73.apk",
-      "description": "פיילוט 0.9.73 — תיקון זיהוי מילת ההתעוררות (\"היי פיילוט\") בג׳אקו 5, הוספת ניווט קולי לכתובת ב-Waze, ותיקון ניתוק חיבור השליטה מהטלפון (\"אין חיבור לרכב\").",
+      "versionCode": 98,
+      "version": "0.9.74",
+      "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.74/JDrive-0.9.74.apk",
+      "description": "פיילוט 0.9.74 — חיבור מצב סנטרי (Camping Mode) ל-MCU בג׳אקו 5, תיקון זיהוי \"היי פיילוט\", ניווט קולי לכתובת ב-Waze ותיקון יציבות החיבור מהטלפון.",
       "icon": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/store/icons/com.azran.jdrive.png",
       "recommended": true
     },

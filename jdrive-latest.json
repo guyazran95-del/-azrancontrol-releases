@@ -1,9 +1,9 @@
 {
-  "version": "0.9.73",
-  "versionCode": 97,
-  "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.73/JDrive-0.9.73.apk",
-  "sha256": "dd696bd027f30427dc7c5e9a6db638869367b19b3744227ecabb0324ef9667db",
-  "size": 30502727,
-  "notes": "תיקון זיהוי מילת ההתעוררות (\"היי פיילוט\") בג׳אקו 5, הוספת ניווט קולי לכתובת ב-Waze, ותיקון ניתוק חיבור השליטה מהטלפון (\"אין חיבור לרכב\").",
-  "changelog": "תיקון זיהוי מילת ההתעוררות (\"היי פיילוט\") בג׳אקו 5, הוספת ניווט קולי לכתובת ב-Waze, ותיקון ניתוק חיבור השליטה מהטלפון (\"אין חיבור לרכב\")."
+  "version": "0.9.74",
+  "versionCode": 98,
+  "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.74/JDrive-0.9.74.apk",
+  "sha256": "da2cef3c1b8b42a3f81742684d74d69395830d0c65e6338c3507534717a1943c",
+  "size": 30519111,
+  "notes": "חיבור מצב סנטרי (Camping Mode) ל-MCU בג׳אקו 5, תיקון זיהוי \"היי פיילוט\", ניווט קולי לכתובת ב-Waze ותיקון יציבות החיבור מהטלפון.",
+  "changelog": "חיבור מצב סנטרי (Camping Mode) ל-MCU בג׳אקו 5, תיקון זיהוי \"היי פיילוט\", ניווט קולי לכתובת ב-Waze ותיקון יציבות החיבור מהטלפון."
 }
