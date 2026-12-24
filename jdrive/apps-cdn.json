@@ -88,10 +88,10 @@
     {
       "name": "Pilot",
       "package": "com.azran.jdrive",
-      "versionCode": 92,
-      "version": "0.9.68",
-      "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.68/JDrive-0.9.68.apk",
-      "description": "פיילוט 0.9.68 — עוזר קולי משודרג (מסך מפוצל, פתיחת אפליקציות בלוח השעונים, סאנרוף, וילון גג, חלונות, מראות, מיזוג, כיסאות ומצבי נהיגה) + שיפור יציבות וידאו בשליטה מרחוק.",
+      "versionCode": 93,
+      "version": "0.9.69",
+      "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.69/JDrive-0.9.69.apk",
+      "description": "פיילוט 0.9.69 — תיקון החלת פרופיל נהג: פתיחת וילון וגג שמש, החלה אוטומטית אמינה בהנעה עם שמירה ברקע על מצב נסיעה וסטייה מנתיב (כשהמתג פעיל), והחלה מלאה בהחלפת נהג.",
       "icon": "https://cdn.jsdelivr.net/gh/guyazran95-del/-azrancontrol-releases@main/store/icons/com.azran.jdrive.png",
       "recommended": true
     },
