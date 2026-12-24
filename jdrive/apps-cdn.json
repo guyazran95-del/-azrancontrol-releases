@@ -88,10 +88,10 @@
     {
       "name": "Pilot",
       "package": "com.azran.jdrive",
-      "versionCode": 101,
-      "version": "0.9.77",
-      "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.77/JDrive-0.9.77.apk",
-      "description": "פיילוט 0.9.77 — תיקון מלא להאזנה ל\"היי פיילוט\" — מעבר ישיר למסלול המיקרופון המוגבר שעובד בכפתור \"דבר\", שליחת קטע קצר בלי לחכות לשקט מוחלט ברכב, ושחרור אוטומטי של ההאזנה אחרי סגירת החלון הקולי",
+      "versionCode": 102,
+      "version": "0.9.78",
+      "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.78/JDrive-0.9.78.apk",
+      "description": "פיילוט 0.9.78 — תיקון שורשי ל\"היי פיילוט\" — סנכרון קצב הדגימה האמיתי של המיקרופון (48kHz→16kHz) כדי שההקלטה תישלח בקצב תקין ולא מואט פי 3, כולל שורת סטטוס חיה בהגדרות. תיקון קבוע לעוזר הצף — חוזר אוטומטית למסך אחרי עדכון גרסה, ריסטארט או התעוררות ומוצמד מחדש אם נעלם, כל עוד המתג דלוק בהגדרות",
       "icon": "https://cdn.jsdelivr.net/gh/guyazran95-del/-azrancontrol-releases@main/store/icons/com.azran.jdrive.png",
       "recommended": true
     },
