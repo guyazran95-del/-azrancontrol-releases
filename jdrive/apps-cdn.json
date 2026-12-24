@@ -88,10 +88,10 @@
     {
       "name": "Pilot",
       "package": "com.azran.jdrive",
-      "versionCode": 99,
-      "version": "0.9.75",
-      "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.75/JDrive-0.9.75.apk",
-      "description": "פיילוט 0.9.75 — תיקון שמירת לשונית הגדרות אנרגיה בפרופיל נהג, מניעת הקפצת יוטיוב בהחלקת Waze ללוח המחוונים, תיקון ניתוק השליטה מהטלפון וזיהוי מהיר ואוטומטי של \"היי פיילוט\".",
+      "versionCode": 100,
+      "version": "0.9.76",
+      "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.76/JDrive-0.9.76.apk",
+      "description": "פיילוט 0.9.76 — תיקון ריצוד/שיבוש מסך בהקלטת מצלמות לדיסק-און-קי בג'אקו 5 (מעבר לקידוד תוכנה נקי ב-CPU במקום קודאק חומרה). לשונית \"סנטרי\" נפרדת בהקלטות — גם במסך הרכב וגם באפליקציית הטלפון (הפרדה בין נסיעות להקלטות סנטרי).",
       "icon": "https://cdn.jsdelivr.net/gh/guyazran95-del/-azrancontrol-releases@main/store/icons/com.azran.jdrive.png",
       "recommended": true
     },
