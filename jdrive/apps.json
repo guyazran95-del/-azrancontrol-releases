@@ -88,10 +88,10 @@
     {
       "name": "Pilot",
       "package": "com.azran.jdrive",
-      "versionCode": 94,
-      "version": "0.9.70",
-      "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.70/JDrive-0.9.70.apk",
-      "description": "פיילוט 0.9.70 — תיקון החזרת Waze מלוח השעונים למסך הגדול (כולל מחוות שתי אצבעות ימינה בג׳אקו 5).",
+      "versionCode": 95,
+      "version": "0.9.71",
+      "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.71/JDrive-0.9.71.apk",
+      "description": "פיילוט 0.9.71 — תיקון ריצוד ופס שלג במסך המצלמות בג׳אקו 5, איחוד זיהוי USB למניעת עצירת הקלטה, ותיקון סדר המצלמות בהקלטה המרובעת.",
       "icon": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/store/icons/com.azran.jdrive.png",
       "recommended": true
     },

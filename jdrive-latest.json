@@ -1,9 +1,9 @@
 {
-  "version": "0.9.70",
-  "versionCode": 94,
-  "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.70/JDrive-0.9.70.apk",
-  "sha256": "9b94a754498b2f55db8cea7502d28e8bb0252e32fa1d1018c1d7cb225dd34bea",
-  "size": 30486343,
-  "notes": "תיקון החזרת Waze מלוח השעונים למסך הגדול (כולל מחוות שתי אצבעות ימינה בג׳אקו 5).",
-  "changelog": "תיקון החזרת Waze מלוח השעונים למסך הגדול (כולל מחוות שתי אצבעות ימינה בג׳אקו 5)."
+  "version": "0.9.71",
+  "versionCode": 95,
+  "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.71/JDrive-0.9.71.apk",
+  "sha256": "879a47930e49a3b9b7372c907f72cbd7631e6e2ccaf9dc2cf9212c89a461a5db",
+  "size": 30469959,
+  "notes": "תיקון ריצוד ופס שלג במסך המצלמות בג׳אקו 5, איחוד זיהוי USB למניעת עצירת הקלטה, ותיקון סדר המצלמות בהקלטה המרובעת.",
+  "changelog": "תיקון ריצוד ופס שלג במסך המצלמות בג׳אקו 5, איחוד זיהוי USB למניעת עצירת הקלטה, ותיקון סדר המצלמות בהקלטה המרובעת."
 }
