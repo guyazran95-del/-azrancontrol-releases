@@ -1,9 +1,9 @@
 {
-  "version": "0.9.74",
-  "versionCode": 98,
-  "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.74/JDrive-0.9.74.apk",
-  "sha256": "da2cef3c1b8b42a3f81742684d74d69395830d0c65e6338c3507534717a1943c",
+  "version": "0.9.75",
+  "versionCode": 99,
+  "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.75/JDrive-0.9.75.apk",
+  "sha256": "9eab689f3e77395f50af40c1ae05c4328abf493226af200bf0085e9008c15365",
   "size": 30519111,
-  "notes": "חיבור מצב סנטרי (Camping Mode) ל-MCU בג׳אקו 5, תיקון זיהוי \"היי פיילוט\", ניווט קולי לכתובת ב-Waze ותיקון יציבות החיבור מהטלפון.",
-  "changelog": "חיבור מצב סנטרי (Camping Mode) ל-MCU בג׳אקו 5, תיקון זיהוי \"היי פיילוט\", ניווט קולי לכתובת ב-Waze ותיקון יציבות החיבור מהטלפון."
+  "notes": "תיקון שמירת לשונית הגדרות אנרגיה בפרופיל נהג, מניעת הקפצת יוטיוב בהחלקת Waze ללוח המחוונים, תיקון ניתוק השליטה מהטלפון וזיהוי מהיר ואוטומטי של \"היי פיילוט\".",
+  "changelog": "תיקון שמירת לשונית הגדרות אנרגיה בפרופיל נהג, מניעת הקפצת יוטיוב בהחלקת Waze ללוח המחוונים, תיקון ניתוק השליטה מהטלפון וזיהוי מהיר ואוטומטי של \"היי פיילוט\"."
 }
