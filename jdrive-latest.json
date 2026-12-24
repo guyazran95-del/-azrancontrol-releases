@@ -1,9 +1,9 @@
 {
-  "version": "0.9.71",
-  "versionCode": 95,
-  "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.71/JDrive-0.9.71.apk",
-  "sha256": "879a47930e49a3b9b7372c907f72cbd7631e6e2ccaf9dc2cf9212c89a461a5db",
-  "size": 30469959,
-  "notes": "תיקון ריצוד ופס שלג במסך המצלמות בג׳אקו 5, איחוד זיהוי USB למניעת עצירת הקלטה, ותיקון סדר המצלמות בהקלטה המרובעת.",
-  "changelog": "תיקון ריצוד ופס שלג במסך המצלמות בג׳אקו 5, איחוד זיהוי USB למניעת עצירת הקלטה, ותיקון סדר המצלמות בהקלטה המרובעת."
+  "version": "0.9.72",
+  "versionCode": 96,
+  "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.72/JDrive-0.9.72.apk",
+  "sha256": "0c3f4c50a83f82bfb99d748f71cdfe4d110cece3331c6b36f15c76d3fb0af21b",
+  "size": 30502727,
+  "notes": "הוספת מילת התעוררות ללא ידיים (\"היי פיילוט\") לעוזרת הקולית, ותיקון השהיית הפקודות באפליקציית השליטה מהטלפון.",
+  "changelog": "הוספת מילת התעוררות ללא ידיים (\"היי פיילוט\") לעוזרת הקולית, ותיקון השהיית הפקודות באפליקציית השליטה מהטלפון."
 }
