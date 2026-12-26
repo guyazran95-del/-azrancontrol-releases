@@ -410,7 +410,10 @@ function renderSubs(docs) {
     const active = !blocked && (paid || now < trialEnd);
     const pending = !!v.plate && !paid && !blocked;
     const gift = paid && v.trialGrant === true;   // a free week the owner granted, not a paid subscription
+    const lifetime = v.lifetime === true;
+    const isLifetime = paid && (lifetime || paidUntil >= Date.parse("2090-01-01T00:00:00Z"));
     return { id: dc.id, model: v.model || "רכב", ver: v.version || "", paid, active, paidUntil, trialEnd, blocked, pending, gift,
+             lifetime, isLifetime,
              plate: v.plate || "", vin: v.vin || "", owner: v.ownerName || "",
              seen: v.lastSeen?.toMillis ? v.lastSeen.toMillis() : 0 };
   }).sort((a, b) => (b.pending - a.pending) || (a.active - b.active) || (a.paid - b.paid));
@@ -433,21 +436,54 @@ function renderSubs(docs) {
     const info = document.createElement("div"); info.className = "info";
     const name = document.createElement("div"); name.className = "name";
     name.textContent = (it.plate ? "🚗 " + it.plate + " · " : "") + it.model + " · קוד " + it.id.slice(0, 8).toUpperCase();
+    const isPilot = (it.model || "").startsWith("Pilot");
+    const isLifetime = it.paid && (it.lifetime === true || it.paidUntil >= Date.parse("2090-01-01T00:00:00Z"));
     const meta = document.createElement("div"); meta.className = "meta";
     meta.textContent = it.blocked ? "חסום"
+      : isLifetime ? "פתוח לכל החיים ✓"
       : it.gift ? ("שבוע ניסיון שאישרת · עד " + fmtDate(it.paidUntil))
       : it.paid ? ("מנוי עד " + fmtDate(it.paidUntil))
       : it.active ? ("ניסיון עד " + fmtDate(it.trialEnd) + (it.pending ? " · ממתין לאישור" : ""))
       : !it.pending ? "פג תוקף"
       : it.paidUntil ? "התקופה הסתיימה · ממתין לתשלום"
       : it.trialEnd ? "ניסיון הסתיים · ממתין לאישור"
+      : isPilot ? "🆕 רכב Pilot · ממתין לאישור שלך"
       : "🆕 ביקש שבוע ניסיון · ממתין לאישור שלך";
-    meta.style.color = it.blocked ? "var(--bad)" : it.gift ? "var(--warn)" : it.paid ? "var(--ok)" : it.active ? "var(--warn)" : "var(--bad)";
+    meta.style.color = it.blocked ? "var(--bad)" : isLifetime ? "var(--ok)" : it.gift ? "var(--warn)" : it.paid ? "var(--ok)" : it.active ? "var(--warn)" : "var(--bad)";
     const more = document.createElement("div"); more.className = "meta";
     more.textContent = [it.owner, it.vin ? ("שלדה " + it.vin + (vinCount[it.vin] > 1 ? " ⚠️ מופיעה " + vinCount[it.vin] + " פעמים" : "")) : (it.plate ? "שלדה: טרם התקבלה" : "לא נרשם מספר רכב"),
       it.ver ? "גרסה " + it.ver : "", it.seen ? "נראה " + fmtDate(it.seen) : ""].filter(Boolean).join(" · ");
     info.append(name, meta, more);
     const btns = document.createElement("div"); btns.style.cssText = "display:flex;flex-direction:column;gap:6px";
+    const blk = document.createElement("button"); blk.className = "small";
+    blk.textContent = it.blocked ? "בטל חסימה" : "דחה / חסום";
+    blk.onclick = async () => {
+      if (!it.blocked && !confirm("לחסום את הרכב " + (it.plate || it.id.slice(0, 8)) + "? האפליקציה תפסיק לעבוד בו.")) return;
+      blk.disabled = true;
+      try {
+        await setDoc(doc(db, "licenses", it.id), { blocked: !it.blocked }, { merge: true });
+        toast(it.blocked ? "החסימה בוטלה" : "הרכב נחסם");
+      } catch (e) { toast(friendly(e), 6000); }
+      blk.disabled = false;
+    };
+    if (isPilot) {
+      // Pilot cars are approved for life. No 1-year extend and no 1-week trial on these rows.
+      if (!(isLifetime && !it.blocked)) {
+        const btn = document.createElement("button"); btn.className = "primary small";
+        btn.textContent = "אשר לכל החיים";
+        btn.onclick = async () => {
+          btn.disabled = true;
+          try {
+            await setDoc(doc(db, "licenses", it.id), { paidUntil: Timestamp.fromDate(new Date("2099-12-31T23:59:59Z")), blocked: false, trialGrant: false, lifetime: true }, { merge: true });
+            toast("רכב Pilot אושר ונפתח לכל החיים ✓");
+          } catch (e) { toast(friendly(e), 6000); }
+          btn.disabled = false;
+        };
+        btns.append(btn, blk);
+      } else {
+        btns.append(blk);
+      }
+    } else {
     const btn = document.createElement("button"); btn.className = "primary small";
     btn.textContent = (it.paid && !it.gift) ? "הארך שנה" : "אשר והפעל (שנה)";
     btn.onclick = async () => {
@@ -459,17 +495,6 @@ function renderSubs(docs) {
         toast("הרכב אושר והמנוי הופעל ✓");
       } catch (e) { toast(friendly(e), 6000); }
       btn.disabled = false;
-    };
-    const blk = document.createElement("button"); blk.className = "small";
-    blk.textContent = it.blocked ? "בטל חסימה" : "דחה / חסום";
-    blk.onclick = async () => {
-      if (!it.blocked && !confirm("לחסום את הרכב " + (it.plate || it.id.slice(0, 8)) + "? האפליקציה תפסיק לעבוד בו.")) return;
-      blk.disabled = true;
-      try {
-        await setDoc(doc(db, "licenses", it.id), { blocked: !it.blocked }, { merge: true });
-        toast(it.blocked ? "החסימה בוטלה" : "הרכב נחסם");
-      } catch (e) { toast(friendly(e), 6000); }
-      blk.disabled = false;
     };
     // A free week granted by the owner. Not offered on a real paid subscription, so it can never shorten one.
     const wk = document.createElement("button"); wk.className = "small";
@@ -485,6 +510,7 @@ function renderSubs(docs) {
       wk.disabled = false;
     };
     if (it.paid && !it.gift) btns.append(btn, blk); else btns.append(btn, wk, blk);
+    }
     card.append(info, btns); box.append(card);
   }
 }
