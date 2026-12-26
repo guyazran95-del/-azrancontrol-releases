@@ -1,9 +1,9 @@
 {
-  "version": "0.9.79",
-  "versionCode": 103,
-  "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.79/JDrive-0.9.79.apk",
-  "sha256": "d514f34bb581f3599914751cb93f136e80cf51b960a7f8a46e866320eab7b574",
-  "size": 30551879,
-  "notes": "הפעלת רכב קלה מהטלפון דרך פאנל הניהול (כמו ב-AZ Drive), עם שמירת רכבים קיימים וגיבוי קוד ידני",
-  "changelog": "הפעלת רכב קלה מהטלפון דרך פאנל הניהול (כמו ב-AZ Drive), עם שמירת רכבים קיימים וגיבוי קוד ידני"
+  "version": "0.9.80",
+  "versionCode": 104,
+  "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.80/JDrive-0.9.80.apk",
+  "sha256": "e47115c796f4d77a21a7485c4275f376250d8375b15994d7cf6c2344e0766e69",
+  "size": 30568263,
+  "notes": "האזנה אוטומטית מיד אחרי \"היי פיילוט\", הפעלת עוזרת קולית מכפתור ההגה, מניעת פקודות שווא מרעש רקע, והודעה ברורה על מפתח Gemini שגוי",
+  "changelog": "האזנה אוטומטית מיד אחרי \"היי פיילוט\", הפעלת עוזרת קולית מכפתור ההגה, מניעת פקודות שווא מרעש רקע, והודעה ברורה על מפתח Gemini שגוי"
 }
