@@ -88,10 +88,10 @@
     {
       "name": "Pilot",
       "package": "com.azran.jdrive",
-      "versionCode": 105,
-      "version": "0.9.81",
-      "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.81/JDrive-0.9.81.apk",
-      "description": "פיילוט 0.9.81 — כפתור \"חבר Wi-Fi\" ישירות במסך ההפעלה של Pilot + חיווי מצב אינטרנט חי. רישום ובדיקת רישיון אוטומטית ברגע שחוזרים מהגדרות ה-Wi-Fi (וגם בפתיחת המסך). תיקון רישום ראשוני לפאנל הניהול ורענון אסימון Firebase ישן",
+      "versionCode": 106,
+      "version": "0.9.82",
+      "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.82/JDrive-0.9.82.apk",
+      "description": "פיילוט 0.9.82 — בחירת מיקום חלון צף ופיצול מסך עם הדמייה ויזואלית ברורה. גלריית הקלטות חדשה עם תמונות ממוזערות (Thumbnails) של הסרטונים וסינון הכל/נעולים. נגן הקלטות משודרג עם מד זמן (SeekBar) להרצה קדימה ואחורה. כפתור נעילה לכל הקלטה המגן עליה מפני דריסה אוטומטית או מחיקה בשוגג",
       "icon": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/store/icons/com.azran.jdrive.png",
       "recommended": true
     },
