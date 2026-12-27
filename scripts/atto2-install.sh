@@ -1,0 +1,36 @@
+cd /data/local/tmp
+G=https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/store
+R=https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/atto2-apks
+dl(){ f=$1; u=$2; z=$3; rm -f "$f"; i=0
+ while [ $i -lt 10 ]; do
+  curl -fSL --http1.1 -C - --connect-timeout 15 --speed-time 20 --speed-limit 10000 "$u" -o "$f" 2>/dev/null
+  s=$(stat -c %s "$f" 2>/dev/null)
+  [ "$s" = "$z" ] && return 0
+  i=$((i+1)); echo "   retry $i ($s/$z)..."; sleep 2
+ done
+ return 1; }
+inst(){ p=$1; z=$2; f=$3; s=$(stat -c %s "$f" 2>/dev/null)
+ if [ "$s" != "$z" ]; then echo "!! $p failed ($s/$z)"; rm -f "$f"; return; fi
+ pm uninstall --user 10 $p >/dev/null 2>&1; pm uninstall --user 0 $p >/dev/null 2>&1; pm uninstall $p >/dev/null 2>&1
+ cat "$f" | pm install -i com.android.vending -S "$z"
+ cmd package install-existing --user 10 $p >/dev/null 2>&1; pm enable --user 10 $p >/dev/null 2>&1; rm -f "$f"; }
+pm disable-user --user 10 com.byd.drivingrestriction >/dev/null 2>&1
+settings put global verifier_verify_adb_installs 0
+settings put global package_verifier_enable 0
+echo "== 1/12 XEQ"; dl a.apk "$G/XEQ-20.13.0-atto2.apk" 7906878; inst com.frack.xeq 7906878 a.apk
+echo "== 2/12 Electro"; dl a.apk "$G/Electro-1.11.2-atto2.apk" 8932958; inst br.com.rory.electro 8932958 a.apk
+echo "== 3/12 Televizo"; dl a.apk "$R/televizo194-do.apk" 18615370; inst com.ottplay.ottplay 18615370 a.apk
+echo "== 4/12 Telegram"; dl a.apk "$R/telegram-do.apk" 98088757; inst org.telegram.messenger.web 98088757 a.apk
+echo "== 5/12 MediaBox"; dl a.apk "$G/MediaBox-1.0.76-atto2.apk" 97013696; inst com.box.iceage.plus 97013696 a.apk
+echo "== 6/12 Waze"; dl p1 "$G/Waze-4.102.0.2-atto2.apk.001" 41943040 && dl p2 "$G/Waze-4.102.0.2-atto2.apk.002" 41943040 && dl p3 "$G/Waze-4.102.0.2-atto2.apk.003" 18126036 && cat p1 p2 p3 > a.apk; rm -f p1 p2 p3; inst com.waze 102012116 a.apk
+echo "== 7/12 Firefox"; dl p1 "$G/Firefox-161.0-atto2.apk.001" 94371840 && dl p2 "$G/Firefox-161.0-atto2.apk.002" 43287338 && cat p1 p2 > a.apk; rm -f p1 p2; inst org.mozilla.firefox 137659178 a.apk
+echo "== 8/12 MicroG RE"; dl a.apk "$R/MicroG-RE-7.6.2-evo-do.apk" 113704543; inst app.revanced.android.gms 113704543 a.apk
+echo "== 9/12 YouTube ReVanced"; dl p1 "$G/YouTube-ReVanced-21.16.256-atto2.apk.001" 94371840 && dl p2 "$G/YouTube-ReVanced-21.16.256-atto2.apk.002" 94371840 && dl p3 "$G/YouTube-ReVanced-21.16.256-atto2.apk.003" 7158285 && cat p1 p2 p3 > a.apk; rm -f p1 p2 p3; inst app.revanced.android.youtube 195901965 a.apk
+echo "== 10/12 YouTube Morphe"; dl a.apk "$R/YouTube-Morphe-21.35.448-evo-do.apk" 115544554; inst app.morphe.android.youtube 115544554 a.apk
+echo "== 11/12 OverDrive"; dl a.apk "$R/overdrive70-do.apk" 194800141; inst com.overdrive.app 194800141 a.apk
+echo "== 12/12 AZ Drive"; dl a.apk "$R/azdrive-0.330.5-do.apk" 50212063
+if [ "$(stat -c %s a.apk 2>/dev/null)" = "50212063" ] && cat a.apk | pm install -r -i com.android.vending -S 50212063; then :; else q=$(pm path com.azrancontrol.app | head -n1 | cut -d: -f2); [ -n "$q" ] && cat "$q" | pm install -r -i com.android.vending -S $(stat -c %s "$q"); fi
+cmd package install-existing --user 10 com.azrancontrol.app >/dev/null 2>&1; pm enable --user 10 com.azrancontrol.app >/dev/null 2>&1; rm -f a.apk
+echo "======== RESULT ========"
+for p in com.azrancontrol.app com.overdrive.app com.frack.xeq br.com.rory.electro com.ottplay.ottplay org.telegram.messenger.web com.box.iceage.plus com.waze org.mozilla.firefox app.revanced.android.gms app.revanced.android.youtube app.morphe.android.youtube; do if pm list packages --user 10 | grep -qx "package:$p"; then echo "OK $p"; else echo "MISSING $p"; fi; done
+echo "DONE"
