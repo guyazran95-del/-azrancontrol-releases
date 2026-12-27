@@ -88,12 +88,12 @@
     {
       "name": "Pilot",
       "package": "com.azran.jdrive",
-      "versionCode": 107,
-      "version": "0.9.83",
-      "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.83/JDrive-0.9.83.apk",
-      "size": 30640908,
-      "sha256": "255cf156b254673af30e66ccc28434c043d35167cbebec2b38ed25ff3b450b9e",
-      "description": "פיילוט 0.9.83 — פרופילי נהג לפי מפתח, מצב חכם לגג ולמושבים לפי טמפרטורה חיצונית, כפתור עזרה צף עם תפריט רדיאלי, חלונות WhatsApp עם סגירה אוטומטית ונגן הודעות קוליות, גלריית DVR360 משודרגת, ואנשי קשר מועדפים",
+      "versionCode": 108,
+      "version": "0.9.84",
+      "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.84/JDrive-0.9.84.apk",
+      "size": 30690154,
+      "sha256": "3724ee1f2392a32627cc0d2ebbe0d4d00de873a005d3eb39f1d0f5e03c6fc410",
+      "description": "פיילוט 0.9.84 — הורדת סרטוני DVR360 לטלפון בסריקת QR, נעילת אירוע חירום בלחיצה/מחווה/קול, עוזר קולי חכם בעברית לשליטה ברכב/ווייז/וואטסאפ, ו״איפה חניתי״ אוטומטי עם תמונת מצלמה קדמית ומיקום GPS",
       "icon": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/store/icons/com.azran.jdrive.png",
       "recommended": true
     },
