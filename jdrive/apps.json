@@ -88,10 +88,12 @@
     {
       "name": "Pilot",
       "package": "com.azran.jdrive",
-      "versionCode": 106,
-      "version": "0.9.82",
-      "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.82/JDrive-0.9.82.apk",
-      "description": "פיילוט 0.9.82 — בחירת מיקום חלון צף ופיצול מסך עם הדמייה ויזואלית ברורה. גלריית הקלטות חדשה עם תמונות ממוזערות (Thumbnails) של הסרטונים וסינון הכל/נעולים. נגן הקלטות משודרג עם מד זמן (SeekBar) להרצה קדימה ואחורה. כפתור נעילה לכל הקלטה המגן עליה מפני דריסה אוטומטית או מחיקה בשוגג",
+      "versionCode": 107,
+      "version": "0.9.83",
+      "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.83/JDrive-0.9.83.apk",
+      "size": 30640908,
+      "sha256": "255cf156b254673af30e66ccc28434c043d35167cbebec2b38ed25ff3b450b9e",
+      "description": "פיילוט 0.9.83 — פרופילי נהג לפי מפתח, מצב חכם לגג ולמושבים לפי טמפרטורה חיצונית, כפתור עזרה צף עם תפריט רדיאלי, חלונות WhatsApp עם סגירה אוטומטית ונגן הודעות קוליות, גלריית DVR360 משודרגת, ואנשי קשר מועדפים",
       "icon": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/store/icons/com.azran.jdrive.png",
       "recommended": true
     },
