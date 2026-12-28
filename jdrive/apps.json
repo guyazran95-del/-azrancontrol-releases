@@ -88,12 +88,12 @@
     {
       "name": "Pilot",
       "package": "com.azran.jdrive",
-      "versionCode": 111,
-      "version": "0.9.87",
-      "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.87/JDrive-0.9.87.apk",
+      "versionCode": 112,
+      "version": "0.9.88",
+      "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.88/JDrive-0.9.88.apk",
       "size": 30706534,
-      "sha256": "92d65914b255d7012c7d436ca323f9aea1ff4e63085279468d3bc663d2120117",
-      "description": "פיילוט 0.9.87 — תיקון התראות וואטסאפ קופצות בג׳אקו 7: הפעלה אוטומטית של הרשאת ההתראות וחיבור מחדש של המאזין אחרי עדכון, תיקון סינון ותצוגת ההתראות, וסטטוס חי + כפתור בדיקת התראה בהגדרות.",
+      "sha256": "93e2da18b76f31f9f615be1f9df06667e5c584fa6fa92e47e22449c651bd2c46",
+      "description": "פיילוט 0.9.88 — תיקון תצוגת תפריט ימין וכפתור DVR360 בג׳אקו 8, התאמת כל 4 המצלמות למסך אחד ללא גלילה, תיקון חיתוך כפתורי ההקלטה משמאל וצמצום הדילאי בפתיחת מצלמות בלייב.",
       "icon": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/store/icons/com.azran.jdrive.png",
       "recommended": true
     },
