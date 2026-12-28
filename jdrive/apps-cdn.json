@@ -88,12 +88,12 @@
     {
       "name": "Pilot",
       "package": "com.azran.jdrive",
-      "versionCode": 108,
-      "version": "0.9.84",
-      "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.84/JDrive-0.9.84.apk",
-      "size": 30690154,
-      "sha256": "3724ee1f2392a32627cc0d2ebbe0d4d00de873a005d3eb39f1d0f5e03c6fc410",
-      "description": "פיילוט 0.9.84 — הורדת סרטוני DVR360 לטלפון בסריקת QR, נעילת אירוע חירום בלחיצה/מחווה/קול, עוזר קולי חכם בעברית לשליטה ברכב/ווייז/וואטסאפ, ו״איפה חניתי״ אוטומטי עם תמונת מצלמה קדמית ומיקום GPS",
+      "versionCode": 109,
+      "version": "0.9.85",
+      "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.85/JDrive-0.9.85.apk",
+      "size": 30706532,
+      "sha256": "3ef3ec1501654202e4d5fab456cfc21c9e1b57a4cae9761383692e8001f75f68",
+      "description": "פיילוט 0.9.85 — תיקון ידית שינוי הגודל במסך מפוצל: נצמדת לקו הפיצול האמיתי, לא נתקעת על המסך, ונעלמת אוטומטית ביציאה מפיצול או בלחיצה כפולה/ארוכה.",
       "icon": "https://cdn.jsdelivr.net/gh/guyazran95-del/-azrancontrol-releases@main/store/icons/com.azran.jdrive.png",
       "recommended": true
     },
