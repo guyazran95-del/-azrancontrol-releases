@@ -88,12 +88,12 @@
     {
       "name": "Pilot",
       "package": "com.azran.jdrive",
-      "versionCode": 112,
-      "version": "0.9.88",
-      "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.88/JDrive-0.9.88.apk",
-      "size": 30706534,
-      "sha256": "93e2da18b76f31f9f615be1f9df06667e5c584fa6fa92e47e22449c651bd2c46",
-      "description": "פיילוט 0.9.88 — תיקון תצוגת תפריט ימין וכפתור DVR360 בג׳אקו 8, התאמת כל 4 המצלמות למסך אחד ללא גלילה, תיקון חיתוך כפתורי ההקלטה משמאל וצמצום הדילאי בפתיחת מצלמות בלייב.",
+      "versionCode": 113,
+      "version": "0.9.89",
+      "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.89/JDrive-0.9.89.apk",
+      "size": 30723051,
+      "sha256": "f2797812701ed58aa92153045bd20d3b8a5dd58ffc8db6344dd5d25cce982f4c",
+      "description": "פיילוט 0.9.89 — תיקון העוזרת הקולית Gemini, הפעלת Gemini מכפתור ההגה כמו Cockpit, תיקון הודעות וואטסאפ צפות + בחירת סגירה אחרי 5 שניות או עד מענה, ומצלמת DVR360 במסך מלא נקי בג׳אקו 8.",
       "icon": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/store/icons/com.azran.jdrive.png",
       "recommended": true
     },
