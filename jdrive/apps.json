@@ -88,12 +88,12 @@
     {
       "name": "Pilot",
       "package": "com.azran.jdrive",
-      "versionCode": 113,
-      "version": "0.9.89",
-      "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.89/JDrive-0.9.89.apk",
-      "size": 30723051,
-      "sha256": "f2797812701ed58aa92153045bd20d3b8a5dd58ffc8db6344dd5d25cce982f4c",
-      "description": "פיילוט 0.9.89 — תיקון העוזרת הקולית Gemini, הפעלת Gemini מכפתור ההגה כמו Cockpit, תיקון הודעות וואטסאפ צפות + בחירת סגירה אחרי 5 שניות או עד מענה, ומצלמת DVR360 במסך מלא נקי בג׳אקו 8.",
+      "versionCode": 114,
+      "version": "0.9.90",
+      "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.90/JDrive-0.9.90.apk",
+      "size": 30723058,
+      "sha256": "9a9b69b368fac3025fc98627b31a2e776f2dab2bfd817a2756a8a1aad5f2a028",
+      "description": "פתיחת המראות במחוות הקיפול/פתיחה, וחזרה למסך מלא אחרי יציאה מפיצול מסך, כולל פעולת \"מסך מלא\" בהאב.",
       "icon": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/store/icons/com.azran.jdrive.png",
       "recommended": true
     },
