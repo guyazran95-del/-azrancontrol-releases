@@ -39,6 +39,17 @@ echo "== 11/12 All-FM Radio"; dl a.apk "$R/allfm-do.apk" 16921299; inst kaplande
 echo "== 12/12 AZ Drive"; dl a.apk "$R/azdrive-0.330.5-do.apk" 50212063
 if [ "$(stat -c %s a.apk 2>/dev/null)" = "50212063" ] && cat a.apk | pm install -r -i com.android.vending -S 50212063; then :; else q=$(pm path com.azrancontrol.app | head -n1 | cut -d: -f2); [ -n "$q" ] && cat "$q" | pm install -r -i com.android.vending -S $(stat -c %s "$q"); fi
 cmd package install-existing --user 10 com.azrancontrol.app >/dev/null 2>&1; pm enable --user 10 com.azrancontrol.app >/dev/null 2>&1; rm -f a.apk
+# AZ Drive on user 10: enable its accessibility service (keeps any services already enabled) and exempt it from battery optimization,
+# so 2-finger gestures come back after the EVO wakes from sleep without opening AZ Drive.
+AZ_A11Y=com.azrancontrol.app/com.azrancontrol.app.AzrA11yService
+CUR_A11Y=$(settings get --user 10 secure enabled_accessibility_services 2>/dev/null)
+case ":$CUR_A11Y:" in
+ *":$AZ_A11Y:"*) ;;
+ *) if [ -z "$CUR_A11Y" ] || [ "$CUR_A11Y" = "null" ]; then settings put --user 10 secure enabled_accessibility_services "$AZ_A11Y"
+    else settings put --user 10 secure enabled_accessibility_services "$CUR_A11Y:$AZ_A11Y"; fi ;;
+esac
+settings put --user 10 secure accessibility_enabled 1
+dumpsys deviceidle whitelist +com.azrancontrol.app >/dev/null 2>&1 || true
 echo "======== RESULT ========"
 for p in com.azrancontrol.app com.overdrive.app com.frack.xeq com.ottplay.ottplay org.telegram.messenger.web com.box.iceage.plus com.waze org.mozilla.firefox app.revanced.android.gms app.morphe.android.youtube com.whatsapp kaplandev.allfmplayer; do if pm list packages --user 10 | grep -qx "package:$p"; then echo "OK $p"; else echo "MISSING $p"; fi; done
 echo "DONE"
