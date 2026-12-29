@@ -1,9 +1,9 @@
 {
-  "version": "0.9.95",
-  "versionCode": 119,
-  "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.95/JDrive-0.9.95.apk",
-  "sha256": "88b2a67ab0f567582a99859dbbc4b05668501691e0b4487b1b5c866e91a15fdd",
-  "size": 30805135,
-  "notes": "שליטה ומצלמות מהטלפון דרך האינטרנט, מסך סטטוס, אקלים, ופקודות קוליות לסגירת חלונות, Waze ומסך מפוצל.",
-  "changelog": "שליטה ומצלמות מהטלפון דרך האינטרנט, מסך סטטוס, אקלים, ופקודות קוליות לסגירת חלונות, Waze ומסך מפוצל."
+  "version": "0.9.96",
+  "versionCode": 120,
+  "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.96/JDrive-0.9.96.apk",
+  "sha256": "feed67bcf7dc87c259faaac16f1201c37ca1f1e300f1683d971a938e6ff3bcf5",
+  "size": 30821619,
+  "notes": "הקלטה רק כשיש USB מחובר. צפייה חיה במצלמות נשארת בלי USB. חיבור הטלפון לרכב נשאר פתוח ולא נופל כל כמה שניות.",
+  "changelog": "הקלטה רק כשיש USB מחובר. צפייה חיה במצלמות נשארת בלי USB. חיבור הטלפון לרכב נשאר פתוח ולא נופל כל כמה שניות."
 }

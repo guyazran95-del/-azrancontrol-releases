@@ -34,11 +34,15 @@
     .temp { font-size: 42px; font-weight: 800; direction: ltr; text-align: center; background: linear-gradient(90deg, #38bdf8, #f43f5e); -webkit-background-clip: text; background-clip: text; color: transparent; }
     .row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     #note { color: #9fb0c5; font-size: 13px; }
+    #link { font-size: 13px; font-weight: 700; margin: 0 0 8px; }
+    #link.ok { color: #86efac; }
+    #link.wait { color: #fcd34d; }
   </style>
 </head>
 <body>
 <main>
   <h1>Pilot</h1>
+  <div id="link" class="wait">מתחבר…</div>
   <div id="note">הזינו את קוד הצימוד והסוד שמופיעים במסך Remote ברכב.</div>
   <div class="card" id="pairCard">
     <input id="code" placeholder="קוד צימוד" maxlength="8" autocomplete="off">
@@ -99,8 +103,14 @@ firebase.initializeApp({
 });
 const DB = "https://azrancontrole-default-rtdb.europe-west1.firebasedatabase.app";
 const auth = firebase.auth();
-let token = "", car = "", secret = "", focus = null, lan = "";
+const SAVE = "pilotPhonePair";
+let token = "", car = "", secret = "", focus = null, looping = false, lastStatus = null;
 const note = (t) => document.getElementById("note").textContent = t;
+const link = (state, text) => {
+  const el = document.getElementById("link");
+  el.className = state;
+  el.textContent = text;
+};
 async function api(path, method, body) {
   const r = await fetch(DB + path + ".json?auth=" + token, {
     method: method || "GET",
@@ -117,29 +127,55 @@ document.querySelectorAll(".tabs button").forEach((btn) => {
     if (btn.dataset.tab === "cameras") watchFrames();
   };
 });
-document.getElementById("join").onclick = join;
-async function join() {
+document.getElementById("join").onclick = () => join(false);
+async function ensureAuth() {
+  await auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);
   if (!auth.currentUser) await auth.signInAnonymously();
-  token = await auth.currentUser.getIdToken(true);
-  const code = document.getElementById("code").value.trim().toUpperCase();
-  secret = document.getElementById("secret").value.trim();
-  const pair = await api("/pair/" + code);
-  if (!pair || !pair.car) { note("הקוד לא נמצא. ודאו שהרכב מחובר לאינטרנט."); return; }
-  car = pair.car;
-  await api("/cars/" + car + "/claims/" + auth.currentUser.uid, "PUT", code);
-  document.getElementById("pairCard").style.display = "none";
-  note("מחובר לרכב דרך האינטרנט");
-  loop();
+  token = await auth.currentUser.getIdToken();
+}
+async function join(restored) {
+  try {
+    await ensureAuth();
+    const saved = JSON.parse(localStorage.getItem(SAVE) || "null");
+    const code = (restored && saved ? saved.code : document.getElementById("code").value).trim().toUpperCase();
+    secret = restored && saved ? saved.secret : document.getElementById("secret").value.trim();
+    const pair = await api("/pair/" + code);
+    if (!pair || !pair.car) { note("הקוד לא נמצא. ודאו שהרכב מחובר לאינטרנט."); link("wait", "מתחבר מחדש"); return; }
+    car = pair.car;
+    await api("/cars/" + car + "/claims/" + auth.currentUser.uid, "PUT", code);
+    localStorage.setItem(SAVE, JSON.stringify({code, secret, car}));
+    document.getElementById("pairCard").style.display = "none";
+    note("מחובר לרכב דרך האינטרנט");
+    link("ok", "מחובר");
+    if (!looping) { looping = true; loop(); }
+  } catch (e) {
+    link("wait", "מתחבר מחדש");
+    note("אין קשר כרגע. החיבור יישמר ויחזור לבד.");
+  }
+}
+async function beat() {
+  if (!car || document.visibilityState === "hidden") return;
+  await api("/cars/" + car + "/phoneRemote/viewer", "PUT", {at: Date.now()});
+  if (document.getElementById("cameras").classList.contains("on")) await watchFrames();
 }
 async function loop() {
   for (;;) {
     try {
+      if (!auth.currentUser) await ensureAuth();
       token = await auth.currentUser.getIdToken();
+      await beat();
+      const presence = await api("/cars/" + car + "/phoneRemote/presence");
+      const fresh = presence && presence.online && (Date.now() - (presence.at || 0) < 25000);
+      link(fresh ? "ok" : "wait", fresh ? "מחובר" : "מתחבר מחדש");
       const st = await api("/cars/" + car + "/phoneRemote/status");
-      if (st) paint(st);
+      if (st) { lastStatus = st; paint(st); }
       if (document.getElementById("cameras").classList.contains("on")) await paintFrames();
-    } catch (e) { note("אין קשר לרכב כרגע"); }
-    await new Promise((r) => setTimeout(r, 900));
+    } catch (e) {
+      link("wait", "מתחבר מחדש");
+      if (lastStatus) paint(lastStatus);
+    }
+    const cameras = document.getElementById("cameras").classList.contains("on");
+    await new Promise((r) => setTimeout(r, cameras ? 900 : 2500));
   }
 }
 function paint(st) {
@@ -222,6 +258,11 @@ document.querySelectorAll("[data-seat]").forEach((btn) => btn.onclick = () => {
 });
 document.getElementById("temp").onchange = (e) => send("op=tempSet&value=" + e.target.value);
 document.getElementById("fan").onchange = (e) => send("op=fanSet&value=" + e.target.value);
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && car) beat().catch(() => link("wait", "מתחבר מחדש")); });
+window.addEventListener("online", () => { if (localStorage.getItem(SAVE)) join(true); });
+auth.onAuthStateChanged(() => {
+  if (localStorage.getItem(SAVE) && !car) join(true);
+});
 </script>
 </body>
 </html>
