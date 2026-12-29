@@ -1,9 +1,9 @@
 {
-  "version": "0.9.94",
-  "versionCode": 118,
-  "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.94/JDrive-0.9.94.apk",
-  "sha256": "9f4911dbe3b055818a5e4f520864ca9b3fe39b32064a8b7e0606baf59042f87f",
-  "size": 30788604,
-  "notes": "פיצול מסך נשאר פתוח ואפשר לשנות את גודל החצאים. אחרי Home וויז ויוטיוב נפתחים שוב על כל המסך.",
-  "changelog": "פיצול מסך נשאר פתוח ואפשר לשנות את גודל החצאים. אחרי Home וויז ויוטיוב נפתחים שוב על כל המסך."
+  "version": "0.9.95",
+  "versionCode": 119,
+  "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.95/JDrive-0.9.95.apk",
+  "sha256": "88b2a67ab0f567582a99859dbbc4b05668501691e0b4487b1b5c866e91a15fdd",
+  "size": 30805135,
+  "notes": "שליטה ומצלמות מהטלפון דרך האינטרנט, מסך סטטוס, אקלים, ופקודות קוליות לסגירת חלונות, Waze ומסך מפוצל.",
+  "changelog": "שליטה ומצלמות מהטלפון דרך האינטרנט, מסך סטטוס, אקלים, ופקודות קוליות לסגירת חלונות, Waze ומסך מפוצל."
 }

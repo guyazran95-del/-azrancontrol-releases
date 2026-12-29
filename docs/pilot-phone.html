@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Pilot בטלפון</title>
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; background: #070b12; color: #eaf1fa; }
+    main { max-width: 520px; margin: 0 auto; padding: 16px 14px 88px; }
+    h1 { font-size: 22px; margin: 0 0 8px; }
+    .card { background: #121a26; border: 1px solid #243246; border-radius: 18px; padding: 14px; margin: 12px 0; }
+    input, button { font: inherit; width: 100%; margin: 6px 0; border-radius: 12px; border: 1px solid #314457; background: #1c2834; color: #eaf1fa; padding: 10px; }
+    button { background: #1d4f78; cursor: pointer; }
+    .tabs { position: fixed; bottom: 0; left: 0; right: 0; display: grid; grid-template-columns: repeat(3, 1fr); background: #0d1520; border-top: 1px solid #243246; }
+    .tabs button { margin: 0; border: 0; border-radius: 0; background: transparent; }
+    .tabs button.on { color: #7dd3fc; }
+    .panel { display: none; } .panel.on { display: block; }
+    .banner { border-radius: 14px; padding: 10px 12px; font-weight: 700; margin: 8px 0; }
+    .banner.bad { background: #4c1520; color: #fecdd3; }
+    .banner.ok { background: #0d3328; color: #bbf7d8; }
+    .car { position: relative; height: 280px; display: grid; place-items: center; }
+    .car img { height: 250px; }
+    .mark { position: absolute; width: 18px; height: 18px; border-radius: 50%; background: #64748b; border: 2px solid #fff; }
+    .mark.open { background: #f43f5e; }
+    .quad { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .quad figure { margin: 0; position: relative; background: #000; border-radius: 12px; overflow: hidden; }
+    .quad img, #single img { width: 100%; display: block; min-height: 110px; object-fit: cover; }
+    .stamp { position: absolute; left: 8px; bottom: 6px; font-size: 11px; background: rgba(0,0,0,.55); padding: 2px 6px; border-radius: 8px; direction: ltr; }
+    #single { display: none; position: relative; }
+    #single.on { display: block; }
+    .slider { width: 100%; accent-color: #38bdf8; }
+    .temp { font-size: 42px; font-weight: 800; direction: ltr; text-align: center; background: linear-gradient(90deg, #38bdf8, #f43f5e); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    #note { color: #9fb0c5; font-size: 13px; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Pilot</h1>
+  <div id="note">הזינו את קוד הצימוד והסוד שמופיעים במסך Remote ברכב.</div>
+  <div class="card" id="pairCard">
+    <input id="code" placeholder="קוד צימוד" maxlength="8" autocomplete="off">
+    <input id="secret" placeholder="סוד הטלפון" autocomplete="off">
+    <button id="join" type="button">התחבר לרכב</button>
+  </div>
+  <section id="status" class="panel on">
+    <div id="banner" class="banner ok">ממתין לנתוני הרכב</div>
+    <div class="card car">
+      <img id="top" alt="מבט על הרכב" src="cars/jaecoo5_top.png">
+      <i class="mark" id="mRoof" style="top:46%;left:48%"></i>
+    </div>
+    <div class="card" id="climateLine">אקלים: —</div>
+  </section>
+  <section id="cameras" class="panel">
+    <div class="quad" id="quad"></div>
+    <div id="single"><img id="singleImg" alt=""><span class="stamp" id="singleStamp"></span></div>
+    <div class="row">
+      <button type="button" id="snap">צילום</button>
+      <button type="button" id="grid">רשת 2×2</button>
+    </div>
+  </section>
+  <section id="controls" class="panel">
+    <div class="card">
+      <div class="temp" id="tempNow">—</div>
+      <input class="slider" id="temp" type="range" min="15" max="31" value="22">
+      <div class="row">
+        <button type="button" data-op="acOn">מזגן פועל</button>
+        <button type="button" data-op="acOff">מזגן כבוי</button>
+      </div>
+      <label>מאוורר <input class="slider" id="fan" type="range" min="1" max="10" value="3"></label>
+      <div class="row">
+        <button type="button" data-op="windows" data-dir="close">סגור חלונות</button>
+        <button type="button" data-op="windows" data-dir="open">פתח חלונות</button>
+      </div>
+      <div class="row">
+        <button type="button" data-seat="driver-heat">חימום נהג</button>
+        <button type="button" data-seat="driver-vent">אוורור נהג</button>
+        <button type="button" data-seat="pass-heat">חימום נוסע</button>
+        <button type="button" data-seat="pass-vent">אוורור נוסע</button>
+      </div>
+      <div id="seatLine">מושבים: —</div>
+    </div>
+  </section>
+</main>
+<nav class="tabs">
+  <button type="button" data-tab="status" class="on">סטטוס</button>
+  <button type="button" data-tab="cameras">מצלמות</button>
+  <button type="button" data-tab="controls">אקלים</button>
+</nav>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script>
+firebase.initializeApp({
+  apiKey: "AIzaSyAeT_i7ds4iBJrgRPtY11_3Z2XgNa-U9nA",
+  authDomain: "azrancontrole.firebaseapp.com",
+  databaseURL: "https://azrancontrole-default-rtdb.europe-west1.firebasedatabase.app"
+});
+const DB = "https://azrancontrole-default-rtdb.europe-west1.firebasedatabase.app";
+const auth = firebase.auth();
+let token = "", car = "", secret = "", focus = null, lan = "";
+const note = (t) => document.getElementById("note").textContent = t;
+async function api(path, method, body) {
+  const r = await fetch(DB + path + ".json?auth=" + token, {
+    method: method || "GET",
+    headers: body ? {"Content-Type": "application/json"} : undefined,
+    body: body ? JSON.stringify(body) : undefined
+  });
+  if (!r.ok) throw new Error("firebase " + r.status);
+  return r.json();
+}
+document.querySelectorAll(".tabs button").forEach((btn) => {
+  btn.onclick = () => {
+    document.querySelectorAll(".tabs button").forEach((b) => b.classList.toggle("on", b === btn));
+    document.querySelectorAll(".panel").forEach((p) => p.classList.toggle("on", p.id === btn.dataset.tab));
+    if (btn.dataset.tab === "cameras") watchFrames();
+  };
+});
+document.getElementById("join").onclick = join;
+async function join() {
+  if (!auth.currentUser) await auth.signInAnonymously();
+  token = await auth.currentUser.getIdToken(true);
+  const code = document.getElementById("code").value.trim().toUpperCase();
+  secret = document.getElementById("secret").value.trim();
+  const pair = await api("/pair/" + code);
+  if (!pair || !pair.car) { note("הקוד לא נמצא. ודאו שהרכב מחובר לאינטרנט."); return; }
+  car = pair.car;
+  await api("/cars/" + car + "/claims/" + auth.currentUser.uid, "PUT", code);
+  document.getElementById("pairCard").style.display = "none";
+  note("מחובר לרכב דרך האינטרנט");
+  loop();
+}
+async function loop() {
+  for (;;) {
+    try {
+      token = await auth.currentUser.getIdToken();
+      const st = await api("/cars/" + car + "/phoneRemote/status");
+      if (st) paint(st);
+      if (document.getElementById("cameras").classList.contains("on")) await paintFrames();
+    } catch (e) { note("אין קשר לרכב כרגע"); }
+    await new Promise((r) => setTimeout(r, 900));
+  }
+}
+function paint(st) {
+  const body = st.body || {};
+  const open = body.open || [];
+  const banner = document.getElementById("banner");
+  if (open.length) {
+    banner.className = "banner bad";
+    banner.textContent = body.summary || ("פתוח: " + open.join(", "));
+  } else if (body.sunroof === false || body.shade === false) {
+    banner.className = "banner ok";
+    banner.textContent = "הפתחים שהרכב מדווח עליהם סגורים";
+  } else {
+    banner.className = "banner bad";
+    banner.textContent = body.summary || "אין אות פתיחה מהרכב";
+  }
+  document.getElementById("mRoof").classList.toggle("open", body.sunroof === true);
+  const model = st.carModel || "jaecoo5";
+  document.getElementById("top").src = "cars/" + model + "_top.png";
+  document.getElementById("climateLine").textContent = "אקלים: " + (st.tempC ?? "—") + "° · מאוורר " + (st.fan ?? "—");
+  if (st.tempC) { document.getElementById("tempNow").textContent = st.tempC + "°"; document.getElementById("temp").value = st.tempC; }
+  if (st.fan) document.getElementById("fan").value = st.fan;
+  document.getElementById("seatLine").textContent = "מושבים: נהג " + (st.seatHeatD ?? "—") + "/" + (st.seatVentD ?? "—") + " · נוסע " + (st.seatHeatP ?? "—") + "/" + (st.seatVentP ?? "—");
+}
+async function watchFrames() {
+  if (!car) return;
+  await api("/cars/" + car + "/phoneRemote/watch", "PUT", {at: Date.now()});
+}
+async function paintFrames() {
+  await watchFrames();
+  const frames = await api("/cars/" + car + "/phoneRemote/frames");
+  if (!frames) return;
+  const stamp = new Date(frames.at || Date.now()).toLocaleTimeString("he-IL");
+  const quad = document.getElementById("quad");
+  if (!quad.dataset.ready) {
+    quad.innerHTML = ["front","rear","left","right"].map((id) => `<figure data-cam="${id}"><img alt="${id}"><span class="stamp"></span></figure>`).join("");
+    quad.dataset.ready = "1";
+    quad.querySelectorAll("figure").forEach((fig) => fig.onclick = () => openCam(fig.dataset.cam));
+  }
+  ["front","rear","left","right"].forEach((id) => {
+    if (!frames[id]) return;
+    const fig = quad.querySelector(`[data-cam="${id}"]`);
+    fig.querySelector("img").src = "data:image/jpeg;base64," + frames[id];
+    fig.querySelector(".stamp").textContent = stamp;
+  });
+  if (focus && frames[focus]) {
+    document.getElementById("singleImg").src = "data:image/jpeg;base64," + frames[focus];
+    document.getElementById("singleStamp").textContent = stamp;
+  }
+}
+function openCam(id) {
+  focus = id;
+  document.getElementById("quad").style.display = "none";
+  document.getElementById("single").classList.add("on");
+}
+document.getElementById("grid").onclick = () => {
+  focus = null;
+  document.getElementById("single").classList.remove("on");
+  document.getElementById("quad").style.display = "grid";
+};
+document.getElementById("snap").onclick = () => {
+  const src = focus ? document.getElementById("singleImg").src : document.querySelector("#quad img")?.src;
+  if (!src) return;
+  const a = document.createElement("a");
+  a.href = src; a.download = "pilot-camera.jpg"; a.click();
+};
+async function send(query) {
+  if (!car) return;
+  const id = String(Date.now());
+  await api("/cars/" + car + "/phoneRemote/cmd", "PUT", {id, token: secret, query});
+  note("הפקודה נשלחה");
+}
+document.querySelectorAll("[data-op]").forEach((btn) => btn.onclick = () => {
+  const dir = btn.dataset.dir ? "&dir=" + btn.dataset.dir : "";
+  send("op=" + btn.dataset.op + dir);
+});
+document.querySelectorAll("[data-seat]").forEach((btn) => btn.onclick = () => {
+  const [who, kind] = btn.dataset.seat.split("-");
+  send("op=seat&who=" + who + "&kind=" + kind);
+});
+document.getElementById("temp").onchange = (e) => send("op=tempSet&value=" + e.target.value);
+document.getElementById("fan").onchange = (e) => send("op=fanSet&value=" + e.target.value);
+</script>
+</body>
+</html>
