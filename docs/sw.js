@@ -1,5 +1,5 @@
-const CACHE = "azdrive-phone-03546";
-const SHELL = ["./?v=0.354.6", "./index.html?v=0.354.6", "./manifest.webmanifest?v=0.354.6"];
+const CACHE = "azdrive-phone-03547";
+const SHELL = ["./?v=0.354.7", "./index.html?v=0.354.7", "./manifest.webmanifest?v=0.354.7"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener("fetch", e => {
