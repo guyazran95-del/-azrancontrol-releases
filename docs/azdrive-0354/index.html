@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="AZ Drive">
-<link rel="manifest" href="manifest.webmanifest?v=0.354.2">
+<link rel="manifest" href="manifest.webmanifest?v=0.354.3">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -265,7 +265,7 @@ body.debug #camDiag,body.debug #camStatus{display:block}
   </div>
 </section>
 
-<p class="ver">v0.354.2</p>
+<p class="ver">v0.354.3</p>
 
 <nav class="nav">
   <button class="on" data-tab="car">רכב</button>
@@ -366,7 +366,7 @@ const raw = p => `${DB}/${p}.json${TOKEN ? "?auth=" + TOKEN : ""}`;
 function toast(t){ const el=$("#toast"); el.textContent=t; el.classList.add("on"); setTimeout(()=>el.classList.remove("on"), 2200); }
 function showPair(on){ $("#pair").classList.toggle("on", on); }
 function step(id){ ["stepLogin","stepCar","stepLegacy"].forEach(x => $("#"+x).style.display = x===id ? "block" : "none"); }
-const ASSET_V = "0.354.2";
+const ASSET_V = "0.354.3";
 const DEBUG = QP.get("debug") === "1" || localStorage.getItem("az_debug") === "1";
 if(DEBUG) document.body.classList.add("debug");
 const CAR_DIR = (LOCAL || location.pathname.includes("azdrive-0354")) ? "cars/" : "azdrive-0354/cars/";
@@ -512,7 +512,62 @@ async function claimCar(code){
   if(!j || !j.car) throw new Error("קוד הקישור לא נמצא או שפג תוקפו.");
   const w = await fetch(raw(`cars/${j.car}/claims/${USER.uid}`), { method: "PUT", body: JSON.stringify(code) });
   if(!w.ok) throw new Error("הקישור נדחה (" + w.status + ").");
-  localStorage.setItem("carUid", j.car);
+  rememberCar(j.car, localStorage.getItem("carCode"));
+}
+function rememberCar(uid, code){
+  if(uid) localStorage.setItem("carUid", uid);
+  if(code) localStorage.setItem("carCode", String(code).toUpperCase());
+  const saved = JSON.parse(localStorage.getItem("az_cars") || "[]");
+  const key = (uid || "") + "|" + (code || "");
+  if(key !== "|" && !saved.includes(key)){ saved.push(key); localStorage.setItem("az_cars", JSON.stringify(saved.slice(-8))); }
+}
+async function nodeStamp(root, token){
+  const q = token ? "?auth=" + token : "";
+  const read = async (path) => {
+    try{
+      const r = await fetch(`${DB}${root}/${path}.json${q}`, {cache:"no-store"});
+      if(!r.ok) return null;
+      return await r.json();
+    }catch(e){ return null; }
+  };
+  const hb = await read("cam/hb");
+  const info = await read("info");
+  const frameT = await read("cam/frame/t");
+  const stamp = Math.max(Number(hb && hb.t) || 0, Number(info && info.ts) || 0, Number(frameT) || 0);
+  return { stamp, info, hb };
+}
+async function resolveLiveCar(){
+  const candidates = [];
+  const uid = localStorage.getItem("carUid");
+  const code = localStorage.getItem("carCode");
+  if(uid && TOKEN) candidates.push({ root:"/cars/" + uid, token:TOKEN, label:"מחובר", uid, code });
+  if(code) candidates.push({ root:"/track/" + code, token:"", label:"רכב " + code, uid, code });
+  for(const key of JSON.parse(localStorage.getItem("az_cars") || "[]")){
+    const [savedUid, savedCode] = String(key).split("|");
+    if(savedUid && TOKEN) candidates.push({ root:"/cars/" + savedUid, token:TOKEN, label:"מחובר", uid:savedUid, code:savedCode });
+    if(savedCode) candidates.push({ root:"/track/" + savedCode, token:"", label:"רכב " + savedCode, uid:savedUid, code:savedCode });
+  }
+  let best = null;
+  const seen = new Set();
+  for(const c of candidates){
+    if(seen.has(c.root)) continue;
+    seen.add(c.root);
+    const got = await nodeStamp(c.root, c.token);
+    const row = Object.assign({}, c, got);
+    if(!best || row.stamp > best.stamp) best = row;
+  }
+  if(best && best.info){
+    if(best.info.carUid) rememberCar(best.info.carUid, best.info.code || best.code);
+    else if(best.info.code) rememberCar(best.uid, best.info.code);
+  }
+  return best;
+}
+async function connectFreshest(){
+  const best = await resolveLiveCar();
+  if(!best) return false;
+  rememberCar(best.uid, best.code);
+  connect(best.root, best.label || "מחובר");
+  return true;
 }
 auth.onAuthStateChanged(async user => {
   USER = user;
@@ -520,15 +575,13 @@ auth.onAuthStateChanged(async user => {
     TOKEN = await user.getIdToken();
     $("#whoami").textContent = user.email || "";
     const pc = QP.get("pair");
-    if(pc && !localStorage.getItem("carUid")){ try{ await claimCar(pc); }catch(e){ $("#pairErr").textContent = e.message; } }
-    const car = localStorage.getItem("carUid");
-    if(car) connect("/cars/" + car, "מחובר");
-    else { showPair(true); step("stepCar"); }
+    if(pc){ try{ await claimCar(pc); }catch(e){ $("#pairErr").textContent = e.message; } }
+    if(await connectFreshest()) return;
+    showPair(true); step("stepCar");
   } else {
     TOKEN = "";
-    const legacy = localStorage.getItem("carCode");
-    if(legacy && !QP.get("pair")) connect("/track/" + legacy, "רכב " + legacy);
-    else if(LOCAL){ showPair(false); startLocalOnly(); }
+    if(await connectFreshest()) return;
+    if(LOCAL){ showPair(false); startLocalOnly(); }
     else { showPair(true); step("stepLogin"); }
   }
 });
@@ -591,10 +644,11 @@ function applyStatus(d){
   $("#dataAge").textContent = ts ? ((fresh?"עדכון חי · ":"לא עדכני · ") + ageText(age)) : "אין חותמת זמן";
   $("#qpAge").textContent = ts ? ageText(age) : "אין עדכון";
   const device = cleanDevice(d.device || d.model || "");
-  $("#heroSub").textContent = device + (d.app ? " · " + d.app : "");
+  const liveApp = d.app || (statusCache && statusCache.app) || "";
+  $("#heroSub").textContent = device + (liveApp ? " · " + liveApp : "");
   $("#connDetail").textContent = (d.lan ? "רשת מקומית " + d.lan + ":8080 · " : "") + (ROOT || "מקומי");
   if(soc==null && range==null && !LOCAL){
-    $("#dataAge").textContent = "אין נתוני רכב בשרת. התקן את AZ Drive 0.354.2 ברכב והשאר את קישור הטלפון פעיל.";
+    $("#dataAge").textContent = "אין נתוני רכב בשרת. התקן את AZ Drive 0.354.3 ברכב והשאר את קישור הטלפון פעיל.";
   }
   applyModel();
 }
@@ -602,10 +656,15 @@ async function pullStatus(){
   let d = null;
   if(LOCAL){ try{ d = await (await fetch("/api/car",{cache:"no-store"})).json(); }catch(e){} }
   if(!d && CODE){ try{ const s = await (await fetch(u("status"),{cache:"no-store"})).json(); if(s && (s.telemetry || s.ts)) d = s; }catch(e){} }
-  if(!d && CODE){
+  if(CODE){
     try{
       const info = await (await fetch(u("info"),{cache:"no-store"})).json();
-      if(info) d = { carModel: info.carModel, device: info.model, app: info.app, lan: info.lan, ts: info.ts, telemetry:{}, climate:{} };
+      if(info){
+        if(info.code) rememberCar(info.carUid || localStorage.getItem("carUid"), info.code);
+        if(!d || (Number(info.ts)||0) >= (Number(d.ts)||0)){
+          d = Object.assign({}, d || {}, { carModel: info.carModel || (d && d.carModel), device: info.model || (d && d.device), app: info.app || (d && d.app), lan: info.lan || (d && d.lan), ts: Math.max(Number(info.ts)||0, Number(d && d.ts)||0) || info.ts, telemetry: (d && d.telemetry) || {}, climate: (d && d.climate) || {} });
+        } else if(info.app) d.app = info.app;
+      }
     }catch(e){}
   }
   applyStatus(d);
@@ -624,12 +683,12 @@ async function sendCmd(cmd){
   try{
     await fetch(u("cmdResult"), {method:"DELETE"}).catch(()=>{});
     await fetch(u("ctl/cmd"), {method:"PUT", body:JSON.stringify(Object.assign({ts:Date.now()}, cmd))});
-    for(let i=0;i<12;i++){
-      await new Promise(r=>setTimeout(r,800));
-      const j = await (await fetch(u("cmdResult"))).json();
+    for(let i=0;i<24;i++){
+      await new Promise(r=>setTimeout(r,500));
+      const j = await (await fetch(u("cmdResult"),{cache:"no-store"})).json();
       if(j && j.ts){ toast(j.ok ? (j.msg||"בוצע") : (j.msg||"נכשל")); pullStatus(); return; }
     }
-    toast("נשלח. אם הרכב כבוי — יבוצע כשיתחבר.");
+    toast("הרכב לא אישר את הפקודה");
   }catch(e){ toast("שגיאת רשת"); markBad(); }
 }
 async function doorCmd(action){
@@ -639,12 +698,12 @@ async function doorCmd(action){
   try{
     await fetch(u("doorResult"), {method:"DELETE"}).catch(()=>{});
     await fetch(u("ctl/door"), {method:"PUT", body:JSON.stringify({action, ts:Date.now()})});
-    for(let i=0;i<12;i++){
-      await new Promise(r=>setTimeout(r,800));
-      const j = await (await fetch(u("doorResult"))).json();
+    for(let i=0;i<24;i++){
+      await new Promise(r=>setTimeout(r,500));
+      const j = await (await fetch(u("doorResult"),{cache:"no-store"})).json();
       if(j && j.ts){ toast(j.ok ? (j.msg||"בוצע") : (j.msg||"נכשל")); return; }
     }
-    toast("נשלח");
+    toast("הרכב לא אישר את הפקודה");
   }catch(e){ toast("שגיאת רשת"); }
 }
 function acStep(d){ acTemp = Math.max(16, Math.min(32, acTemp+d)); $("#acTemp").textContent = acTemp+"°"; sendCmd({op:"ac", action:"temp", value:acTemp}); }
@@ -895,9 +954,9 @@ function startCamera(){
       for(let i=0;i<bin.length;i++) ch[i]=MULAW[bin.charCodeAt(i)];
       const src=actx.createBufferSource(); src.buffer=buf; src.connect(actx.destination); src.start();
     });
-    setInterval(writeCtl, 2500);
+    setInterval(writeCtl, 2000);
     setInterval(() => { if(!liveOk || Date.now()-lastLiveAt>12000){ liveOk=false; updateLiveUi(lastFrameT); } }, 2000);
-    setInterval(pollFrame, 2000);
+    setInterval(pollFrame, 700);
     setInterval(camDiag, 8000);
   }
   camOn = !document.hidden;
@@ -909,6 +968,15 @@ function startAll(){
   buildPicker(); applyModel(); renderCams();
   startCamera(); pullStatus();
   setInterval(pullStatus, 4000);
+  setInterval(async () => {
+    const best = await resolveLiveCar();
+    if(best && best.root !== ROOT && best.stamp > Date.now() - 120000){
+      ROOT = best.root; CODE = best.label || CODE;
+      TOKEN = best.token || TOKEN;
+      STREAMS.forEach(s => s.open());
+      pullStatus();
+    }
+  }, 15000);
   loadRecordings("drive");
 }
 function startLocalOnly(){
@@ -942,7 +1010,7 @@ setInterval(() => { if(USER) USER.getIdToken().then(t => TOKEN=t).catch(()=>{});
   ver.addEventListener("mouseup", stop);
 })();
 buildColors(); buildPicker(); applyModel(); renderCams();
-if("serviceWorker" in navigator){ navigator.serviceWorker.register("sw.js?v=0.354.2").catch(()=>{}); }
+if("serviceWorker" in navigator){ navigator.serviceWorker.register("sw.js?v=0.354.3").catch(()=>{}); }
 </script>
 </body>
 </html>
