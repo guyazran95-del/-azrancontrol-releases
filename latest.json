@@ -1,8 +1,8 @@
 {
-  "version": "0.354.6",
-  "versionCode": 413,
-  "url": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/AzranControl-0.354.6.apk",
-  "size": 52562320,
-  "sha256": "f0b51e55edaab0b506700646cf5db495d6d7a27866919d6c14f49849f4f99ca8",
-  "notes": "תוקנה הפרעה לשיחות בלוטות' באטו 2: בזמן שיחה האפליקציה משחררת מיקרופון ושמע, והמיקרופון לא נפתח לבד במסך הראשי."
+  "version": "0.354.7",
+  "versionCode": 414,
+  "url": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/AzranControl-0.354.7.apk",
+  "size": 52562328,
+  "sha256": "e98a73b377bd13c6e403c69e1ef0eed6ac3279e6616389262500a905628b5916",
+  "notes": "דיווח תקלות אוטומטי — קריסות ובאגים חוזרים נשלחים אלינו לתיקון מהיר."
 }
