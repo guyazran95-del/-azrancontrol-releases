@@ -88,12 +88,12 @@
     {
       "name": "Pilot",
       "package": "com.azran.jdrive",
-      "versionCode": 117,
-      "version": "0.9.93",
-      "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.93/JDrive-0.9.93.apk",
-      "size": 30788608,
-      "sha256": "ceb3456f4c13fa38962dfd1a58a578feec95a80d29c4e71ba376a6e6c7bcf8a8",
-      "description": "מצלמות הרכב המקוריות קודמות להקלטת Pilot: ברוורס ובמצלמת 360 ההקלטה משחררת את המצלמות מיד, וחוזרת כמה שניות אחרי. עצירת ההקלטה משחררת את המצלמות בלי לאתחל את הרכב.",
+      "versionCode": 118,
+      "version": "0.9.94",
+      "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.94/JDrive-0.9.94.apk",
+      "size": 30788604,
+      "sha256": "9f4911dbe3b055818a5e4f520864ca9b3fe39b32064a8b7e0606baf59042f87f",
+      "description": "פיצול מסך נשאר פתוח ואפשר לשנות את גודל החצאים. אחרי Home וויז ויוטיוב נפתחים שוב על כל המסך.",
       "icon": "https://cdn.jsdelivr.net/gh/guyazran95-del/-azrancontrol-releases@main/store/icons/com.azran.jdrive.png",
       "recommended": true
     },
