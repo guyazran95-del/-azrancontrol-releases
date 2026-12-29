@@ -12,11 +12,12 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{background:#060A13;color:#EAF1FA;min-height:100%;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Rubik","Heebo",system-ui,sans-serif}
-body{padding:calc(env(safe-area-inset-top,0px) + 10px) 14px calc(env(safe-area-inset-bottom,0px) + 92px);overflow-x:hidden}
+body{padding:calc(env(safe-area-inset-top,0px) + 10px) 14px calc(env(safe-area-inset-bottom,0px) + 118px);overflow-x:hidden}
 body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(120% 60% at 50% -10%,rgba(34,211,238,.16),transparent 70%),#060A13}
 button,a{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+svg.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
-.brand{font-size:24px;font-weight:800;letter-spacing:.2px}
+.brand{font-size:24px;font-weight:800}
 .brand small{display:block;font-size:10px;letter-spacing:2px;color:#6f8199;font-weight:700}
 .pill{display:inline-flex;align-items:center;gap:7px;padding:7px 11px;border-radius:999px;font-size:12px;font-weight:700;color:#9fb0c5;background:rgba(15,23,42,.7);border:1px solid rgba(255,255,255,.08)}
 .pill.ok{color:#bbf7d8;border-color:rgba(52,211,153,.28)}
@@ -25,37 +26,58 @@ button,a{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .pill.ok .dot{background:#34D399;box-shadow:0 0 8px #34D399}
 .glass{background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.02)),rgba(12,18,32,.78);border:1px solid rgba(255,255,255,.08);border-radius:24px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
 .panel{display:none}.panel.on{display:block}
-.hero{padding:14px 14px 10px;position:relative;overflow:hidden}
+.hero{padding:14px 14px 12px;position:relative;overflow:hidden}
 .hero h2{font-size:24px;font-weight:800}
 .hero p{color:#93a4ba;font-size:13px;margin-top:4px}
 .modelpill{display:inline-flex;align-items:center;gap:6px;padding:7px 10px;border-radius:999px;font-size:12.5px;font-weight:800;background:rgba(34,211,238,.12);border:1px solid rgba(103,232,249,.32);color:#e6f6ff}
-.heroStage{height:188px;display:flex;align-items:flex-end;justify-content:center;position:relative;margin-top:6px}
-.heroStage svg{width:92%;max-width:340px;height:170px;filter:drop-shadow(0 12px 16px rgba(0,0,0,.55))}
+.heroStage{position:relative;height:210px;margin-top:4px;display:flex;align-items:flex-end;justify-content:center}
+.heroStage .spot{position:absolute;left:50%;top:-24px;width:280px;height:210px;transform:translateX(-50%);background:radial-gradient(50% 70% at 50% 10%,rgba(186,230,253,.20),transparent 72%);clip-path:polygon(42% 0,58% 0,100% 100%,0 100%);pointer-events:none}
+.heroStage .floor{position:absolute;left:6%;right:6%;bottom:16px;height:48px;border-radius:50%;background:radial-gradient(50% 50% at 50% 50%,rgba(56,189,248,.20),transparent 75%)}
+.heroStage .underglow{position:absolute;left:14%;right:14%;bottom:22px;height:24px;border-radius:50%;background:radial-gradient(50% 50% at 50% 50%,rgba(34,211,238,.7),transparent 75%);filter:blur(9px)}
+.heroStage img{position:relative;z-index:2;width:96%;max-width:360px;max-height:188px;object-fit:contain;margin-bottom:18px;filter:drop-shadow(0 12px 16px rgba(0,0,0,.55))}
+.heroStage .heromodel{position:absolute;left:50%;bottom:0;transform:translateX(-50%);z-index:3;font-size:10px;font-weight:800;letter-spacing:3px;color:#8fd8ee;direction:ltr}
 .qpills{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .qpill{font-size:12px;font-weight:700;padding:6px 10px;border-radius:999px;background:rgba(8,14,26,.7);border:1px solid rgba(255,255,255,.09)}
-.sec{display:flex;justify-content:space-between;margin:14px 4px 8px}
+.sec{display:flex;justify-content:space-between;align-items:center;margin:16px 4px 8px}
 .sec h2{font-size:15px}.sec span{font-size:12px;color:#7d8ea5;font-weight:600}
 .tgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .tcard{padding:12px;border-radius:20px}
+.tcard .hd{display:flex;justify-content:space-between;align-items:center}
 .tcard .k{font-size:12px;color:#93a4ba;font-weight:700}
-.tcard .v{font-size:28px;font-weight:800;margin-top:4px;direction:ltr;text-align:right}
-.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
-.tile{min-height:64px;padding:12px;border-radius:20px;text-align:right;background:rgba(12,18,32,.8);border:1px solid rgba(255,255,255,.08)}
-.tile b{display:block;font-size:15px}.tile span{display:block;margin-top:4px;font-size:12px;color:#8fa0b6;font-weight:600}
-.tile.on{border-color:rgba(34,211,238,.55);box-shadow:0 0 18px rgba(34,211,238,.18)}
-.ac{margin-top:10px;padding:14px;border-radius:24px}
+.tcard .v{font-size:28px;font-weight:800;margin-top:6px;direction:ltr;text-align:right}
+.tcard .u{font-size:12px;color:#7d8ea5;font-weight:700;margin-right:4px}
+.ibox{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:rgba(34,211,238,.12);color:#67e8f9}
+.topwrap{display:flex;gap:12px;align-items:center;padding:12px}
+.topcar{width:118px;height:210px;object-fit:contain;filter:drop-shadow(0 10px 16px rgba(0,0,0,.55))}
+.ovlist{flex:1;display:flex;flex-direction:column;gap:7px}
+.ov{display:flex;justify-content:space-between;gap:8px;font-size:13px;font-weight:700;padding:8px 10px;border-radius:12px;background:rgba(8,14,26,.55);border:1px solid rgba(255,255,255,.06)}
+.ov b{color:#67e8f9}
+.groups{display:flex;flex-direction:column;gap:12px}
+.group{padding:12px}
+.group h3{font-size:13px;color:#9fb0c5;margin-bottom:8px}
+.igrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.ikey{min-height:74px;border-radius:16px;padding:8px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:rgba(8,14,26,.7);border:1px solid rgba(255,255,255,.08);font-size:11px;font-weight:800;text-align:center}
+.ikey .ibox{width:34px;height:34px}
+.ac{margin-top:12px;padding:14px}
 .temprow{display:flex;align-items:center;justify-content:space-between;direction:ltr;margin:8px 0}
 .rnd{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:rgba(10,16,28,.9);border:1px solid rgba(255,255,255,.12);font-size:26px}
 .tempbig{font-size:52px;font-weight:800;color:#67e8f9}
-.fanrow{display:flex;gap:8px;align-items:center}
+.fanrow{display:flex;gap:8px}
 .fanrow button{flex:1;padding:10px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);font-weight:800}
+.camhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.livepill{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;letter-spacing:1px;color:#fecdd3;padding:6px 10px;border-radius:999px;background:rgba(60,10,22,.55);border:1px solid rgba(244,63,94,.35);direction:ltr}
+.livepill i{width:7px;height:7px;border-radius:50%;background:#64748b}
+.livepill.on{color:#bbf7d8;background:rgba(6,40,28,.55);border-color:rgba(52,211,153,.35)}
+.livepill.on i{background:#34D399;box-shadow:0 0 8px #34D399}
 .camgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .camtile{position:relative;border-radius:20px;overflow:hidden;background:#02050a;aspect-ratio:4/3.2;border:1.5px solid rgba(34,211,238,.45)}
-.camtile img,.camtile .crop{width:100%;height:100%;object-fit:cover;display:block;background:#02050a}
+.camtile img,.camtile canvas{width:100%;height:100%;object-fit:cover;display:block;background:#02050a}
+.camtile.stale img,.camtile.stale canvas{opacity:.38;filter:grayscale(.4)}
 .camtile .badge{position:absolute;bottom:8px;right:8px;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:800;background:rgba(6,11,22,.82);border:1px solid rgba(255,255,255,.14)}
+.camtile .age{position:absolute;top:8px;left:8px;padding:3px 8px;border-radius:999px;font-size:11px;font-weight:800;background:rgba(6,11,22,.82)}
 .camtile.wide{grid-column:1/3;aspect-ratio:16/8}
 .note{color:#8fa0b6;font-size:13px;font-weight:600;margin:0 4px 10px;min-height:18px}
-.nav{position:fixed;left:10px;right:10px;bottom:calc(env(safe-area-inset-bottom,0px) + 10px);height:70px;border-radius:24px;display:flex;background:rgba(9,14,26,.88);border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(18px);z-index:20}
+.nav{position:fixed;left:10px;right:10px;bottom:calc(env(safe-area-inset-bottom,0px) + 10px);height:70px;border-radius:24px;display:flex;background:rgba(9,14,26,.92);border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(18px);z-index:20}
 .nav button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#7d8ea5;font-size:11px;font-weight:700}
 .nav button.on{color:#67e8f9}
 .picker,.fs,.pair{position:fixed;inset:0;z-index:50}
@@ -65,14 +87,15 @@ button,a{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .mgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .mcard{padding:10px 8px;border-radius:18px;background:rgba(14,20,36,.9);border:1px solid rgba(255,255,255,.08);text-align:center}
 .mcard.sel{border-color:rgba(34,211,238,.65);box-shadow:0 0 18px rgba(34,211,238,.2)}
-.mcard svg{width:100%;height:72px}
+.mcard img{width:100%;height:72px;object-fit:contain}
 .mcard .n{font-weight:800;margin-top:4px}
 .mcard .e{font-size:10px;letter-spacing:1.5px;color:#6f8199;direction:ltr}
 .fs{display:none;background:#000;z-index:80;touch-action:none}
 .fs.on{display:block}
-.fs img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transform-origin:center center}
+.fs img,.fs canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transform-origin:center center}
 .fs .bar{position:absolute;top:calc(env(safe-area-inset-top,0px) + 10px);left:12px;right:12px;display:flex;justify-content:space-between;align-items:center;z-index:2}
 .fs .bar button{padding:10px 14px;border-radius:14px;background:rgba(6,11,22,.72);border:1px solid rgba(255,255,255,.16);font-weight:800}
+.fs .meta{position:absolute;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);left:12px;right:12px;text-align:center;font-weight:800;z-index:2}
 .pair{display:none;flex-direction:column;align-items:center;justify-content:center;padding:28px;text-align:center;background:#060A13;z-index:90}
 .pair.on{display:flex}
 .pair input{width:100%;max-width:320px;margin:10px 0;padding:14px;border-radius:14px;background:#0b1220;border:1px solid rgba(255,255,255,.12);color:#fff;text-align:center;font-size:20px;letter-spacing:3px}
@@ -81,7 +104,7 @@ button,a{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .card{padding:14px;margin-bottom:10px}
 .rkey{flex:1;padding:16px 8px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);font-weight:800}
 .rrow{display:flex;gap:8px;margin:8px 0}
-.toast{position:fixed;left:16px;right:16px;bottom:92px;display:none;padding:12px;border-radius:14px;text-align:center;font-weight:800;background:rgba(10,16,28,.94);border:1px solid rgba(255,255,255,.1);z-index:40}
+.toast{position:fixed;left:16px;right:16px;bottom:calc(env(safe-area-inset-bottom,0px) + 92px);display:none;padding:12px;border-radius:14px;text-align:center;font-weight:800;background:rgba(10,16,28,.94);border:1px solid rgba(255,255,255,.1);z-index:40}
 .toast.on{display:block}
 .clip{padding:12px;margin-bottom:10px}
 .sub{color:#8fa0b6;font-size:13px;line-height:1.45}
@@ -101,35 +124,62 @@ button,a{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   <div class="hero glass">
     <h2 id="heroTitle">הרכב שלך</h2>
     <p id="heroSub">שליטה, מצב ומצלמות — ישירות מהטלפון</p>
-    <div class="heroStage" id="heroCar"></div>
+    <div class="heroStage">
+      <div class="spot"></div><div class="floor"></div><div class="underglow"></div>
+      <img id="heroCar" alt="">
+      <div class="heromodel" id="heroModelEn">BYD</div>
+    </div>
     <div class="qpills">
       <span class="qpill" id="qpSoc">סוללה —</span>
       <span class="qpill" id="qpRange">טווח —</span>
       <span class="qpill" id="qpAc">מיזוג —</span>
+      <span class="qpill" id="qpAge">אין עדכון</span>
     </div>
   </div>
-  <div class="sec"><h2>נתוני רכב</h2><span>עדכון חי</span></div>
+
+  <div class="sec"><h2>מצב הרכב</h2><span id="dataAge">ממתין לרכב</span></div>
+  <div class="glass topwrap">
+    <img class="topcar" id="topCar" alt="">
+    <div class="ovlist">
+      <div class="ov"><span>נעילה</span><b id="ovLock">—</b></div>
+      <div class="ov"><span>חלונות</span><b id="ovWin">—</b></div>
+      <div class="ov"><span>גג</span><b id="ovRoof">—</b></div>
+      <div class="ov"><span>מיזוג</span><b id="ovAc">—</b></div>
+    </div>
+  </div>
+
+  <div class="sec"><h2>נתוני רכב</h2><span>דרך האינטרנט של הרכב</span></div>
   <div class="tgrid">
-    <div class="tcard glass"><div class="k">סוללה</div><div class="v" id="soc">—</div></div>
-    <div class="tcard glass"><div class="k">טווח</div><div class="v" id="range">—</div></div>
-    <div class="tcard glass"><div class="k">גג</div><div class="v" id="roof">—</div></div>
-    <div class="tcard glass"><div class="k">תריס</div><div class="v" id="shade">—</div></div>
+    <div class="tcard glass"><div class="hd"><span class="k">סוללה</span><span class="ibox"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="8" width="16" height="10" rx="2"/><path d="M19 11h2v4h-2"/></svg></span></div><div class="v"><span id="soc">—</span><span class="u">%</span></div></div>
+    <div class="tcard glass"><div class="hd"><span class="k">טווח</span><span class="ibox"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></span></div><div class="v"><span id="range">—</span><span class="u">ק״מ</span></div></div>
+    <div class="tcard glass"><div class="hd"><span class="k">גג</span><span class="ibox"><svg class="ic" viewBox="0 0 24 24"><path d="M4 16c0-6 3.5-10 8-10s8 4 8 10"/><path d="M3 19h18"/></svg></span></div><div class="v"><span id="roof">—</span><span class="u">%</span></div></div>
+    <div class="tcard glass"><div class="hd"><span class="k">תריס</span><span class="ibox"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M4 9h16M4 13h16"/></svg></span></div><div class="v"><span id="shade">—</span><span class="u">%</span></div></div>
   </div>
-  <div class="sec"><h2>שליטה מרחוק</h2><span>רק פקודות שעובדות ברכב</span></div>
-  <div class="tiles">
-    <button class="tile" onclick="doorCmd('unlock')"><b>פתח רכב</b><span>נעילה מרחוק</span></button>
-    <button class="tile" onclick="doorCmd('lock')"><b>נעל רכב</b><span>נעילה מרחוק</span></button>
-    <button class="tile" onclick="sendCmd({op:'window',which:'all',action:'open'})"><b>פתח חלונות</b><span>כל החלונות</span></button>
-    <button class="tile" onclick="sendCmd({op:'window',which:'all',action:'close'})"><b>סגור חלונות</b><span>כל החלונות</span></button>
-    <button class="tile" onclick="sendCmd({op:'roof',action:'open'})"><b>פתח גג</b><span>גג נפתח</span></button>
-    <button class="tile" onclick="sendCmd({op:'roof',action:'close'})"><b>סגור גג</b><span>גג נפתח</span></button>
-    <button class="tile" onclick="sendCmd({op:'shade',action:'open'})"><b>פתח תריס</b><span>תריס גג</span></button>
-    <button class="tile" onclick="sendCmd({op:'shade',action:'close'})"><b>סגור תריס</b><span>תריס גג</span></button>
-    <button class="tile" onclick="sendCmd({op:'trunk'})"><b>תא מטען</b><span>פתיחה</span></button>
-    <button class="tile" onclick="sendCmd({op:'flash'})"><b>הבהוב אורות</b><span>איתור הרכב</span></button>
-    <button class="tile" onclick="sendCmd({op:'seat',who:'driver',value:1})"><b>חימום נהג</b><span>רמה 1 · לחץ שוב לכיבוי בהמשך</span></button>
-    <button class="tile" onclick="sendCmd({op:'seat',who:'passenger',value:1})"><b>חימום נוסע</b><span>רמה 1</span></button>
+
+  <div class="sec"><h2>שליטה מרחוק</h2><span>פקודות שעובדות ברכב</span></div>
+  <div class="groups">
+    <div class="glass group"><h3>דלתות ונעילה</h3><div class="igrid">
+      <button class="ikey" onclick="doorCmd('unlock')"><span class="ibox"><svg class="ic" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.5-1"/></svg></span>פתח</button>
+      <button class="ikey" onclick="doorCmd('lock')"><span class="ibox"><svg class="ic" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>נעל</button>
+      <button class="ikey" onclick="sendCmd({op:'trunk'})"><span class="ibox"><svg class="ic" viewBox="0 0 24 24"><path d="M4 14h16v5H4z"/><path d="M7 14V9h10v5"/></svg></span>מטען</button>
+      <button class="ikey" onclick="sendCmd({op:'flash'})"><span class="ibox"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3v3M5 8l2 2M19 8l-2 2"/><circle cx="12" cy="14" r="4"/></svg></span>הבהוב</button>
+    </div></div>
+    <div class="glass group"><h3>חלונות וגג</h3><div class="igrid">
+      <button class="ikey" onclick="sendCmd({op:'window',which:'all',action:'open'})"><span class="ibox"><svg class="ic" viewBox="0 0 24 24"><path d="M5 19V8l3-4h8l3 4v11"/><path d="M12 11v5"/></svg></span>פתח חלונות</button>
+      <button class="ikey" onclick="sendCmd({op:'window',which:'all',action:'close'})"><span class="ibox"><svg class="ic" viewBox="0 0 24 24"><path d="M5 19V8l3-4h8l3 4v11"/><path d="M9 14h6"/></svg></span>סגור חלונות</button>
+      <button class="ikey" onclick="sendCmd({op:'roof',action:'open'})"><span class="ibox"><svg class="ic" viewBox="0 0 24 24"><path d="M4 16c0-6 3.5-10 8-10s8 4 8 10"/></svg></span>פתח גג</button>
+      <button class="ikey" onclick="sendCmd({op:'roof',action:'close'})"><span class="ibox"><svg class="ic" viewBox="0 0 24 24"><path d="M4 16c0-6 3.5-10 8-10s8 4 8 10"/><path d="M8 16h8"/></svg></span>סגור גג</button>
+      <button class="ikey" onclick="sendCmd({op:'shade',action:'open'})"><span class="ibox"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M4 9h16"/></svg></span>פתח תריס</button>
+      <button class="ikey" onclick="sendCmd({op:'shade',action:'close'})"><span class="ibox"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M4 9h16M4 13h16M4 17h16"/></svg></span>סגור תריס</button>
+    </div></div>
+    <div class="glass group"><h3>מושבים</h3><div class="igrid">
+      <button class="ikey" onclick="sendCmd({op:'seat',who:'driver',value:1})"><span class="ibox"><svg class="ic" viewBox="0 0 24 24"><path d="M7 4h6a2 2 0 0 1 2 2v7H8.5A2.5 2.5 0 0 1 6 10.5V5a1 1 0 0 1 1-1z"/><path d="M6 13l1 4h10"/></svg></span>חימום נהג</button>
+      <button class="ikey" onclick="sendCmd({op:'seat',who:'passenger',value:1})"><span class="ibox"><svg class="ic" viewBox="0 0 24 24"><path d="M7 4h6a2 2 0 0 1 2 2v7H8.5A2.5 2.5 0 0 1 6 10.5V5a1 1 0 0 1 1-1z"/><path d="M6 13l1 4h10"/></svg></span>חימום נוסע</button>
+      <button class="ikey" onclick="sendCmd({op:'seat',who:'driver',value:0})"><span class="ibox"><svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M8 18h8"/></svg></span>כבה נהג</button>
+      <button class="ikey" onclick="sendCmd({op:'seat',who:'passenger',value:0})"><span class="ibox"><svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M8 18h8"/></svg></span>כבה נוסע</button>
+    </div></div>
   </div>
+
   <div class="ac glass">
     <div class="sec" style="margin:0 0 6px"><h2>מיזוג</h2><span id="acState">—</span></div>
     <div class="temprow">
@@ -147,13 +197,17 @@ button,a{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 </section>
 
 <section class="panel" id="p-cam">
-  <p class="note" id="camNote">נגיעה במצלמה פותחת אותה על כל המסך</p>
+  <div class="camhead">
+    <p class="note" id="camNote" style="margin:0">פותח את הדף מבקש שידור חי מהרכב</p>
+    <span class="livepill" id="livePill"><i></i><span id="liveTxt">OFF</span></span>
+  </div>
   <div class="camgrid" id="camGrid"></div>
   <div class="rrow" style="margin-top:12px">
     <button class="rkey" id="micBtn" onclick="toggleMic()">האזנה לרכב: כבויה</button>
   </div>
   <p class="note" id="micMsg"></p>
   <p class="note" id="camStatus"></p>
+  <p class="note" id="camDiag" style="direction:ltr;text-align:left;font-size:12px"></p>
 </section>
 
 <section class="panel" id="p-rec">
@@ -225,6 +279,7 @@ button,a{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
     <button onclick="fsStep(1)">הבאה</button>
   </div>
   <img id="fsImg" alt="">
+  <div class="meta" id="fsMeta"></div>
 </div>
 
 <div class="pair" id="pair">
@@ -259,79 +314,78 @@ const QP = new URLSearchParams(location.search);
 if (QP.get("code")) localStorage.setItem("carCode", QP.get("code").toUpperCase());
 
 const MODELS = [
-  {id:"atto3",he:"אטו 3",en:"ATTO 3",body:"crossover"},
-  {id:"atto3evo",he:"אטו 3 EVO",en:"ATTO 3 EVO",body:"crossover"},
-  {id:"atto2",he:"אטו 2",en:"ATTO 2",body:"compact"},
-  {id:"dolphin",he:"דולפין",en:"DOLPHIN",body:"hatch"},
-  {id:"seagull",he:"דולפין מיני",en:"SEAGULL",body:"mini"},
-  {id:"seal",he:"סיל",en:"SEAL",body:"sedan"},
-  {id:"sealu",he:"סיל U",en:"SEAL U",body:"suv"},
-  {id:"sealudmi",he:"סיל U DM-i",en:"SEAL U DM-i",body:"suv"},
-  {id:"sealion7",he:"סיליון 7",en:"SEALION 7",body:"suv"},
-  {id:"sealion5",he:"סיליון 5",en:"SEALION 5",body:"crossover"},
-  {id:"seal6",he:"סיל 6",en:"SEAL 6",body:"sedan"},
-  {id:"tang",he:"טאנג",en:"TANG",body:"suv"},
-  {id:"han",he:"האן",en:"HAN",body:"sedan"},
-  {id:"songplus",he:"סונג פלוס",en:"SONG PLUS",body:"suv"},
-  {id:"yuanplus",he:"יואן פלוס",en:"YUAN PLUS",body:"crossover"},
-  {id:"m6",he:"M6",en:"M6",body:"mpv"},
-  {id:"shark",he:"שארק",en:"SHARK",body:"pickup"},
-  {id:"qinplus",he:"צ'ין פלוס",en:"QIN PLUS",body:"sedan"}
+  {id:"atto3",he:"אטו 3",en:"ATTO 3",top:"atto3_top"},
+  {id:"atto3evo",he:"אטו 3 EVO",en:"ATTO 3 EVO",top:"atto3_top"},
+  {id:"atto2",he:"אטו 2",en:"ATTO 2",top:"atto3_top"},
+  {id:"dolphin",he:"דולפין",en:"DOLPHIN",top:"dolphin_top"},
+  {id:"seagull",he:"דולפין מיני",en:"SEAGULL",top:"dolphin_top"},
+  {id:"seal",he:"סיל",en:"SEAL",top:"seal_top"},
+  {id:"sealu",he:"סיל U",en:"SEAL U",top:"sealu_top"},
+  {id:"sealudmi",he:"סיל U DM-i",en:"SEAL U DM-i",top:"sealu_top"},
+  {id:"sealion7",he:"סיליון 7",en:"SEALION 7",top:"sealu_top"},
+  {id:"sealion5",he:"סיליון 5",en:"SEALION 5",top:"atto3_top"},
+  {id:"seal6",he:"סיל 6",en:"SEAL 6",top:"seal_top"},
+  {id:"tang",he:"טאנג",en:"TANG",top:"sealu_top"},
+  {id:"han",he:"האן",en:"HAN",top:"seal_top"},
+  {id:"songplus",he:"סונג פלוס",en:"SONG PLUS",top:"sealu_top"},
+  {id:"yuanplus",he:"יואן פלוס",en:"YUAN PLUS",top:"atto3_top"},
+  {id:"m6",he:"M6",en:"M6",top:"m6_top"},
+  {id:"shark",he:"שארק",en:"SHARK",top:"shark_top"},
+  {id:"qinplus",he:"צ'ין פלוס",en:"QIN PLUS",top:"seal_top"}
 ];
 const CAMS = [
-  {id:"car:4",label:"קדמית",dir:"front"},
-  {id:"car:1",label:"אחורית",dir:"rear"},
-  {id:"car:2",label:"שמאל",dir:"left"},
-  {id:"car:3",label:"ימין",dir:"right"},
-  {id:"car:all",label:"כל המצלמות",dir:"all"},
-  {id:"screen",label:"מסך הרכב",dir:"screen"}
+  {id:"car:4",label:"קדמית"},
+  {id:"car:1",label:"אחורית"},
+  {id:"car:2",label:"שמאל"},
+  {id:"car:3",label:"ימין"},
+  {id:"car:all",label:"כל המצלמות"},
+  {id:"screen",label:"מסך הרכב"}
 ];
+const STRIP = {"car:1":0,"car:2":1,"car:3":2,"car:4":3};
 
 let CODE="", ROOT="", TOKEN="", USER=null, started=false;
 let carModel = localStorage.getItem("az_car_model") || "";
 let modelChosen = !!carModel;
-let camSel = localStorage.getItem("camSel") || "car:all";
-let lastFrame = "", lastFrameAt = 0, camOn = true, fanLevel = 3, acTemp = 22;
+let camSel = "car:all";
+let camOn = true, fanLevel = 3, acTemp = 22;
 let statusCache = {}, sources = CAMS.slice();
+let lastFrameT = 0, lastLiveAt = 0, lastFrameSrc = "", liveOk = false, lastImg = null, framesSeen = 0;
+let watchWriteOk = false, streamsStarted = false;
 
 const u = p => `${DB}${ROOT}/${p}.json${TOKEN ? "?auth=" + TOKEN : ""}`;
 const raw = p => `${DB}/${p}.json${TOKEN ? "?auth=" + TOKEN : ""}`;
 function toast(t){ const el=$("#toast"); el.textContent=t; el.classList.add("on"); setTimeout(()=>el.classList.remove("on"), 2200); }
 function showPair(on){ $("#pair").classList.toggle("on", on); }
 function step(id){ ["stepLogin","stepCar","stepLegacy"].forEach(x => $("#"+x).style.display = x===id ? "block" : "none"); }
-
-function carSvg(model, st){
-  const m = MODELS.find(x => x.id===model) || MODELS[0];
-  const body = m.body;
-  const roofH = body==="suv"||body==="mpv" ? 38 : body==="sedan" ? 46 : body==="pickup" ? 42 : 44;
-  const len = body==="mini" ? 250 : body==="pickup" ? 310 : body==="mpv" ? 300 : 286;
-  const nose = body==="sedan" ? 28 : 22;
-  const winOpen = st && (st.windowsOpen);
-  const roofOpen = st && st.roofpct > 5;
-  const glass = roofOpen ? "#67e8f9" : "#37506e";
-  return `<svg viewBox="0 0 340 170" xmlns="http://www.w3.org/2000/svg">
-    <ellipse cx="170" cy="148" rx="120" ry="10" fill="rgba(0,0,0,.45)"/>
-    <path d="M${170-len/2} 112 Q${170-len/2+8} ${roofH+18} ${170-len/2+nose+18} ${roofH} L${170+len/2-nose-28} ${roofH-2} Q${170+len/2-10} ${roofH+16} ${170+len/2} 112 L${170+len/2-8} 128 Q170 138 ${170-len/2+8} 128 Z" fill="#1b2838" stroke="#3a4d66" stroke-width="2"/>
-    <path d="M${170-len/2+36} ${roofH+8} L${170-20} ${roofH+4} L${170-16} 86 L${170-len/2+48} 90 Z" fill="${glass}" opacity=".9"/>
-    <path d="M${170+8} ${roofH+4} L${170+len/2-40} ${roofH+10} L${170+len/2-48} 90 L${170+12} 86 Z" fill="${glass}" opacity=".85"/>
-    <rect x="${170-len/2+18}" y="108" width="22" height="8" rx="3" fill="#bfe0ff"/>
-    <rect x="${170+len/2-40}" y="108" width="22" height="8" rx="3" fill="#ff8a8a"/>
-    <circle cx="${170-len/2+48}" cy="130" r="16" fill="#0b1220" stroke="#8aa0b8" stroke-width="3"/>
-    <circle cx="${170+len/2-48}" cy="130" r="16" fill="#0b1220" stroke="#8aa0b8" stroke-width="3"/>
-    ${winOpen ? `<rect x="${170-18}" y="78" width="36" height="10" rx="3" fill="#22d3ee" opacity=".7"/>` : ""}
-    ${roofOpen ? `<rect x="${170-28}" y="${roofH-8}" width="56" height="8" rx="3" fill="#67e8f9"/>` : ""}
-  </svg>`;
-}
+function carSrc(id){ return "cars/" + id + ".png"; }
 function modelById(id){ return MODELS.find(m => m.id===id) || MODELS[0]; }
+function cleanDevice(s){
+  const t = String(s||"").replace(/\s+/g," ").trim();
+  const parts = t.split(" ");
+  if(parts.length>=4 && parts.slice(0, parts.length/2).join(" ")===parts.slice(parts.length/2).join(" ")) return parts.slice(0, parts.length/2).join(" ");
+  return t || "BYD";
+}
+function ageText(ms){
+  if(!ms || ms<0) return "לא ידוע";
+  const s = Math.round(ms/1000);
+  if(s<60) return s + " שנ׳";
+  if(s<3600) return Math.round(s/60) + " דק׳";
+  if(s<86400) return Math.round(s/3600) + " שע׳";
+  return Math.round(s/86400) + " ימים";
+}
 function applyModel(){
   const m = modelById(carModel || "atto3");
   $("#modelName").textContent = m.he;
-  $("#heroCar").innerHTML = carSvg(m.id, statusCache);
+  $("#heroTitle").textContent = m.he;
+  $("#heroCar").src = carSrc(m.id);
+  $("#heroCar").alt = m.he;
+  $("#heroModelEn").textContent = m.en;
+  $("#topCar").src = carSrc(m.top);
   $$("#modelGrid .mcard").forEach(b => b.classList.toggle("sel", b.dataset.model===m.id));
 }
 function buildPicker(){
   const g = $("#modelGrid");
-  g.innerHTML = MODELS.map(m => `<button type="button" class="mcard" data-model="${m.id}"><div>${carSvg(m.id,{})}</div><div class="n">${m.he}</div><div class="e">${m.en}</div></button>`).join("");
+  g.innerHTML = MODELS.map(m => `<button type="button" class="mcard" data-model="${m.id}"><img src="${carSrc(m.id)}" alt=""><div class="n">${m.he}</div><div class="e">${m.en}</div></button>`).join("");
   g.querySelectorAll(".mcard").forEach(b => b.onclick = () => { carModel=b.dataset.model; modelChosen=true; localStorage.setItem("az_car_model", carModel); applyModel(); closePicker(); });
 }
 function openPicker(){ $("#picker").classList.add("open"); applyModel(); }
@@ -341,10 +395,13 @@ $("#modelBtn").onclick = openPicker;
 function tab(id){
   $$(".nav button").forEach(b => b.classList.toggle("on", b.dataset.tab===id));
   $$(".panel").forEach(p => p.classList.toggle("on", p.id==="p-"+id));
-  camOn = id==="cam" || !!fsOpen;
+  // Keep requesting frames while the page is open, so the car starts sending as soon as the phone connects.
+  camOn = !document.hidden;
+  if(id==="cam" && !fsOpen){ camSel = "car:all"; }
   writeCtl();
   if(id==="more") loadProfiles();
   if(id==="rec") loadRecordings("drive");
+  if(id==="cam"){ camDiag(); if(lastImg) paintImage(lastImg, lastFrameSrc); }
 }
 $$(".nav button").forEach(b => b.onclick = () => tab(b.dataset.tab));
 
@@ -402,41 +459,63 @@ $("#legacyBtn").onclick = () => {
 
 function writeCtl(){
   if(!CODE) return;
-  const body = { watch: (camOn && !document.hidden) ? Date.now() : 0, sel: camSel, mic: (micOn && camOn && !document.hidden) ? Date.now() : 0 };
+  const watching = camOn && !document.hidden;
+  const body = { watch: watching ? Date.now() : 0, sel: camSel || "car:all", mic: (micOn && watching) ? Date.now() : 0 };
   if(pendingReq) body.req = pendingReq;
-  fetch(u("ctl"), {method:"PATCH", body:JSON.stringify(body)}).catch(()=>{ markBad(); });
+  fetch(u("ctl"), {method:"PATCH", body:JSON.stringify(body)}).then(r => { watchWriteOk = r.ok; if(!r.ok) markBad(); }).catch(()=>{ watchWriteOk=false; markBad(); });
 }
 function markBad(){ $("#linkPill").classList.remove("ok"); $("#linkPill").classList.add("bad"); $("#linkTxt").textContent = "מנותק"; }
 function markOk(){ $("#linkPill").classList.add("ok"); $("#linkPill").classList.remove("bad"); $("#linkTxt").textContent = "מחובר"; }
 
-async function pullStatus(){
-  let d = null;
-  if(LOCAL){ try{ d = await (await fetch("/api/car",{cache:"no-store"})).json(); }catch(e){} }
-  if(!d && CODE){ try{ d = await (await fetch(u("status"))).json(); }catch(e){} }
-  if(!d && CODE){ try{ const info = await (await fetch(u("info"))).json(); if(info){ d = { carModel: info.carModel, device: info.model, telemetry:{}, climate:{} }; } }catch(e){} }
+function applyStatus(d){
   if(!d){ markBad(); return; }
   markOk();
   if(!modelChosen && d.carModel && MODELS.some(m => m.id===d.carModel)){ carModel = d.carModel; applyModel(); }
   const t = d.telemetry || {};
   const c = d.climate || {};
-  statusCache = { roofpct: num(t.roofpct), windowsOpen:false };
+  statusCache = d;
   const soc = num(t.soc), range = num(t.range);
-  $("#soc").textContent = soc==null ? "—" : Math.round(soc) + "%";
+  $("#soc").textContent = soc==null ? "—" : Math.round(soc);
   $("#range").textContent = range==null ? "—" : Math.round(range);
-  $("#roof").textContent = t.roofpct==null ? "—" : Math.round(num(t.roofpct)) + "%";
-  $("#shade").textContent = t.shadepct==null ? "—" : Math.round(num(t.shadepct)) + "%";
-  $("#qpSoc").textContent = "סוללה " + $("#soc").textContent;
-  $("#qpRange").textContent = "טווח " + $("#range").textContent;
+  $("#roof").textContent = t.roofpct==null || t.roofpct==="" ? "—" : Math.round(num(t.roofpct));
+  $("#shade").textContent = t.shadepct==null || t.shadepct==="" ? "—" : Math.round(num(t.shadepct));
+  $("#qpSoc").textContent = "סוללה " + (soc==null ? "—" : Math.round(soc) + "%");
+  $("#qpRange").textContent = "טווח " + (range==null ? "—" : Math.round(range) + " ק״מ");
   const acOn = !!c.acOn;
-  $("#qpAc").textContent = "מיזוג " + (c.acPower ? (acOn?"פעיל":"כבוי") : "—");
-  $("#acState").textContent = acOn ? "פעיל" : "—";
+  const acKnown = c.acPower!=null && c.acPower!=="";
+  $("#qpAc").textContent = "מיזוג " + (acKnown ? (acOn?"פעיל":"כבוי") : "—");
+  $("#acState").textContent = acKnown ? (acOn?"פעיל":"כבוי") : "אין נתון";
+  $("#ovAc").textContent = $("#qpAc").textContent.replace("מיזוג ","");
+  $("#ovRoof").textContent = $("#roof").textContent==="—" ? "אין נתון" : $("#roof").textContent + "%";
+  $("#ovWin").textContent = "אין נתון חי";
+  $("#ovLock").textContent = "אין נתון חי";
   const parsedTemp = parseInt(String(c.acTemp||"").replace(/[^\d]/g,""),10);
   if(!isNaN(parsedTemp) && parsedTemp>=16 && parsedTemp<=32) acTemp = parsedTemp;
-  $("#acTemp").textContent = acTemp + "°";
-  $("#heroTitle").textContent = modelById(carModel||"atto3").he;
-  $("#heroSub").textContent = (d.device || "BYD") + (d.app ? " · " + d.app : "");
+  $("#acTemp").textContent = acKnown || parsedTemp ? acTemp + "°" : "—";
+  const ts = num(d.ts);
+  const age = ts ? Date.now()-ts : null;
+  const fresh = age!=null && age < 45000;
+  $("#dataAge").textContent = ts ? ((fresh?"עדכון חי · ":"לא עדכני · ") + ageText(age)) : "אין חותמת זמן";
+  $("#qpAge").textContent = ts ? ageText(age) : "אין עדכון";
+  const device = cleanDevice(d.device || d.model || "");
+  $("#heroSub").textContent = device + (d.app ? " · " + d.app : "");
   $("#connDetail").textContent = (d.lan ? "רשת מקומית " + d.lan + ":8080 · " : "") + (ROOT || "מקומי");
+  if(soc==null && range==null && !LOCAL){
+    $("#dataAge").textContent = "אין נתוני רכב בשרת. התקן את AZ Drive 0.354.1 ברכב והשאר את קישור הטלפון פעיל.";
+  }
   applyModel();
+}
+async function pullStatus(){
+  let d = null;
+  if(LOCAL){ try{ d = await (await fetch("/api/car",{cache:"no-store"})).json(); }catch(e){} }
+  if(!d && CODE){ try{ const s = await (await fetch(u("status"),{cache:"no-store"})).json(); if(s && (s.telemetry || s.ts)) d = s; }catch(e){} }
+  if(!d && CODE){
+    try{
+      const info = await (await fetch(u("info"),{cache:"no-store"})).json();
+      if(info) d = { carModel: info.carModel, device: info.model, app: info.app, lan: info.lan, ts: info.ts, telemetry:{}, climate:{} };
+    }catch(e){}
+  }
+  applyStatus(d);
 }
 function num(v){ if(v==null || v==="") return null; const n = Number(v); return isNaN(n) ? null : n; }
 
@@ -480,7 +559,7 @@ function acFan(d){ fanLevel = Math.max(0, Math.min(7, fanLevel+d)); sendCmd({op:
 
 function renderCams(){
   const g = $("#camGrid");
-  g.innerHTML = sources.map(c => `<button class="camtile ${c.id==="car:all"||c.id==="screen"?"wide":""}" data-id="${c.id}"><img alt="${c.label}" data-cam="${c.id}"><span class="badge">${c.label}</span></button>`).join("");
+  g.innerHTML = sources.map(c => `<button class="camtile ${c.id==="car:all"||c.id==="screen"?"wide":""}" data-id="${c.id}"><canvas data-cam="${c.id}"></canvas><span class="badge">${c.label}</span><span class="age" data-age="${c.id}">אין שידור</span></button>`).join("");
   g.querySelectorAll(".camtile").forEach(b => b.onclick = () => openCam(b.dataset.id));
 }
 async function loadSources(){
@@ -488,29 +567,90 @@ async function loadSources(){
   try{
     const list = await (await fetch(u("cam/list"))).json();
     if(Array.isArray(list) && list.length){
-      sources = list.map(c => ({id:c.id, label:c.label||c.id}));
+      const wanted = ["car:4","car:1","car:2","car:3","car:all","screen"];
+      const mapped = list.map(c => ({id:c.id, label:c.label||c.id}));
+      sources = wanted.map(id => mapped.find(c => c.id===id)).filter(Boolean);
+      mapped.forEach(c => { if(!sources.some(s => s.id===c.id) && String(c.id).startsWith("car:")) sources.push(c); });
+      if(!sources.length) sources = CAMS.slice();
     }
   }catch(e){}
   renderCams();
 }
-function paintFrame(srcId, dataUrl){
-  lastFrame = dataUrl; lastFrameAt = Date.now();
-  $$("#camGrid img").forEach(img => {
-    if(camSel==="car:all" && img.dataset.cam!=="car:all" && img.dataset.cam!=="screen" && String(img.dataset.cam).startsWith("car:")){
-      img.src = dataUrl;
-      const order = {"car:1":0,"car:2":1,"car:3":2,"car:4":3};
-      const i = order[img.dataset.cam];
-      if(i!=null){ img.style.objectFit="none"; img.style.objectPosition = `${(i*100)/3}% 50%`; img.style.width="400%"; img.style.maxWidth="none"; img.style.transform=`translateX(${-i*25}%)`; }
-    } else if(img.dataset.cam===camSel || camSel===img.dataset.cam){
-      img.src = dataUrl; img.style = "";
-    } else if(img.dataset.cam==="car:all" && camSel==="car:all"){
-      img.src = dataUrl;
+function drawTile(id, img, cropIndex){
+  const canvas = document.querySelector(`canvas[data-cam="${id}"]`);
+  if(!canvas || !img) return;
+  const w = canvas.clientWidth || 320, h = canvas.clientHeight || 180;
+  canvas.width = w; canvas.height = h;
+  const ctx = canvas.getContext("2d");
+  ctx.fillStyle = "#02050a"; ctx.fillRect(0,0,w,h);
+  let sx=0, sy=0, sw=img.naturalWidth, sh=img.naturalHeight;
+  if(cropIndex!=null && img.naturalWidth > img.naturalHeight * 2.4){
+    sw = img.naturalWidth / 4;
+    sx = cropIndex * sw;
+  }
+  const scale = Math.max(w/sw, h/sh);
+  const dw = sw*scale, dh = sh*scale;
+  ctx.drawImage(img, sx, sy, sw, sh, (w-dw)/2, (h-dh)/2, dw, dh);
+}
+function paintImage(img, src){
+  const mosaic = img.naturalWidth > img.naturalHeight * 2.4;
+  sources.forEach(c => {
+    if(c.id==="screen"){
+      if(src==="screen") drawTile("screen", img, null);
+    } else if(c.id==="car:all"){
+      if(src==="car:all" || mosaic) drawTile("car:all", img, null);
+    } else if(String(c.id).startsWith("car:")){
+      if(mosaic) drawTile(c.id, img, STRIP[c.id]);
+      else if(src===c.id) drawTile(c.id, img, null);
+    } else if(src===c.id){
+      drawTile(c.id, img, null);
     }
   });
-  if(fsOpen){ $("#fsImg").src = dataUrl; }
+  if(fsOpen){
+    const fs = $("#fsImg");
+    if(mosaic && STRIP[camSel]!=null){
+      const c = document.createElement("canvas");
+      const sw = img.naturalWidth/4;
+      c.width = sw; c.height = img.naturalHeight;
+      c.getContext("2d").drawImage(img, STRIP[camSel]*sw, 0, sw, img.naturalHeight, 0, 0, sw, img.naturalHeight);
+      fs.src = c.toDataURL("image/jpeg", 0.8);
+    } else fs.src = img.src;
+  }
+}
+function paintFrame(frame){
+  if(!frame || !frame.d) return;
+  const t = Number(frame.t) || 0;
+  const src = frame.src || camSel;
+  const img = new Image();
+  img.onload = () => { lastImg = img; paintImage(img, src); };
+  img.src = "data:image/jpeg;base64," + frame.d;
+  if(t && t !== lastFrameT){
+    framesSeen++;
+    // The first Firebase event is usually the leftover snapshot from the last session.
+    // Only a later frame with a new timestamp counts as live.
+    if(framesSeen > 1){ liveOk = true; lastLiveAt = Date.now(); }
+    else liveOk = false;
+    lastFrameT = t;
+    lastFrameSrc = src;
+  }
+  updateLiveUi(t || lastFrameT);
+}
+function updateLiveUi(frameT){
+  const age = frameT ? Math.max(0, Date.now() - frameT) : (lastLiveAt ? Date.now()-lastLiveAt : null);
+  const live = liveOk && lastLiveAt && Date.now()-lastLiveAt < 12000;
+  $("#livePill").classList.toggle("on", !!live);
+  $("#liveTxt").textContent = live ? "LIVE" : "STALE";
+  $$(".camtile").forEach(tile => tile.classList.toggle("stale", !live));
+  $$("[data-age]").forEach(el => {
+    el.textContent = live ? "חי" : (age!=null ? "לפני " + ageText(age) : "אין שידור");
+  });
+  if(live) $("#camNote").textContent = "שידור חי · נגיעה מגדילה למסך מלא";
+  else if(frameT) $("#camNote").textContent = "אין שידור חי. התמונה האחרונה מלפני " + ageText(age) + " — לא מוצגת כשידור נוכחי.";
+  else $("#camNote").textContent = "ממתין לשידור מהרכב…";
+  if(fsOpen) $("#fsMeta").textContent = live ? "שידור חי" : (age!=null ? "תמונה לא חיה · לפני " + ageText(age) : "ממתין לשידור");
 }
 function openCam(id){
-  camSel = id; localStorage.setItem("camSel", camSel); writeCtl();
+  camSel = id; writeCtl();
   openFs(id);
 }
 let fsOpen = false, fsScale = 1, fsX=0, fsY=0;
@@ -519,27 +659,26 @@ function openFs(id){
   const src = sources.find(s => s.id===id);
   $("#fsLbl").textContent = src ? src.label : id;
   $("#fs").classList.add("on");
-  if(lastFrame) $("#fsImg").src = lastFrame;
   applyFsTransform();
   writeCtl();
 }
 function openFsSrc(src, label){ fsOpen=true; $("#fsLbl").textContent=label; $("#fsImg").src=src; $("#fs").classList.add("on"); }
-function closeFs(){ fsOpen=false; $("#fs").classList.remove("on"); writeCtl(); }
+function closeFs(){ fsOpen=false; $("#fs").classList.remove("on"); camSel = $("#p-cam").classList.contains("on") ? "car:all" : camSel; writeCtl(); }
 function fsStep(dir){
   const ids = sources.map(s => s.id);
   let i = Math.max(0, ids.indexOf(camSel));
   i = (i + dir + ids.length) % ids.length;
-  camSel = ids[i]; localStorage.setItem("camSel", camSel);
+  camSel = ids[i];
   $("#fsLbl").textContent = sources[i].label;
   writeCtl();
 }
 function applyFsTransform(){ $("#fsImg").style.transform = `translate(${fsX}px,${fsY}px) scale(${fsScale})`; }
 (function wireFs(){
   const img = $("#fsImg");
-  let pinch0 = 0, scale0 = 1, sx=0, sy=0, lx=0, ly=0, swiped=false;
+  let pinch0 = 0, scale0 = 1, sx=0, sy=0, lx=0, ly=0;
   $("#fs").addEventListener("touchstart", e => {
     if(e.touches.length===2){ pinch0 = dist(e.touches); scale0 = fsScale; }
-    else if(e.touches.length===1){ sx=lx=e.touches[0].clientX; sy=ly=e.touches[0].clientY; swiped=false; }
+    else if(e.touches.length===1){ sx=lx=e.touches[0].clientX; sy=ly=e.touches[0].clientY; }
   }, {passive:true});
   $("#fs").addEventListener("touchmove", e => {
     if(e.touches.length===2){ fsScale = Math.max(1, Math.min(4, scale0 * dist(e.touches)/pinch0)); applyFsTransform(); e.preventDefault(); }
@@ -548,7 +687,7 @@ function applyFsTransform(){ $("#fsImg").style.transform = `translate(${fsX}px,$
   $("#fs").addEventListener("touchend", e => {
     if(fsScale===1 && e.changedTouches[0]){
       const dx = e.changedTouches[0].clientX - sx;
-      if(Math.abs(dx)>60){ fsStep(dx<0?1:-1); swiped=true; }
+      if(Math.abs(dx)>60) fsStep(dx<0?1:-1);
     }
   });
   function dist(t){ const a=t[0], b=t[1]; return Math.hypot(a.clientX-b.clientX, a.clientY-b.clientY); }
@@ -617,26 +756,54 @@ function playClip(path, title){
   playTimer=setInterval(()=>{ if(playShown<playFrames.length){ $("#playImg").src="data:image/jpeg;base64,"+playFrames[playShown]; $("#playMsg").textContent="שנייה "+(playShown+1); playShown++; } }, 500);
 }
 
+const STREAMS = [];
 function listen(path, fn){
-  const es = new EventSource(u(path));
-  const on = ev => { try{ fn(JSON.parse(ev.data).data); }catch(e){} };
-  es.addEventListener("put", on); es.addEventListener("patch", on);
-  es.onerror = () => { markBad(); setTimeout(()=>{ try{ es.close(); listen(path, fn); }catch(e){} }, 1500); };
-  return es;
+  const o = { path, fn, es:null,
+    open(){ if(this.es) this.es.close(); this.es = new EventSource(u(this.path));
+      const on = ev => { try{ const d=JSON.parse(ev.data).data; fn(d); }catch(e){} };
+      this.es.addEventListener("put", on); this.es.addEventListener("patch", on);
+      this.es.onerror = () => { setTimeout(()=>{ try{ this.open(); }catch(e){} }, 1500); };
+    }
+  };
+  o.open(); STREAMS.push(o); return o;
+}
+async function camDiag(){
+  if(!CODE) return;
+  const get = async (path) => { try{ const r=await fetch(u(path),{cache:"no-store"}); return {s:r.status, j: r.ok ? await r.json() : null}; }catch(e){ return {s:"net", j:null}; } };
+  const info=await get("info"), st=await get("cam/status"), fr=await get("cam/frame/t"), hb=await get("cam/hb");
+  const frameAge = fr.j ? ageText(Date.now()-fr.j) : "none";
+  $("#camDiag").textContent = `watch ${watchWriteOk?"ok":"fail"} · app ${(info.j&&info.j.app)||"-"} · frame ${frameAge} · ${(st.j&&st.j.msg)||"no status"} · car ${(hb.j&&hb.j.what)||"unknown"}`;
+}
+async function pollFrame(){
+  if(!CODE) return;
+  try{
+    const d = await (await fetch(u("cam/frame"),{cache:"no-store"})).json();
+    if(d && d.d && d.t && d.t !== lastFrameT) paintFrame(d);
+  }catch(e){}
 }
 function startCamera(){
   loadSources();
   if(!CODE) return;
-  listen("cam/frame", d => { if(d && d.d){ paintFrame(d.src, "data:image/jpeg;base64,"+d.d); $("#camNote").textContent = "שידור חי · נגיעה מגדילה למסך מלא"; } });
-  listen("cam/status", d => { if(d && d.msg) $("#camStatus").textContent = d.msg; });
-  listen("cam/aud", d => {
-    if(!micOn || !actx || !d || !d.d || d.s===micSeq) return;
-    micSeq=d.s; const bin=atob(d.d), buf=actx.createBuffer(1, bin.length, d.r||8000), ch=buf.getChannelData(0);
-    for(let i=0;i<bin.length;i++) ch[i]=MULAW[bin.charCodeAt(i)];
-    const src=actx.createBufferSource(); src.buffer=buf; src.connect(actx.destination); src.start();
-  });
-  writeCtl(); setInterval(writeCtl, 3000);
-  setInterval(()=>{ if(lastFrameAt && Date.now()-lastFrameAt>12000) $("#camNote").textContent="אין תמונה חדשה מהרכב"; }, 3000);
+  if(!streamsStarted){
+    streamsStarted = true;
+    listen("cam/frame", d => { if(d && d.d) paintFrame(d); });
+    listen("cam/status", d => { if(d && d.msg) $("#camStatus").textContent = d.msg; });
+    listen("status", d => { if(d) applyStatus(d); });
+    listen("cam/aud", d => {
+      if(!micOn || !actx || !d || !d.d || d.s===micSeq) return;
+      micSeq=d.s; const bin=atob(d.d), buf=actx.createBuffer(1, bin.length, d.r||8000), ch=buf.getChannelData(0);
+      for(let i=0;i<bin.length;i++) ch[i]=MULAW[bin.charCodeAt(i)];
+      const src=actx.createBufferSource(); src.buffer=buf; src.connect(actx.destination); src.start();
+    });
+    setInterval(writeCtl, 2500);
+    setInterval(() => { if(!liveOk || Date.now()-lastLiveAt>12000){ liveOk=false; updateLiveUi(lastFrameT); } }, 2000);
+    setInterval(pollFrame, 2000);
+    setInterval(camDiag, 8000);
+  }
+  camOn = !document.hidden;
+  camSel = camSel || "car:all";
+  writeCtl();
+  camDiag();
 }
 function startAll(){
   buildPicker(); applyModel(); renderCams();
@@ -651,10 +818,10 @@ function startLocalOnly(){
 }
 function reconnect(){
   markBad(); $("#linkTxt").textContent="מתחבר מחדש…";
-  if(USER) USER.getIdToken(true).then(t => { TOKEN=t; startCamera(); pullStatus(); }).catch(()=>{});
-  else pullStatus();
+  if(USER) USER.getIdToken(true).then(t => { TOKEN=t; STREAMS.forEach(s => s.open()); startCamera(); pullStatus(); }).catch(()=>{});
+  else { STREAMS.forEach(s => s.open()); pullStatus(); }
 }
-document.addEventListener("visibilitychange", () => { writeCtl(); if(!document.hidden) reconnect(); });
+document.addEventListener("visibilitychange", () => { camOn = !document.hidden; writeCtl(); if(!document.hidden) reconnect(); });
 window.addEventListener("online", reconnect);
 setInterval(() => { if(USER) USER.getIdToken().then(t => TOKEN=t).catch(()=>{}); }, 40*60*1000);
 
