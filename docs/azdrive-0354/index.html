@@ -79,7 +79,10 @@ svg.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;str
 .camtile.stale img,.camtile.stale canvas{opacity:.38;filter:grayscale(.4)}
 .camtile .badge{position:absolute;bottom:8px;right:8px;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:800;background:rgba(6,11,22,.82);border:1px solid rgba(255,255,255,.14)}
 .camtile .age{position:absolute;top:8px;left:8px;padding:3px 8px;border-radius:999px;font-size:11px;font-weight:800;background:rgba(6,11,22,.82)}
-.camtile.wide{grid-column:1/3;aspect-ratio:16/8}
+.camtile.wide{grid-column:1/3;aspect-ratio:16/10}
+.camtile.screenonly{grid-column:1/3;aspect-ratio:16/9}
+#camDiag,#camStatus{display:none}
+body.debug #camDiag,body.debug #camStatus{display:block}
 .note{color:#8fa0b6;font-size:13px;font-weight:600;margin:0 4px 10px;min-height:18px}
 .nav{position:fixed;left:10px;right:10px;bottom:calc(env(safe-area-inset-bottom,0px) + 10px);height:70px;border-radius:24px;display:flex;background:rgba(9,14,26,.92);border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(18px);z-index:20}
 .nav button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#7d8ea5;font-size:11px;font-weight:700}
@@ -345,7 +348,6 @@ const CAMS = [
   {id:"car:1",label:"אחורית"},
   {id:"car:2",label:"שמאל"},
   {id:"car:3",label:"ימין"},
-  {id:"car:all",label:"כל המצלמות"},
   {id:"screen",label:"מסך הרכב"}
 ];
 const STRIP = {"car:1":0,"car:2":1,"car:3":2,"car:4":3};
@@ -365,7 +367,10 @@ function toast(t){ const el=$("#toast"); el.textContent=t; el.classList.add("on"
 function showPair(on){ $("#pair").classList.toggle("on", on); }
 function step(id){ ["stepLogin","stepCar","stepLegacy"].forEach(x => $("#"+x).style.display = x===id ? "block" : "none"); }
 const ASSET_V = "0.354.2";
-function carSrc(id){ return "cars/" + id + ".png?v=" + ASSET_V; }
+const DEBUG = QP.get("debug") === "1" || localStorage.getItem("az_debug") === "1";
+if(DEBUG) document.body.classList.add("debug");
+const CAR_DIR = (LOCAL || location.pathname.includes("azdrive-0354")) ? "cars/" : "azdrive-0354/cars/";
+function carSrc(id){ return CAR_DIR + id + ".png?v=" + ASSET_V; }
 const COLORS = [
   {id:"original", he:"מקורי", hex:null},
   {id:"white", he:"לבן", hex:"#f4f6f8"},
@@ -647,7 +652,7 @@ function acFan(d){ fanLevel = Math.max(0, Math.min(7, fanLevel+d)); sendCmd({op:
 
 function renderCams(){
   const g = $("#camGrid");
-  g.innerHTML = sources.map(c => `<button class="camtile ${c.id==="car:all"||c.id==="screen"?"wide":""}" data-id="${c.id}"><canvas data-cam="${c.id}"></canvas><span class="badge">${c.label}</span><span class="age" data-age="${c.id}">אין שידור</span></button>`).join("");
+  g.innerHTML = sources.filter(c => c.id!=="car:all").map(c => `<button class="camtile ${c.id==="screen"?"screenonly":""}" data-id="${c.id}"><canvas data-cam="${c.id}"></canvas><span class="badge">${c.label}</span><span class="age" data-age="${c.id}">אין שידור</span></button>`).join("");
   g.querySelectorAll(".camtile").forEach(b => b.onclick = () => openCam(b.dataset.id));
 }
 async function loadSources(){
@@ -655,7 +660,7 @@ async function loadSources(){
   try{
     const list = await (await fetch(u("cam/list"))).json();
     if(Array.isArray(list) && list.length){
-      const wanted = ["car:4","car:1","car:2","car:3","car:all","screen"];
+      const wanted = ["car:4","car:1","car:2","car:3","screen"];
       const mapped = list.map(c => ({id:c.id, label:c.label||c.id}));
       sources = wanted.map(id => mapped.find(c => c.id===id)).filter(Boolean);
       mapped.forEach(c => { if(!sources.some(s => s.id===c.id) && String(c.id).startsWith("car:")) sources.push(c); });
@@ -675,18 +680,27 @@ function drawTile(id, img, cropIndex){
   if(cropIndex!=null && img.naturalWidth > img.naturalHeight * 2.4){
     sw = img.naturalWidth / 4;
     sx = cropIndex * sw;
+  } else if(img.naturalWidth > img.naturalHeight * 2.4){
+    // Never paint the raw 4-camera strip. Show the front crop until a single view is selected.
+    sw = img.naturalWidth / 4;
+    sx = 3 * sw;
   }
   const scale = Math.max(w/sw, h/sh);
   const dw = sw*scale, dh = sh*scale;
   ctx.drawImage(img, sx, sy, sw, sh, (w-dw)/2, (h-dh)/2, dw, dh);
+}
+function cropSrc(img, index){
+  const c = document.createElement("canvas");
+  const sw = img.naturalWidth / 4;
+  c.width = sw; c.height = img.naturalHeight;
+  c.getContext("2d").drawImage(img, index*sw, 0, sw, img.naturalHeight, 0, 0, sw, img.naturalHeight);
+  return c.toDataURL("image/jpeg", 0.82);
 }
 function paintImage(img, src){
   const mosaic = img.naturalWidth > img.naturalHeight * 2.4;
   sources.forEach(c => {
     if(c.id==="screen"){
       if(src==="screen") drawTile("screen", img, null);
-    } else if(c.id==="car:all"){
-      if(src==="car:all" || mosaic) drawTile("car:all", img, null);
     } else if(String(c.id).startsWith("car:")){
       if(mosaic) drawTile(c.id, img, STRIP[c.id]);
       else if(src===c.id) drawTile(c.id, img, null);
@@ -696,12 +710,9 @@ function paintImage(img, src){
   });
   if(fsOpen){
     const fs = $("#fsImg");
-    if(mosaic && STRIP[camSel]!=null){
-      const c = document.createElement("canvas");
-      const sw = img.naturalWidth/4;
-      c.width = sw; c.height = img.naturalHeight;
-      c.getContext("2d").drawImage(img, STRIP[camSel]*sw, 0, sw, img.naturalHeight, 0, 0, sw, img.naturalHeight);
-      fs.src = c.toDataURL("image/jpeg", 0.8);
+    if(mosaic){
+      const idx = STRIP[camSel];
+      fs.src = cropSrc(img, idx==null ? 3 : idx);
     } else fs.src = img.src;
   }
 }
@@ -733,9 +744,9 @@ function updateLiveUi(frameT){
     el.textContent = live ? "חי" : (age!=null ? "לפני " + ageText(age) : "אין שידור");
   });
   if(live) $("#camNote").textContent = "שידור חי · נגיעה מגדילה למסך מלא";
-  else if(frameT) $("#camNote").textContent = "אין שידור חי. התמונה האחרונה מלפני " + ageText(age) + " — לא מוצגת כשידור נוכחי.";
+  else if(frameT) $("#camNote").textContent = "הרכב כבוי או בלי אינטרנט · תמונה אחרונה מלפני " + ageText(age);
   else $("#camNote").textContent = "ממתין לשידור מהרכב…";
-  if(fsOpen) $("#fsMeta").textContent = live ? "שידור חי" : (age!=null ? "תמונה לא חיה · לפני " + ageText(age) : "ממתין לשידור");
+  if(fsOpen) $("#fsMeta").textContent = live ? "שידור חי" : (age!=null ? "הרכב כבוי או בלי אינטרנט · תמונה אחרונה מלפני " + ageText(age) : "ממתין לשידור");
 }
 function openCam(id){
   camSel = id; writeCtl();
@@ -860,7 +871,8 @@ async function camDiag(){
   const get = async (path) => { try{ const r=await fetch(u(path),{cache:"no-store"}); return {s:r.status, j: r.ok ? await r.json() : null}; }catch(e){ return {s:"net", j:null}; } };
   const info=await get("info"), st=await get("cam/status"), fr=await get("cam/frame/t"), hb=await get("cam/hb");
   const frameAge = fr.j ? ageText(Date.now()-fr.j) : "none";
-  $("#camDiag").textContent = `watch ${watchWriteOk?"ok":"fail"} · app ${(info.j&&info.j.app)||"-"} · frame ${frameAge} · ${(st.j&&st.j.msg)||"no status"} · car ${(hb.j&&hb.j.what)||"unknown"}`;
+  if(DEBUG) $("#camDiag").textContent = `watch ${watchWriteOk?"ok":"fail"} · app ${(info.j&&info.j.app)||"-"} · frame ${frameAge} · ${(st.j&&st.j.msg)||"no status"} · car ${(hb.j&&hb.j.what)||"unknown"}`;
+  else $("#camDiag").textContent = "";
 }
 async function pollFrame(){
   if(!CODE) return;
@@ -875,7 +887,7 @@ function startCamera(){
   if(!streamsStarted){
     streamsStarted = true;
     listen("cam/frame", d => { if(d && d.d) paintFrame(d); });
-    listen("cam/status", d => { if(d && d.msg) $("#camStatus").textContent = d.msg; });
+    listen("cam/status", d => { if(DEBUG && d && d.msg) $("#camStatus").textContent = d.msg; });
     listen("status", d => { if(d) applyStatus(d); });
     listen("cam/aud", d => {
       if(!micOn || !actx || !d || !d.d || d.s===micSeq) return;
@@ -913,6 +925,22 @@ document.addEventListener("visibilitychange", () => { camOn = !document.hidden; 
 window.addEventListener("online", reconnect);
 setInterval(() => { if(USER) USER.getIdToken().then(t => TOKEN=t).catch(()=>{}); }, 40*60*1000);
 
+(function wireDebug(){
+  const ver = document.querySelector(".ver");
+  if(!ver) return;
+  let timer = null;
+  const start = () => { timer = setTimeout(() => {
+    const on = !document.body.classList.contains("debug");
+    document.body.classList.toggle("debug", on);
+    localStorage.setItem("az_debug", on ? "1" : "0");
+    if(on) camDiag();
+  }, 700); };
+  const stop = () => clearTimeout(timer);
+  ver.addEventListener("touchstart", start, {passive:true});
+  ver.addEventListener("touchend", stop);
+  ver.addEventListener("mousedown", start);
+  ver.addEventListener("mouseup", stop);
+})();
 buildColors(); buildPicker(); applyModel(); renderCams();
 if("serviceWorker" in navigator){ navigator.serviceWorker.register("sw.js?v=0.354.2").catch(()=>{}); }
 </script>
