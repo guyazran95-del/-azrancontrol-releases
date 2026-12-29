@@ -88,12 +88,12 @@
     {
       "name": "Pilot",
       "package": "com.azran.jdrive",
-      "versionCode": 120,
-      "version": "0.9.96",
-      "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.96/JDrive-0.9.96.apk",
-      "size": 30821619,
-      "sha256": "feed67bcf7dc87c259faaac16f1201c37ca1f1e300f1683d971a938e6ff3bcf5",
-      "description": "הקלטה רק כשיש USB מחובר. צפייה חיה במצלמות נשארת בלי USB. חיבור הטלפון לרכב נשאר פתוח ולא נופל כל כמה שניות.",
+      "versionCode": 121,
+      "version": "0.9.97",
+      "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.97/JDrive-0.9.97.apk",
+      "size": 30821624,
+      "sha256": "8f095ab5fc3408cedaacc36679cbbba314aa442e90dc300199328f8dad477b5d",
+      "description": "אפשר לשנות את גודל המסך המפוצל בגרירה. Home סוגר את הפיצול ומחזיר את מסך הבית במסך מלא. פיצול ממחווה שהוגדרה נשאר כמו שהוגדר.",
       "icon": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/store/icons/com.azran.jdrive.png",
       "recommended": true
     },
