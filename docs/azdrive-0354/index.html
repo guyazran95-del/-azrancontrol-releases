@@ -8,7 +8,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="AZ Drive">
-<link rel="manifest" href="manifest.webmanifest">
+<link rel="manifest" href="manifest.webmanifest?v=0.354.1">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{background:#060A13;color:#EAF1FA;min-height:100%;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Rubik","Heebo",system-ui,sans-serif}
@@ -104,6 +105,7 @@ svg.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;str
 .card{padding:14px;margin-bottom:10px}
 .rkey{flex:1;padding:16px 8px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);font-weight:800}
 .rrow{display:flex;gap:8px;margin:8px 0}
+.ver{text-align:center;color:#6f8199;font-size:11px;font-weight:800;letter-spacing:1.2px;margin:18px 0 4px;direction:ltr}
 .toast{position:fixed;left:16px;right:16px;bottom:calc(env(safe-area-inset-bottom,0px) + 92px);display:none;padding:12px;border-radius:14px;text-align:center;font-weight:800;background:rgba(10,16,28,.94);border:1px solid rgba(255,255,255,.1);z-index:40}
 .toast.on{display:block}
 .clip{padding:12px;margin-bottom:10px}
@@ -257,6 +259,8 @@ svg.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;str
   </div>
 </section>
 
+<p class="ver">v0.354.1</p>
+
 <nav class="nav">
   <button class="on" data-tab="car">רכב</button>
   <button data-tab="cam">מצלמות</button>
@@ -357,7 +361,8 @@ const raw = p => `${DB}/${p}.json${TOKEN ? "?auth=" + TOKEN : ""}`;
 function toast(t){ const el=$("#toast"); el.textContent=t; el.classList.add("on"); setTimeout(()=>el.classList.remove("on"), 2200); }
 function showPair(on){ $("#pair").classList.toggle("on", on); }
 function step(id){ ["stepLogin","stepCar","stepLegacy"].forEach(x => $("#"+x).style.display = x===id ? "block" : "none"); }
-function carSrc(id){ return "cars/" + id + ".png"; }
+const ASSET_V = "0.354.1";
+function carSrc(id){ return "cars/" + id + ".png?v=" + ASSET_V; }
 function modelById(id){ return MODELS.find(m => m.id===id) || MODELS[0]; }
 function cleanDevice(s){
   const t = String(s||"").replace(/\s+/g," ").trim();
@@ -826,7 +831,7 @@ window.addEventListener("online", reconnect);
 setInterval(() => { if(USER) USER.getIdToken().then(t => TOKEN=t).catch(()=>{}); }, 40*60*1000);
 
 buildPicker(); applyModel(); renderCams();
-if("serviceWorker" in navigator){ navigator.serviceWorker.register("sw.js").catch(()=>{}); }
+if("serviceWorker" in navigator){ navigator.serviceWorker.register("sw.js?v=0.354.1").catch(()=>{}); }
 </script>
 </body>
 </html>
