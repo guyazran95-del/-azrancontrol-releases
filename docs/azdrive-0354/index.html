@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="AZ Drive">
-<link rel="manifest" href="manifest.webmanifest?v=0.354.1">
+<link rel="manifest" href="manifest.webmanifest?v=0.354.2">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -48,9 +48,12 @@ svg.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;str
 .tcard .v{font-size:28px;font-weight:800;margin-top:6px;direction:ltr;text-align:right}
 .tcard .u{font-size:12px;color:#7d8ea5;font-weight:700;margin-right:4px}
 .ibox{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:rgba(34,211,238,.12);color:#67e8f9}
-.topwrap{display:flex;gap:12px;align-items:center;padding:12px}
-.topcar{width:118px;height:210px;object-fit:contain;filter:drop-shadow(0 10px 16px rgba(0,0,0,.55))}
-.ovlist{flex:1;display:flex;flex-direction:column;gap:7px}
+.topwrap{padding:12px}
+.ovlist{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.colors{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px}
+.swatch{width:28px;height:28px;border-radius:50%;border:2px solid rgba(255,255,255,.18);box-shadow:0 0 0 1px rgba(0,0,0,.35)}
+.swatch.on{border-color:#67e8f9;box-shadow:0 0 0 2px rgba(34,211,238,.45)}
+.swatch.orig{background:linear-gradient(135deg,#f4f6f8 0 50%,#9aa3ad 50% 100%)}
 .ov{display:flex;justify-content:space-between;gap:8px;font-size:13px;font-weight:700;padding:8px 10px;border-radius:12px;background:rgba(8,14,26,.55);border:1px solid rgba(255,255,255,.06)}
 .ov b{color:#67e8f9}
 .groups{display:flex;flex-direction:column;gap:12px}
@@ -137,11 +140,11 @@ svg.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;str
       <span class="qpill" id="qpAc">מיזוג —</span>
       <span class="qpill" id="qpAge">אין עדכון</span>
     </div>
+    <div class="colors" id="colorRow"></div>
   </div>
 
   <div class="sec"><h2>מצב הרכב</h2><span id="dataAge">ממתין לרכב</span></div>
   <div class="glass topwrap">
-    <img class="topcar" id="topCar" alt="">
     <div class="ovlist">
       <div class="ov"><span>נעילה</span><b id="ovLock">—</b></div>
       <div class="ov"><span>חלונות</span><b id="ovWin">—</b></div>
@@ -259,7 +262,7 @@ svg.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;str
   </div>
 </section>
 
-<p class="ver">v0.354.1</p>
+<p class="ver">v0.354.2</p>
 
 <nav class="nav">
   <button class="on" data-tab="car">רכב</button>
@@ -318,24 +321,24 @@ const QP = new URLSearchParams(location.search);
 if (QP.get("code")) localStorage.setItem("carCode", QP.get("code").toUpperCase());
 
 const MODELS = [
-  {id:"atto3",he:"אטו 3",en:"ATTO 3",top:"atto3_top"},
-  {id:"atto3evo",he:"אטו 3 EVO",en:"ATTO 3 EVO",top:"atto3_top"},
-  {id:"atto2",he:"אטו 2",en:"ATTO 2",top:"atto3_top"},
-  {id:"dolphin",he:"דולפין",en:"DOLPHIN",top:"dolphin_top"},
-  {id:"seagull",he:"דולפין מיני",en:"SEAGULL",top:"dolphin_top"},
-  {id:"seal",he:"סיל",en:"SEAL",top:"seal_top"},
-  {id:"sealu",he:"סיל U",en:"SEAL U",top:"sealu_top"},
-  {id:"sealudmi",he:"סיל U DM-i",en:"SEAL U DM-i",top:"sealu_top"},
-  {id:"sealion7",he:"סיליון 7",en:"SEALION 7",top:"sealu_top"},
-  {id:"sealion5",he:"סיליון 5",en:"SEALION 5",top:"atto3_top"},
-  {id:"seal6",he:"סיל 6",en:"SEAL 6",top:"seal_top"},
-  {id:"tang",he:"טאנג",en:"TANG",top:"sealu_top"},
-  {id:"han",he:"האן",en:"HAN",top:"seal_top"},
-  {id:"songplus",he:"סונג פלוס",en:"SONG PLUS",top:"sealu_top"},
-  {id:"yuanplus",he:"יואן פלוס",en:"YUAN PLUS",top:"atto3_top"},
-  {id:"m6",he:"M6",en:"M6",top:"m6_top"},
-  {id:"shark",he:"שארק",en:"SHARK",top:"shark_top"},
-  {id:"qinplus",he:"צ'ין פלוס",en:"QIN PLUS",top:"seal_top"}
+  {id:"atto3",he:"אטו 3",en:"ATTO 3"},
+  {id:"atto3evo",he:"אטו 3 EVO",en:"ATTO 3 EVO"},
+  {id:"atto2",he:"אטו 2",en:"ATTO 2"},
+  {id:"dolphin",he:"דולפין",en:"DOLPHIN"},
+  {id:"seagull",he:"דולפין מיני",en:"SEAGULL"},
+  {id:"seal",he:"סיל",en:"SEAL"},
+  {id:"sealu",he:"סיל U",en:"SEAL U"},
+  {id:"sealudmi",he:"סיל U DM-i",en:"SEAL U DM-i"},
+  {id:"sealion7",he:"סיליון 7",en:"SEALION 7"},
+  {id:"sealion5",he:"סיליון 5",en:"SEALION 5"},
+  {id:"seal6",he:"סיל 6",en:"SEAL 6"},
+  {id:"tang",he:"טאנג",en:"TANG"},
+  {id:"han",he:"האן",en:"HAN"},
+  {id:"songplus",he:"סונג פלוס",en:"SONG PLUS"},
+  {id:"yuanplus",he:"יואן פלוס",en:"YUAN PLUS"},
+  {id:"m6",he:"M6",en:"M6"},
+  {id:"shark",he:"שארק",en:"SHARK"},
+  {id:"qinplus",he:"צ'ין פלוס",en:"QIN PLUS"}
 ];
 const CAMS = [
   {id:"car:4",label:"קדמית"},
@@ -361,8 +364,20 @@ const raw = p => `${DB}/${p}.json${TOKEN ? "?auth=" + TOKEN : ""}`;
 function toast(t){ const el=$("#toast"); el.textContent=t; el.classList.add("on"); setTimeout(()=>el.classList.remove("on"), 2200); }
 function showPair(on){ $("#pair").classList.toggle("on", on); }
 function step(id){ ["stepLogin","stepCar","stepLegacy"].forEach(x => $("#"+x).style.display = x===id ? "block" : "none"); }
-const ASSET_V = "0.354.1";
+const ASSET_V = "0.354.2";
 function carSrc(id){ return "cars/" + id + ".png?v=" + ASSET_V; }
+const COLORS = [
+  {id:"original", he:"מקורי", hex:null},
+  {id:"white", he:"לבן", hex:"#f4f6f8"},
+  {id:"black", he:"שחור", hex:"#1a1d22"},
+  {id:"grey", he:"אפור", hex:"#6b7280"},
+  {id:"silver", he:"כסף", hex:"#c5cdd6"},
+  {id:"blue", he:"כחול", hex:"#2f6fed"},
+  {id:"green", he:"ירוק", hex:"#2f9e6b"},
+  {id:"red", he:"אדום", hex:"#d23b3b"}
+];
+let carColor = localStorage.getItem("az_car_color") || "original";
+const paintCache = {};
 function modelById(id){ return MODELS.find(m => m.id===id) || MODELS[0]; }
 function cleanDevice(s){
   const t = String(s||"").replace(/\s+/g," ").trim();
@@ -378,20 +393,88 @@ function ageText(ms){
   if(s<86400) return Math.round(s/3600) + " שע׳";
   return Math.round(s/86400) + " ימים";
 }
-function applyModel(){
+function hexRgb(hex){
+  const n = parseInt(hex.slice(1), 16);
+  return [(n>>16)&255, (n>>8)&255, n&255];
+}
+function loadImg(src){
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => resolve(img);
+    img.onerror = reject;
+    img.src = src;
+  });
+}
+async function paintedSrc(id){
+  const color = COLORS.find(c => c.id===carColor) || COLORS[0];
+  const key = id + "|" + color.id;
+  if(paintCache[key]) return paintCache[key];
+  if(!color.hex){ paintCache[key] = carSrc(id); return paintCache[key]; }
+  const [car, mask] = await Promise.all([loadImg(carSrc(id)), loadImg(carSrc(id + "_paint"))]);
+  const c = document.createElement("canvas");
+  c.width = car.naturalWidth; c.height = car.naturalHeight;
+  const ctx = c.getContext("2d");
+  ctx.drawImage(car, 0, 0);
+  const img = ctx.getImageData(0, 0, c.width, c.height);
+  const mc = document.createElement("canvas");
+  mc.width = c.width; mc.height = c.height;
+  const mctx = mc.getContext("2d");
+  mctx.drawImage(mask, 0, 0, c.width, c.height);
+  const md = mctx.getImageData(0, 0, c.width, c.height).data;
+  const [tr, tg, tb] = hexRgb(color.hex);
+  const d = img.data;
+  for(let i=0;i<d.length;i+=4){
+    const m = md[i];
+    if(m < 8 || d[i+3] < 8) continue;
+    const r=d[i], g=d[i+1], b=d[i+2];
+    const lum = (0.2126*r + 0.7152*g + 0.0722*b) / 255;
+    let nr = r * tr / 255, ng = g * tg / 255, nb = b * tb / 255;
+    const spec = Math.max(0, Math.min(1, (lum - 0.82) / 0.16));
+    nr = nr*(1-spec) + r*spec;
+    ng = ng*(1-spec) + g*spec;
+    nb = nb*(1-spec) + b*spec;
+    const k = m / 255;
+    d[i] = r*(1-k) + nr*k;
+    d[i+1] = g*(1-k) + ng*k;
+    d[i+2] = b*(1-k) + nb*k;
+  }
+  ctx.putImageData(img, 0, 0);
+  paintCache[key] = c.toDataURL("image/png");
+  return paintCache[key];
+}
+function buildColors(){
+  const row = $("#colorRow");
+  row.innerHTML = COLORS.map(c => `<button type="button" class="swatch ${c.id==="original"?"orig":""} ${c.id===carColor?"on":""}" data-color="${c.id}" title="${c.he}" style="${c.hex?("background:"+c.hex):""}"></button>`).join("");
+  row.querySelectorAll(".swatch").forEach(b => b.onclick = () => {
+    carColor = b.dataset.color;
+    localStorage.setItem("az_car_color", carColor);
+    buildColors();
+    applyModel();
+    buildPicker();
+  });
+}
+async function applyModel(){
   const m = modelById(carModel || "atto3");
   $("#modelName").textContent = m.he;
   $("#heroTitle").textContent = m.he;
-  $("#heroCar").src = carSrc(m.id);
   $("#heroCar").alt = m.he;
   $("#heroModelEn").textContent = m.en;
-  $("#topCar").src = carSrc(m.top);
   $$("#modelGrid .mcard").forEach(b => b.classList.toggle("sel", b.dataset.model===m.id));
+  try{ $("#heroCar").src = await paintedSrc(m.id); }
+  catch(e){ $("#heroCar").src = carSrc(m.id); }
 }
-function buildPicker(){
+async function buildPicker(){
   const g = $("#modelGrid");
-  g.innerHTML = MODELS.map(m => `<button type="button" class="mcard" data-model="${m.id}"><img src="${carSrc(m.id)}" alt=""><div class="n">${m.he}</div><div class="e">${m.en}</div></button>`).join("");
+  g.innerHTML = MODELS.map(m => `<button type="button" class="mcard" data-model="${m.id}"><img data-model-img="${m.id}" src="${carSrc(m.id)}" alt=""><div class="n">${m.he}</div><div class="e">${m.en}</div></button>`).join("");
   g.querySelectorAll(".mcard").forEach(b => b.onclick = () => { carModel=b.dataset.model; modelChosen=true; localStorage.setItem("az_car_model", carModel); applyModel(); closePicker(); });
+  $$("#modelGrid .mcard").forEach(b => b.classList.toggle("sel", b.dataset.model===(carModel||"atto3")));
+  for(const m of MODELS){
+    try{
+      const src = await paintedSrc(m.id);
+      const img = g.querySelector(`img[data-model-img="${m.id}"]`);
+      if(img) img.src = src;
+    }catch(e){}
+  }
 }
 function openPicker(){ $("#picker").classList.add("open"); applyModel(); }
 function closePicker(){ $("#picker").classList.remove("open"); }
@@ -506,7 +589,7 @@ function applyStatus(d){
   $("#heroSub").textContent = device + (d.app ? " · " + d.app : "");
   $("#connDetail").textContent = (d.lan ? "רשת מקומית " + d.lan + ":8080 · " : "") + (ROOT || "מקומי");
   if(soc==null && range==null && !LOCAL){
-    $("#dataAge").textContent = "אין נתוני רכב בשרת. התקן את AZ Drive 0.354.1 ברכב והשאר את קישור הטלפון פעיל.";
+    $("#dataAge").textContent = "אין נתוני רכב בשרת. התקן את AZ Drive 0.354.2 ברכב והשאר את קישור הטלפון פעיל.";
   }
   applyModel();
 }
@@ -830,8 +913,8 @@ document.addEventListener("visibilitychange", () => { camOn = !document.hidden; 
 window.addEventListener("online", reconnect);
 setInterval(() => { if(USER) USER.getIdToken().then(t => TOKEN=t).catch(()=>{}); }, 40*60*1000);
 
-buildPicker(); applyModel(); renderCams();
-if("serviceWorker" in navigator){ navigator.serviceWorker.register("sw.js?v=0.354.1").catch(()=>{}); }
+buildColors(); buildPicker(); applyModel(); renderCams();
+if("serviceWorker" in navigator){ navigator.serviceWorker.register("sw.js?v=0.354.2").catch(()=>{}); }
 </script>
 </body>
 </html>
