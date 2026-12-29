@@ -1,8 +1,8 @@
 {
-  "version": "0.354.5",
-  "versionCode": 412,
-  "url": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/AzranControl-0.354.5.apk",
-  "size": 52545936,
-  "sha256": "104c6aa25617d823c4e516378c858cfbe80d16f748f400d35d5a4475650e0e25",
-  "notes": "גריל ופתח פגוש תחתונים הושחרו בכל דגמי BYD, והרקע הכהה מתחת לרכב הוחזר. בחירת צבע נשארת על מרכב הרכב בלבד."
+  "version": "0.354.6",
+  "versionCode": 413,
+  "url": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/AzranControl-0.354.6.apk",
+  "size": 52562320,
+  "sha256": "f0b51e55edaab0b506700646cf5db495d6d7a27866919d6c14f49849f4f99ca8",
+  "notes": "תוקנה הפרעה לשיחות בלוטות' באטו 2: בזמן שיחה האפליקציה משחררת מיקרופון ושמע, והמיקרופון לא נפתח לבד במסך הראשי."
 }
