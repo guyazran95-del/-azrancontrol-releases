@@ -1,6 +1,8 @@
 {
-  "version": "0.353.3",
-  "versionCode": 406,
-  "url": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/AzranControl-0.353.3.apk",
-  "notes": "בנייה אוטומטית (GitHub Actions)"
+  "version": "0.354.2",
+  "versionCode": 409,
+  "url": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/AzranControl-0.354.2.apk",
+  "size": 52727836,
+  "sha256": "0be606694121d180d9376c319cddb2bef6e135d4624f91fa72b18f3c35793127",
+  "notes": "אפליקציית טלפון חדשה: הדמיות BYD לפי דגם עם בחירת צבע, נתוני רכב חיים מרחוק, מצלמות גדולות ועיצוב בסגנון Pilot."
 }
