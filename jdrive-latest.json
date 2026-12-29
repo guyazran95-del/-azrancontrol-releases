@@ -1,9 +1,9 @@
 {
-  "version": "0.9.92",
-  "versionCode": 116,
-  "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.92/JDrive-0.9.92.apk",
-  "sha256": "33cf8fb8dfc936efa782037a5aea19e3cb278b0bd04cac88c99adc424d540181",
-  "size": 30772233,
-  "notes": "תיקון פיצול מסך: אחרי Home וויז ויוטיוב נפתחים שוב על כל המסך, והלאנצ׳ר לא נתקע.",
-  "changelog": "תיקון פיצול מסך: אחרי Home וויז ויוטיוב נפתחים שוב על כל המסך, והלאנצ׳ר לא נתקע."
+  "version": "0.9.93",
+  "versionCode": 117,
+  "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.93/JDrive-0.9.93.apk",
+  "sha256": "ceb3456f4c13fa38962dfd1a58a578feec95a80d29c4e71ba376a6e6c7bcf8a8",
+  "size": 30788608,
+  "notes": "מצלמות הרכב המקוריות קודמות להקלטת Pilot: ברוורס ובמצלמת 360 ההקלטה משחררת את המצלמות מיד, וחוזרת כמה שניות אחרי. עצירת ההקלטה משחררת את המצלמות בלי לאתחל את הרכב.",
+  "changelog": "מצלמות הרכב המקוריות קודמות להקלטת Pilot: ברוורס ובמצלמת 360 ההקלטה משחררת את המצלמות מיד, וחוזרת כמה שניות אחרי. עצירת ההקלטה משחררת את המצלמות בלי לאתחל את הרכב."
 }
