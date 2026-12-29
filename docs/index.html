@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="AZ Drive">
-<link rel="manifest" href="manifest.webmanifest?v=0.354.5">
+<link rel="manifest" href="manifest.webmanifest?v=0.354.6">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -265,7 +265,7 @@ body.debug #camDiag,body.debug #camStatus{display:block}
   </div>
 </section>
 
-<p class="ver">v0.354.5</p>
+<p class="ver">v0.354.6</p>
 
 <nav class="nav">
   <button class="on" data-tab="car">רכב</button>
@@ -366,7 +366,7 @@ const raw = p => `${DB}/${p}.json${TOKEN ? "?auth=" + TOKEN : ""}`;
 function toast(t){ const el=$("#toast"); el.textContent=t; el.classList.add("on"); setTimeout(()=>el.classList.remove("on"), 2200); }
 function showPair(on){ $("#pair").classList.toggle("on", on); }
 function step(id){ ["stepLogin","stepCar","stepLegacy"].forEach(x => $("#"+x).style.display = x===id ? "block" : "none"); }
-const ASSET_V = "0.354.5";
+const ASSET_V = "0.354.6";
 const DEBUG = QP.get("debug") === "1" || localStorage.getItem("az_debug") === "1";
 if(DEBUG) document.body.classList.add("debug");
 const CAR_DIR = (LOCAL || location.pathname.includes("azdrive-0354")) ? "cars/" : "azdrive-0354/cars/";
@@ -1010,7 +1010,7 @@ setInterval(() => { if(USER) USER.getIdToken().then(t => TOKEN=t).catch(()=>{});
   ver.addEventListener("mouseup", stop);
 })();
 buildColors(); buildPicker(); applyModel(); renderCams();
-if("serviceWorker" in navigator){ navigator.serviceWorker.register("sw.js?v=0.354.5").catch(()=>{}); }
+if("serviceWorker" in navigator){ navigator.serviceWorker.register("sw.js?v=0.354.6").catch(()=>{}); }
 </script>
 </body>
 </html>
