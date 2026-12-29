@@ -1,9 +1,9 @@
 {
-  "version": "0.9.90",
-  "versionCode": 114,
-  "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.90/JDrive-0.9.90.apk",
-  "sha256": "9a9b69b368fac3025fc98627b31a2e776f2dab2bfd817a2756a8a1aad5f2a028",
-  "size": 30723058,
-  "notes": "פתיחת המראות במחוות הקיפול/פתיחה, וחזרה למסך מלא אחרי יציאה מפיצול מסך, כולל פעולת \"מסך מלא\" בהאב.",
-  "changelog": "פתיחת המראות במחוות הקיפול/פתיחה, וחזרה למסך מלא אחרי יציאה מפיצול מסך, כולל פעולת \"מסך מלא\" בהאב."
+  "version": "0.9.91",
+  "versionCode": 115,
+  "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.91/JDrive-0.9.91.apk",
+  "sha256": "eb32bfee9cdbb0d0e0b30a298775a4fbabd653497e45b77eb7c9379fc499a6bd",
+  "size": 30755841,
+  "notes": "תיקון ניגון הקלטות USB, מצב סנטרי עם מסך כבוי והקלטות בלשונית סנטרי, והקלטה אוטומטית בכל הדלקת רכב.",
+  "changelog": "תיקון ניגון הקלטות USB, מצב סנטרי עם מסך כבוי והקלטות בלשונית סנטרי, והקלטה אוטומטית בכל הדלקת רכב."
 }
