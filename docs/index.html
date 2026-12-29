@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="AZ Drive">
-<link rel="manifest" href="manifest.webmanifest?v=0.354.4">
+<link rel="manifest" href="manifest.webmanifest?v=0.354.5">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -31,10 +31,10 @@ svg.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;str
 .hero h2{font-size:28px;font-weight:750;letter-spacing:-.5px}
 .hero p{color:#9aacc2;font-size:13px;margin-top:6px}
 .modelpill{display:inline-flex;align-items:center;gap:6px;padding:7px 10px;border-radius:999px;font-size:12.5px;font-weight:800;background:rgba(34,211,238,.12);border:1px solid rgba(103,232,249,.32);color:#e6f6ff}
-.heroStage{position:relative;height:228px;margin-top:8px;display:flex;align-items:flex-end;justify-content:center;border-radius:20px;background:radial-gradient(80% 70% at 50% 78%,#243044 0%,#151d2b 58%,#101722 100%)}
-.heroStage .spot{position:absolute;left:50%;top:-10px;width:260px;height:180px;transform:translateX(-50%);background:radial-gradient(50% 70% at 50% 0%,rgba(226,240,255,.16),transparent 72%);pointer-events:none}
-.heroStage .floor{position:absolute;left:8%;right:8%;bottom:18px;height:42px;border-radius:50%;background:radial-gradient(50% 50% at 50% 50%,rgba(186,210,232,.28),transparent 72%)}
-.heroStage .underglow{position:absolute;left:18%;right:18%;bottom:24px;height:18px;border-radius:50%;background:radial-gradient(50% 50% at 50% 50%,rgba(70,169,255,.28),transparent 75%);filter:blur(8px)}
+.heroStage{position:relative;height:228px;margin-top:8px;display:flex;align-items:flex-end;justify-content:center;border-radius:20px;background:radial-gradient(80% 70% at 50% 78%,#121826 0%,#0a1018 62%,#070b12 100%)}
+.heroStage .spot{position:absolute;left:50%;top:-10px;width:260px;height:180px;transform:translateX(-50%);background:radial-gradient(50% 70% at 50% 0%,rgba(186,230,253,.14),transparent 72%);pointer-events:none}
+.heroStage .floor{position:absolute;left:8%;right:8%;bottom:18px;height:42px;border-radius:50%;background:radial-gradient(50% 50% at 50% 50%,rgba(56,189,248,.16),transparent 72%)}
+.heroStage .underglow{position:absolute;left:18%;right:18%;bottom:24px;height:18px;border-radius:50%;background:radial-gradient(50% 50% at 50% 50%,rgba(34,211,238,.35),transparent 75%);filter:blur(8px)}
 .heroStage img{position:relative;z-index:2;width:96%;max-width:360px;max-height:196px;object-fit:contain;margin-bottom:16px;filter:drop-shadow(0 14px 18px rgba(0,0,0,.45))}
 .heroStage .heromodel{position:absolute;left:50%;bottom:0;transform:translateX(-50%);z-index:3;font-size:10px;font-weight:800;letter-spacing:3px;color:#8fd8ee;direction:ltr}
 .qpills{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
@@ -265,7 +265,7 @@ body.debug #camDiag,body.debug #camStatus{display:block}
   </div>
 </section>
 
-<p class="ver">v0.354.4</p>
+<p class="ver">v0.354.5</p>
 
 <nav class="nav">
   <button class="on" data-tab="car">רכב</button>
@@ -366,7 +366,7 @@ const raw = p => `${DB}/${p}.json${TOKEN ? "?auth=" + TOKEN : ""}`;
 function toast(t){ const el=$("#toast"); el.textContent=t; el.classList.add("on"); setTimeout(()=>el.classList.remove("on"), 2200); }
 function showPair(on){ $("#pair").classList.toggle("on", on); }
 function step(id){ ["stepLogin","stepCar","stepLegacy"].forEach(x => $("#"+x).style.display = x===id ? "block" : "none"); }
-const ASSET_V = "0.354.4";
+const ASSET_V = "0.354.5";
 const DEBUG = QP.get("debug") === "1" || localStorage.getItem("az_debug") === "1";
 if(DEBUG) document.body.classList.add("debug");
 const CAR_DIR = (LOCAL || location.pathname.includes("azdrive-0354")) ? "cars/" : "azdrive-0354/cars/";
@@ -1010,7 +1010,7 @@ setInterval(() => { if(USER) USER.getIdToken().then(t => TOKEN=t).catch(()=>{});
   ver.addEventListener("mouseup", stop);
 })();
 buildColors(); buildPicker(); applyModel(); renderCams();
-if("serviceWorker" in navigator){ navigator.serviceWorker.register("sw.js?v=0.354.4").catch(()=>{}); }
+if("serviceWorker" in navigator){ navigator.serviceWorker.register("sw.js?v=0.354.5").catch(()=>{}); }
 </script>
 </body>
 </html>

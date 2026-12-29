@@ -1,8 +1,8 @@
 {
-  "version": "0.354.4",
-  "versionCode": 411,
-  "url": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/AzranControl-0.354.4.apk",
-  "size": 52730736,
-  "sha256": "33bd129782d35757116b222ad3d1667318a3a3341f4e02b45215b6868ea675f6",
-  "notes": "עיצוב חדש לדף הטלפון: כרטיסי רכב, סוללה, טווח ומיזוג בסגנון פרימיום, וגריל ופגוש תחתונים שנשארים כהים גם אחרי בחירת צבע."
+  "version": "0.354.5",
+  "versionCode": 412,
+  "url": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/AzranControl-0.354.5.apk",
+  "size": 52545936,
+  "sha256": "104c6aa25617d823c4e516378c858cfbe80d16f748f400d35d5a4475650e0e25",
+  "notes": "גריל ופתח פגוש תחתונים הושחרו בכל דגמי BYD, והרקע הכהה מתחת לרכב הוחזר. בחירת צבע נשארת על מרכב הרכב בלבד."
 }
