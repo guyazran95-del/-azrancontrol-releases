@@ -1,9 +1,9 @@
 {
-  "version": "0.9.91",
-  "versionCode": 115,
-  "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.91/JDrive-0.9.91.apk",
-  "sha256": "eb32bfee9cdbb0d0e0b30a298775a4fbabd653497e45b77eb7c9379fc499a6bd",
-  "size": 30755841,
-  "notes": "תיקון ניגון הקלטות USB, מצב סנטרי עם מסך כבוי והקלטות בלשונית סנטרי, והקלטה אוטומטית בכל הדלקת רכב.",
-  "changelog": "תיקון ניגון הקלטות USB, מצב סנטרי עם מסך כבוי והקלטות בלשונית סנטרי, והקלטה אוטומטית בכל הדלקת רכב."
+  "version": "0.9.92",
+  "versionCode": 116,
+  "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.92/JDrive-0.9.92.apk",
+  "sha256": "33cf8fb8dfc936efa782037a5aea19e3cb278b0bd04cac88c99adc424d540181",
+  "size": 30772233,
+  "notes": "תיקון פיצול מסך: אחרי Home וויז ויוטיוב נפתחים שוב על כל המסך, והלאנצ׳ר לא נתקע.",
+  "changelog": "תיקון פיצול מסך: אחרי Home וויז ויוטיוב נפתחים שוב על כל המסך, והלאנצ׳ר לא נתקע."
 }
