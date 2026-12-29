@@ -88,12 +88,12 @@
     {
       "name": "Pilot",
       "package": "com.azran.jdrive",
-      "versionCode": 122,
-      "version": "0.9.98",
-      "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.98/JDrive-0.9.98.apk",
-      "size": 30821622,
-      "sha256": "1074bc24b3792636801a829e9de93526648e874e827433cdf6bdf03e3248ab61",
-      "description": "תיקון פס רעש ועומס הקלטה בג׳אקו 8, תצוגת מצלמות יציבה בזמן הקלטה, גרירת מחיצת הפיצול, יציאה מהפיצול בקצה ובאייקון Pilot, והחזרת אפליקציות למסך מלא.",
+      "versionCode": 123,
+      "version": "0.9.99",
+      "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.99/JDrive-0.9.99.apk",
+      "size": 30821608,
+      "sha256": "36758a692f2c0b648cc0f2df068680ef0e81d6cd8b902699d17b875c12d39198",
+      "description": "בהחלפת פרופיל נהג נפתח פיצול המסך שנשמר לאותו נהג. בזמן הקלטה משבצות המצלמה לא מציגות צבעי בדיקה, וההקלטה ממשיכה לכתוב ל-USB.",
       "icon": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/store/icons/com.azran.jdrive.png",
       "recommended": true
     },
