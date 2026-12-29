@@ -88,12 +88,12 @@
     {
       "name": "Pilot",
       "package": "com.azran.jdrive",
-      "versionCode": 123,
-      "version": "0.9.99",
-      "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.99/JDrive-0.9.99.apk",
-      "size": 30821608,
-      "sha256": "36758a692f2c0b648cc0f2df068680ef0e81d6cd8b902699d17b875c12d39198",
-      "description": "בהחלפת פרופיל נהג נפתח פיצול המסך שנשמר לאותו נהג. בזמן הקלטה משבצות המצלמה לא מציגות צבעי בדיקה, וההקלטה ממשיכה לכתוב ל-USB.",
+      "versionCode": 124,
+      "version": "0.9.100",
+      "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.100/JDrive-0.9.100.apk",
+      "size": 30854401,
+      "sha256": "b20a81036c0c90aa2a714b3fa9b7d45c211a3260acc96a0026a67e8a0a7e619f",
+      "description": "דיווח תקלות אוטומטי — קריסות ובאגים חוזרים (מצלמות, שמע בהקלטה, מסך שנשאר דולק) נשלחים אלינו לתיקון מהיר.",
       "icon": "https://cdn.jsdelivr.net/gh/guyazran95-del/-azrancontrol-releases@main/store/icons/com.azran.jdrive.png",
       "recommended": true
     },
