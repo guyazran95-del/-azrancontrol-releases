@@ -1,9 +1,9 @@
 {
-  "version": "0.9.103",
-  "versionCode": 127,
-  "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.103/JDrive-0.9.103.apk",
-  "sha256": "1f6a6b3c94999aec8a122c5a0ca27e3bf963c3f006b5e2378b11914cabdddc04",
-  "size": 30870765,
-  "notes": "תוקנה קריסה בפתיחת המצלמות. Pilot כבר לא מנסה להקצות חוצץ ענק בגלל שדה קצב הפריימים.",
-  "changelog": "תוקנה קריסה בפתיחת המצלמות. Pilot כבר לא מנסה להקצות חוצץ ענק בגלל שדה קצב הפריימים."
+  "version": "0.9.104",
+  "versionCode": 128,
+  "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.104/JDrive-0.9.104.apk",
+  "sha256": "fe4c31a232a1b70f26b89d34e0f3abbe37c6bf7f296d4f244960e01202446a4e",
+  "size": 30870772,
+  "notes": "בפיצול מסך יש פס עם כפתורי מסך מלא ויציאה מהפיצול. במסך לאורך אפשר לגרור את המחיצה עד הקצוות ולהגדיל את ווייז.",
+  "changelog": "בפיצול מסך יש פס עם כפתורי מסך מלא ויציאה מהפיצול. במסך לאורך אפשר לגרור את המחיצה עד הקצוות ולהגדיל את ווייז."
 }
