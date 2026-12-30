@@ -1,9 +1,9 @@
 {
-  "version": "0.9.105",
-  "versionCode": 129,
-  "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.105/JDrive-0.9.105.apk",
-  "sha256": "746c7efc8add7fd85fe847628a67c67861f651b4e97214a588b3754a8965f02d",
-  "size": 30887183,
-  "notes": "תיקון שגיאת מצלמות rc=14 ב־NV12 (שכבת UV חסרה) ו־rc=26 ב־Jaecoo 7, הסרת מסך ירוק ריק, והוספת כפתור הסר התקנה לכל האפליקציות בחנות ובלשונית מותקנות ברכב.",
-  "changelog": "תיקון שגיאת מצלמות rc=14 ב־NV12 (שכבת UV חסרה) ו־rc=26 ב־Jaecoo 7, הסרת מסך ירוק ריק, והוספת כפתור הסר התקנה לכל האפליקציות בחנות ובלשונית מותקנות ברכב."
+  "version": "0.9.106",
+  "versionCode": 130,
+  "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.106/JDrive-0.9.106.apk",
+  "sha256": "9524ebc17f362d046afbe239049e967f24cacbdb978c3dc1077eaa499f90f7a4",
+  "size": 30887180,
+  "notes": "דיווח מצב גרסה ומצלמות DVR360 ל־Firebase לבקרת תקינות בזמן אמת.",
+  "changelog": "דיווח מצב גרסה ומצלמות DVR360 ל־Firebase לבקרת תקינות בזמן אמת."
 }
