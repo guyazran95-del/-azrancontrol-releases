@@ -1,8 +1,8 @@
 {
-  "version": "0.354.7",
-  "versionCode": 414,
-  "url": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/AzranControl-0.354.7.apk",
-  "size": 52562328,
-  "sha256": "e98a73b377bd13c6e403c69e1ef0eed6ac3279e6616389262500a905628b5916",
-  "notes": "דיווח תקלות אוטומטי — קריסות ובאגים חוזרים נשלחים אלינו לתיקון מהיר."
+  "version": "0.354.8",
+  "versionCode": 415,
+  "url": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/AzranControl-0.354.8.apk",
+  "size": 52562324,
+  "sha256": "9f3ffcde99e60b58a9cb311b2e9b1b81527d348e27973614ff195d5fcd68e874",
+  "notes": "תוקנה קריסה בהדלקת הרכב. דיווח התקלות שומר עכשיו את סוג השגיאה ואת תחילת המעקב."
 }
