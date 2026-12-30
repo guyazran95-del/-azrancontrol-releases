@@ -1,9 +1,9 @@
 {
-  "version": "0.9.101",
-  "versionCode": 125,
-  "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.101/JDrive-0.9.101.apk",
-  "sha256": "1e3c56a242e45c62e3d657b3d6187fdfa9a9431583bc155fe723012d882e00b1",
-  "size": 30870774,
-  "notes": "מצלמות Jaecoo 5 מוצגות שוב בלשונית DVR360. התצוגה החיה עובדת גם בלי דיסק USB.",
-  "changelog": "מצלמות Jaecoo 5 מוצגות שוב בלשונית DVR360. התצוגה החיה עובדת גם בלי דיסק USB."
+  "version": "0.9.102",
+  "versionCode": 126,
+  "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.102/JDrive-0.9.102.apk",
+  "sha256": "372daa5c4f1553f38a59530f17d1aebcc1dc5157e4b165e85ceaf594136c0f24",
+  "size": 30870766,
+  "notes": "מצלמות Jaecoo 5 מתחילות שידור עם גודל החוצץ שהרכב מצפה לו. נפילות של מצלמת המערכת ושל היי פיילוט נתפסות בלי לסגור את האפליקציה.",
+  "changelog": "מצלמות Jaecoo 5 מתחילות שידור עם גודל החוצץ שהרכב מצפה לו. נפילות של מצלמת המערכת ושל היי פיילוט נתפסות בלי לסגור את האפליקציה."
 }
