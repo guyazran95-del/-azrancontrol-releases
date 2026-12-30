@@ -1,9 +1,9 @@
 {
-  "version": "0.9.104",
-  "versionCode": 128,
-  "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.104/JDrive-0.9.104.apk",
-  "sha256": "fe4c31a232a1b70f26b89d34e0f3abbe37c6bf7f296d4f244960e01202446a4e",
-  "size": 30870772,
-  "notes": "בפיצול מסך יש פס עם כפתורי מסך מלא ויציאה מהפיצול. במסך לאורך אפשר לגרור את המחיצה עד הקצוות ולהגדיל את ווייז.",
-  "changelog": "בפיצול מסך יש פס עם כפתורי מסך מלא ויציאה מהפיצול. במסך לאורך אפשר לגרור את המחיצה עד הקצוות ולהגדיל את ווייז."
+  "version": "0.9.105",
+  "versionCode": 129,
+  "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.105/JDrive-0.9.105.apk",
+  "sha256": "746c7efc8add7fd85fe847628a67c67861f651b4e97214a588b3754a8965f02d",
+  "size": 30887183,
+  "notes": "תיקון שגיאת מצלמות rc=14 ב־NV12 (שכבת UV חסרה) ו־rc=26 ב־Jaecoo 7, הסרת מסך ירוק ריק, והוספת כפתור הסר התקנה לכל האפליקציות בחנות ובלשונית מותקנות ברכב.",
+  "changelog": "תיקון שגיאת מצלמות rc=14 ב־NV12 (שכבת UV חסרה) ו־rc=26 ב־Jaecoo 7, הסרת מסך ירוק ריק, והוספת כפתור הסר התקנה לכל האפליקציות בחנות ובלשונית מותקנות ברכב."
 }
