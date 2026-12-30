@@ -1,9 +1,9 @@
 {
-  "version": "0.9.102",
-  "versionCode": 126,
-  "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.102/JDrive-0.9.102.apk",
-  "sha256": "372daa5c4f1553f38a59530f17d1aebcc1dc5157e4b165e85ceaf594136c0f24",
-  "size": 30870766,
-  "notes": "מצלמות Jaecoo 5 מתחילות שידור עם גודל החוצץ שהרכב מצפה לו. נפילות של מצלמת המערכת ושל היי פיילוט נתפסות בלי לסגור את האפליקציה.",
-  "changelog": "מצלמות Jaecoo 5 מתחילות שידור עם גודל החוצץ שהרכב מצפה לו. נפילות של מצלמת המערכת ושל היי פיילוט נתפסות בלי לסגור את האפליקציה."
+  "version": "0.9.103",
+  "versionCode": 127,
+  "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.103/JDrive-0.9.103.apk",
+  "sha256": "1f6a6b3c94999aec8a122c5a0ca27e3bf963c3f006b5e2378b11914cabdddc04",
+  "size": 30870765,
+  "notes": "תוקנה קריסה בפתיחת המצלמות. Pilot כבר לא מנסה להקצות חוצץ ענק בגלל שדה קצב הפריימים.",
+  "changelog": "תוקנה קריסה בפתיחת המצלמות. Pilot כבר לא מנסה להקצות חוצץ ענק בגלל שדה קצב הפריימים."
 }
