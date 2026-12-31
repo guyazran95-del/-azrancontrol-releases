@@ -1,9 +1,9 @@
 {
-  "version": "0.9.112",
-  "versionCode": 136,
-  "url": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/JDrive-0.9.112.apk",
-  "sha256": "3fd347e332384ff9d8173b76f10fc8feab3567343d903660593f8cd2006488fa",
-  "size": 30919961,
-  "notes": "פיילוט מדווח מצב מפורט לכל מצלמה, בלי לשנות את פתיחת המצלמות.",
-  "changelog": "פיילוט מדווח מצב מפורט לכל מצלמה, בלי לשנות את פתיחת המצלמות."
+  "version": "0.9.113",
+  "versionCode": 137,
+  "url": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/JDrive-0.9.113.apk",
+  "sha256": "68be832bdcc8a9ca46fef40704d4bddbccc7aabe97223d9bd52f2b89c5f06ac5",
+  "size": 30919955,
+  "notes": "ב-Jaecoo 8 פיילוט משחרר את מצלמות הרכב כשמעבירים לרוורס, ולא מחזיק אותן ברקע.",
+  "changelog": "ב-Jaecoo 8 פיילוט משחרר את מצלמות הרכב כשמעבירים לרוורס, ולא מחזיק אותן ברקע."
 }
