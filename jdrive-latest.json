@@ -1,9 +1,9 @@
 {
-  "version": "0.9.106",
-  "versionCode": 130,
-  "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.106/JDrive-0.9.106.apk",
-  "sha256": "9524ebc17f362d046afbe239049e967f24cacbdb978c3dc1077eaa499f90f7a4",
-  "size": 30887180,
-  "notes": "דיווח מצב גרסה ומצלמות DVR360 ל־Firebase לבקרת תקינות בזמן אמת.",
-  "changelog": "דיווח מצב גרסה ומצלמות DVR360 ל־Firebase לבקרת תקינות בזמן אמת."
+  "version": "0.9.107",
+  "versionCode": 131,
+  "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.107/JDrive-0.9.107.apk",
+  "sha256": "f7ca4179cdf85a38e839488aea83f23d9ca27edc9b5c025fbdefb07cbe7edcdc",
+  "size": 30903586,
+  "notes": "מצלמות 0x07080100 ו־0x07080101 עוברות לאותו מסלול packed שעובד ב־Jaecoo 7, סגירת מצלמה מסודרת, ודיווח מצב מצלמות מפורט יותר.",
+  "changelog": "מצלמות 0x07080100 ו־0x07080101 עוברות לאותו מסלול packed שעובד ב־Jaecoo 7, סגירת מצלמה מסודרת, ודיווח מצב מצלמות מפורט יותר."
 }
