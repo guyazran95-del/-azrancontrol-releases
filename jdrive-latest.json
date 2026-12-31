@@ -1,7 +1,7 @@
 {
   "version": "0.9.110",
   "versionCode": 134,
-  "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.110/JDrive-0.9.110.apk",
+  "url": "https://raw.githubusercontent.com/guyazran95-del/jdrive-installer/main/JDrive-latest.apk",
   "sha256": "5ee08da2734031070708600ab12e353ef819ad6509347842f1524a59ccb52922",
   "size": 30919956,
   "notes": "עצירת ההקלטה לא מקפיאה את המסך, המצלמה הקדמית נשארת עם התמונה האחרונה, והשליטה מהטלפון נשארת מחוברת.",
