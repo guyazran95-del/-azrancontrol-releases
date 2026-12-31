@@ -88,12 +88,12 @@
     {
       "name": "Pilot",
       "package": "com.azran.jdrive",
-      "versionCode": 133,
-      "version": "0.9.109",
-      "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.109/JDrive-0.9.109.apk",
-      "size": 30919967,
-      "sha256": "a3ee0ade33ada5dc6451a601e987d3fb6c76f907762ab4621a8ff702850f8d99",
-      "description": "תצוגת המצלמות בזמן הקלטה יציבה יותר, פקודת טלפון ישנה לא חוזרת לבד, והיי פיילוט מבצע רק את מה שנאמר אחרי מילת ההפעלה.",
+      "versionCode": 134,
+      "version": "0.9.110",
+      "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.110/JDrive-0.9.110.apk",
+      "size": 30919956,
+      "sha256": "5ee08da2734031070708600ab12e353ef819ad6509347842f1524a59ccb52922",
+      "description": "עצירת ההקלטה לא מקפיאה את המסך, המצלמה הקדמית נשארת עם התמונה האחרונה, והשליטה מהטלפון נשארת מחוברת.",
       "icon": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/store/icons/com.azran.jdrive.png",
       "recommended": true
     },

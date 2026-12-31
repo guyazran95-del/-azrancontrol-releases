@@ -199,17 +199,25 @@ async function loop() {
       if (st) { lastStatus = st; paint(st); }
       if (document.getElementById("cameras").classList.contains("on")) await paintFrames();
     } catch (e) {
-      link("wait", "מתחבר מחדש");
+      // One failed poll is not a disconnect. Keep the last online state and retry.
+      if (!lastPresenceFresh()) link("wait", "מתחבר מחדש");
       if (lastStatus) paint(lastStatus);
+      db.goOnline();
     }
     const cameras = document.getElementById("cameras").classList.contains("on");
     await new Promise((r) => setTimeout(r, cameras ? 900 : 4000));
   }
 }
+let lastPresence = null;
+function lastPresenceFresh() {
+  const seen = lastPresence && (lastPresence.lastSeen || lastPresence.at) || 0;
+  return !!(lastPresence && lastPresence.online && Date.now() - seen < 45000);
+}
 function paintLink(presence) {
-  const seen = presence && (presence.lastSeen || presence.at) || 0;
+  if (presence) lastPresence = presence;
+  const seen = lastPresence && (lastPresence.lastSeen || lastPresence.at) || 0;
   const age = Date.now() - seen;
-  const fresh = presence && presence.online && age < 45000;
+  const fresh = lastPresence && lastPresence.online && age < 45000;
   if (fresh) link("ok", "מחובר");
   else if (seen) link("wait", "לא מחובר · נראה לפני " + Math.max(1, Math.round(age / 1000)) + " שנ׳");
   else link("wait", "מתחבר מחדש");
@@ -237,8 +245,10 @@ function listenCar() {
     note(reply.ok ? "הפקודה בוצעה" : (reply.error || "הפקודה נכשלה"));
   });
   db.ref(".info/connected").on("value", (snap) => {
-    if (snap.val() === false) link("wait", "מתחבר מחדש");
-    else if (car) db.goOnline();
+    if (snap.val() === false) {
+      if (!lastPresenceFresh()) link("wait", "מתחבר מחדש");
+      db.goOnline();
+    } else if (car) db.goOnline();
   });
 }
 function paint(st) {
