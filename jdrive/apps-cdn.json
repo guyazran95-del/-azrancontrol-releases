@@ -88,12 +88,12 @@
     {
       "name": "Pilot",
       "package": "com.azran.jdrive",
-      "versionCode": 138,
-      "version": "0.9.114",
-      "url": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/JDrive-0.9.114.apk",
-      "size": 30919955,
-      "sha256": "c0719c5c98e2e4270ecbe7f76bd864fec89a607ebaac28d1104e2216890df384",
-      "description": "ב-Jaecoo 5 ו-Jaecoo 8 פיילוט לא מחזיק מצלמות ברקע, ותצוגה עם גודל לא תואם נזרקת.",
+      "versionCode": 139,
+      "version": "0.9.115",
+      "url": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/JDrive-0.9.115.apk",
+      "size": 31820186,
+      "sha256": "4c8ad4e4992f8658bd36db32f145d6c553812e2c613406f394e12ffc6a4c2603",
+      "description": "עדכון מתקין את עצמו גם ברכבים שבהם הורדת העדכון נכשלה.",
       "icon": "https://cdn.jsdelivr.net/gh/guyazran95-del/-azrancontrol-releases@main/store/icons/com.azran.jdrive.png",
       "recommended": true
     },
