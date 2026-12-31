@@ -308,11 +308,11 @@ document.getElementById("snap").onclick = () => {
 async function send(query, retryId) {
   if (!car) return;
   const id = retryId || (Date.now() + "-" + Math.random().toString(16).slice(2));
-  const body = {id, token: secret, query, at: Date.now()};
+  const body = {id, token: secret, query, at: pending[id]?.at || Date.now()};
   note("שולח…");
   await api("/cars/" + car + "/phoneRemote/cmd", "PUT", body);
   if (pending[id]) clearTimeout(pending[id].timer);
-  pending[id] = {query, retried: !!retryId, timer: setTimeout(() => {
+  pending[id] = {query, at: body.at, retried: !!retryId, timer: setTimeout(() => {
     const wait = pending[id];
     if (!wait) return;
     if (!wait.retried) send(query, id);
