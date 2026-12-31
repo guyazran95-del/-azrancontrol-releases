@@ -79,6 +79,30 @@
         <button type="button" data-op="windows" data-dir="open">פתח חלונות</button>
       </div>
       <div class="row">
+        <button type="button" data-op="roofOpen">פתח גג</button>
+        <button type="button" data-op="roofClose">סגור גג</button>
+      </div>
+      <div class="row">
+        <button type="button" data-op="shadeOpen">פתח וילון</button>
+        <button type="button" data-op="shadeClose">סגור וילון</button>
+      </div>
+      <div class="row">
+        <button type="button" data-op="mirrors">מראות</button>
+        <button type="button" data-op="windows" data-dir="air">אוורור חלונות</button>
+      </div>
+      <div class="row">
+        <button type="button" data-op="windowLock">נעל חלונות אחוריים</button>
+        <button type="button" data-op="windowUnlock">שחרר נעילת חלונות</button>
+      </div>
+      <div class="row">
+        <button type="button" data-op="wheelHeatOn">חימום הגה</button>
+        <button type="button" data-op="wheelHeatOff">כבה חימום הגה</button>
+      </div>
+      <div class="row">
+        <button type="button" data-op="recircOn">סחרור פנימי</button>
+        <button type="button" data-op="recircOff">אוויר חוץ</button>
+      </div>
+      <div class="row">
         <button type="button" data-seat="driver-heat">חימום נהג</button>
         <button type="button" data-seat="driver-vent">אוורור נהג</button>
         <button type="button" data-seat="pass-heat">חימום נוסע</button>
@@ -95,6 +119,7 @@
 </nav>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script>
 firebase.initializeApp({
   apiKey: "AIzaSyAeT_i7ds4iBJrgRPtY11_3Z2XgNa-U9nA",
@@ -103,8 +128,10 @@ firebase.initializeApp({
 });
 const DB = "https://azrancontrole-default-rtdb.europe-west1.firebasedatabase.app";
 const auth = firebase.auth();
+const db = firebase.database();
 const SAVE = "pilotPhonePair";
-let token = "", car = "", secret = "", focus = null, looping = false, lastStatus = null;
+let token = "", car = "", secret = "", focus = null, looping = false, lastStatus = null, listening = false;
+const pending = {};
 const note = (t) => document.getElementById("note").textContent = t;
 const link = (state, text) => {
   const el = document.getElementById("link");
@@ -147,10 +174,12 @@ async function join(restored) {
     document.getElementById("pairCard").style.display = "none";
     note("מחובר לרכב דרך האינטרנט");
     link("ok", "מחובר");
+    listenCar();
     if (!looping) { looping = true; loop(); }
   } catch (e) {
     link("wait", "מתחבר מחדש");
     note("אין קשר כרגע. החיבור יישמר ויחזור לבד.");
+    setTimeout(() => { if (!car && localStorage.getItem(SAVE)) join(true); else if (car) { db.goOnline(); listenCar(); } }, 3000);
   }
 }
 async function beat() {
@@ -165,8 +194,7 @@ async function loop() {
       token = await auth.currentUser.getIdToken();
       await beat();
       const presence = await api("/cars/" + car + "/phoneRemote/presence");
-      const fresh = presence && presence.online && (Date.now() - (presence.at || 0) < 25000);
-      link(fresh ? "ok" : "wait", fresh ? "מחובר" : "מתחבר מחדש");
+      paintLink(presence);
       const st = await api("/cars/" + car + "/phoneRemote/status");
       if (st) { lastStatus = st; paint(st); }
       if (document.getElementById("cameras").classList.contains("on")) await paintFrames();
@@ -175,8 +203,43 @@ async function loop() {
       if (lastStatus) paint(lastStatus);
     }
     const cameras = document.getElementById("cameras").classList.contains("on");
-    await new Promise((r) => setTimeout(r, cameras ? 900 : 2500));
+    await new Promise((r) => setTimeout(r, cameras ? 900 : 4000));
   }
+}
+function paintLink(presence) {
+  const seen = presence && (presence.lastSeen || presence.at) || 0;
+  const age = Date.now() - seen;
+  const fresh = presence && presence.online && age < 45000;
+  if (fresh) link("ok", "מחובר");
+  else if (seen) link("wait", "לא מחובר · נראה לפני " + Math.max(1, Math.round(age / 1000)) + " שנ׳");
+  else link("wait", "מתחבר מחדש");
+}
+function listenCar() {
+  if (!car || listening) return;
+  listening = true;
+  db.goOnline();
+  const root = db.ref("/cars/" + car + "/phoneRemote");
+  root.child("presence").keepSynced(true);
+  root.child("status").keepSynced(true);
+  root.child("reply").keepSynced(true);
+  root.child("presence").on("value", (snap) => paintLink(snap.val()));
+  root.child("status").on("value", (snap) => {
+    const st = snap.val();
+    if (st) { lastStatus = st; paint(st); }
+  });
+  root.child("reply").on("value", (snap) => {
+    const reply = snap.val();
+    if (!reply || !reply.id || !pending[reply.id]) return;
+    const wait = pending[reply.id];
+    clearTimeout(wait.timer);
+    delete pending[reply.id];
+    if (reply.state) { lastStatus = reply.state; paint(reply.state); }
+    note(reply.ok ? "הפקודה בוצעה" : (reply.error || "הפקודה נכשלה"));
+  });
+  db.ref(".info/connected").on("value", (snap) => {
+    if (snap.val() === false) link("wait", "מתחבר מחדש");
+    else if (car) db.goOnline();
+  });
 }
 function paint(st) {
   const body = st.body || {};
@@ -242,11 +305,19 @@ document.getElementById("snap").onclick = () => {
   const a = document.createElement("a");
   a.href = src; a.download = "pilot-camera.jpg"; a.click();
 };
-async function send(query) {
+async function send(query, retryId) {
   if (!car) return;
-  const id = String(Date.now());
-  await api("/cars/" + car + "/phoneRemote/cmd", "PUT", {id, token: secret, query});
-  note("הפקודה נשלחה");
+  const id = retryId || (Date.now() + "-" + Math.random().toString(16).slice(2));
+  const body = {id, token: secret, query, at: Date.now()};
+  note("שולח…");
+  await api("/cars/" + car + "/phoneRemote/cmd", "PUT", body);
+  if (pending[id]) clearTimeout(pending[id].timer);
+  pending[id] = {query, retried: !!retryId, timer: setTimeout(() => {
+    const wait = pending[id];
+    if (!wait) return;
+    if (!wait.retried) send(query, id);
+    else { delete pending[id]; note("הרכב לא אישר את הפקודה"); }
+  }, 5000)};
 }
 document.querySelectorAll("[data-op]").forEach((btn) => btn.onclick = () => {
   const dir = btn.dataset.dir ? "&dir=" + btn.dataset.dir : "";
@@ -259,7 +330,8 @@ document.querySelectorAll("[data-seat]").forEach((btn) => btn.onclick = () => {
 document.getElementById("temp").onchange = (e) => send("op=tempSet&value=" + e.target.value);
 document.getElementById("fan").onchange = (e) => send("op=fanSet&value=" + e.target.value);
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && car) beat().catch(() => link("wait", "מתחבר מחדש")); });
-window.addEventListener("online", () => { if (localStorage.getItem(SAVE)) join(true); });
+window.addEventListener("online", () => { db.goOnline(); if (localStorage.getItem(SAVE)) join(true); });
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") db.goOnline(); });
 auth.onAuthStateChanged(() => {
   if (localStorage.getItem(SAVE) && !car) join(true);
 });

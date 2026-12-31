@@ -1,9 +1,9 @@
 {
-  "version": "0.9.107",
-  "versionCode": 131,
-  "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.107/JDrive-0.9.107.apk",
-  "sha256": "f7ca4179cdf85a38e839488aea83f23d9ca27edc9b5c025fbdefb07cbe7edcdc",
-  "size": 30903586,
-  "notes": "מצלמות 0x07080100 ו־0x07080101 עוברות לאותו מסלול packed שעובד ב־Jaecoo 7, סגירת מצלמה מסודרת, ודיווח מצב מצלמות מפורט יותר.",
-  "changelog": "מצלמות 0x07080100 ו־0x07080101 עוברות לאותו מסלול packed שעובד ב־Jaecoo 7, סגירת מצלמה מסודרת, ודיווח מצב מצלמות מפורט יותר."
+  "version": "0.9.108",
+  "versionCode": 132,
+  "url": "https://github.com/guyazran95-del/-azrancontrol-releases/releases/download/jdrive-v0.9.108/JDrive-0.9.108.apk",
+  "sha256": "53d01db61a36a563f43114487847b4cd76b0b8c16ba9d83e731e4b9029015140",
+  "size": 30903591,
+  "notes": "השליטה מהטלפון נשארת מחוברת ומבצעת פקודות מיד, עם אישור מהרכב.",
+  "changelog": "השליטה מהטלפון נשארת מחוברת ומבצעת פקודות מיד, עם אישור מהרכב."
 }
