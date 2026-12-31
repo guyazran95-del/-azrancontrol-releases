@@ -1,9 +1,9 @@
 {
-  "version": "0.9.111",
-  "versionCode": 135,
-  "url": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/JDrive-0.9.111.apk",
-  "sha256": "939e1d8a207560aa297c2e31096ff3b4f7c9531e6b31fc828df88a91e8e75267",
-  "size": 30919949,
-  "notes": "לשונית המצלמות ב-Jaecoo 8 נשארת במרכז עם תמונות 4:3, והעדכון יכול לרדת גם מקישור ישיר.",
-  "changelog": "לשונית המצלמות ב-Jaecoo 8 נשארת במרכז עם תמונות 4:3, והעדכון יכול לרדת גם מקישור ישיר."
+  "version": "0.9.112",
+  "versionCode": 136,
+  "url": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/JDrive-0.9.112.apk",
+  "sha256": "3fd347e332384ff9d8173b76f10fc8feab3567343d903660593f8cd2006488fa",
+  "size": 30919961,
+  "notes": "פיילוט מדווח מצב מפורט לכל מצלמה, בלי לשנות את פתיחת המצלמות.",
+  "changelog": "פיילוט מדווח מצב מפורט לכל מצלמה, בלי לשנות את פתיחת המצלמות."
 }
