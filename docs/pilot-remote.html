@@ -158,7 +158,12 @@ async function watch() {
   }
 }
 function iceServers() {
-  const list = [{ urls: "stun:stun.l.google.com:19302" }];
+  const list = [
+    { urls: "stun:stun.l.google.com:19302" },
+    { urls: "turn:34.62.201.169:3478?transport=udp", username: "pilot", credential: "4b9f517f6f9b76d215d6cb3560188dd9" },
+    { urls: "turn:34.62.201.169:3478?transport=tcp", username: "pilot", credential: "4b9f517f6f9b76d215d6cb3560188dd9" },
+    { urls: "turn:34.62.201.169:443?transport=tcp", username: "pilot", credential: "4b9f517f6f9b76d215d6cb3560188dd9" }
+  ];
   const extra = window.pilotIce;
   if (Array.isArray(extra)) extra.forEach(s => { if (s && s.urls) list.push(s); });
   return list;
