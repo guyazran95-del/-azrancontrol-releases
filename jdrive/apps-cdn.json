@@ -88,12 +88,12 @@
     {
       "name": "Pilot",
       "package": "com.azran.jdrive",
-      "versionCode": 141,
-      "version": "0.9.117",
-      "url": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/JDrive-0.9.117.apk",
-      "size": 31852955,
-      "sha256": "0158037d7b22f19075a8d9f013901c968b0426701b61a88a3262570efe266b13",
-      "description": "יציאה ממסך מפוצל מחזירה למסך מלא, ואפשר לשים את האפליקציה הראשית בחצי התחתון.",
+      "versionCode": 144,
+      "version": "0.9.120",
+      "url": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/JDrive-0.9.120.apk",
+      "size": 32147755,
+      "sha256": "fa60dbcbcdb919009e752b6eb2ea1d71b34b380c7e8253c40e6d95f76ef11a0f",
+      "description": "מסוף Shell על מסך הרכב עם תיבת הדבקה גדולה, ותיקוני מצלמות והקלטת DVR360.",
       "icon": "https://cdn.jsdelivr.net/gh/guyazran95-del/-azrancontrol-releases@main/store/icons/com.azran.jdrive.png",
       "recommended": true
     },
