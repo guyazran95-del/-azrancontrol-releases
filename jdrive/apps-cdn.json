@@ -88,12 +88,12 @@
     {
       "name": "Pilot",
       "package": "com.azran.jdrive",
-      "versionCode": 145,
-      "version": "0.9.121",
-      "url": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/JDrive-0.9.121.apk",
-      "size": 32213372,
-      "sha256": "3f17570b2eacbe6ac36bba8704b49f884d2b42f81e929b2c292208c243b09449",
-      "description": "יציאה ממסך מפוצל בלי כניסה חוזרת, נגן קליפים עם סאונד ופס גלילה, והקלטה תמידית רק כשכונן USB מחובר.",
+      "versionCode": 146,
+      "version": "0.9.122",
+      "url": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/JDrive-0.9.122.apk",
+      "size": 32229768,
+      "sha256": "4ebbcf048d833abc0ec01b44bc723c30b68af917d1d5233bb586d4ef2fe18523",
+      "description": "פיצול ל-3 אפליקציות עם ידיות לשינוי גודל, \"תפתח <אפליקציה>\" בקול פותח ישירות עם הודעת שגיאה אם לא הצליח, בועת סטטוס קטנה שנעלמת לבד.",
       "icon": "https://cdn.jsdelivr.net/gh/guyazran95-del/-azrancontrol-releases@main/store/icons/com.azran.jdrive.png",
       "recommended": true
     },
