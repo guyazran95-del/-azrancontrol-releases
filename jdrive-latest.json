@@ -1,9 +1,9 @@
 {
-  "version": "0.9.115",
-  "versionCode": 139,
-  "url": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/JDrive-0.9.115.apk",
-  "sha256": "4c8ad4e4992f8658bd36db32f145d6c553812e2c613406f394e12ffc6a4c2603",
-  "size": 31820186,
-  "notes": "עדכון מתקין את עצמו גם ברכבים שבהם הורדת העדכון נכשלה.",
-  "changelog": "עדכון מתקין את עצמו גם ברכבים שבהם הורדת העדכון נכשלה."
+  "version": "0.9.117",
+  "versionCode": 141,
+  "url": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/JDrive-0.9.117.apk",
+  "sha256": "0158037d7b22f19075a8d9f013901c968b0426701b61a88a3262570efe266b13",
+  "size": 31852955,
+  "notes": "יציאה ממסך מפוצל מחזירה למסך מלא, ואפשר לשים את האפליקציה הראשית בחצי התחתון.",
+  "changelog": "יציאה ממסך מפוצל מחזירה למסך מלא, ואפשר לשים את האפליקציה הראשית בחצי התחתון."
 }

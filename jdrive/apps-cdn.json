@@ -88,12 +88,12 @@
     {
       "name": "Pilot",
       "package": "com.azran.jdrive",
-      "versionCode": 139,
-      "version": "0.9.115",
-      "url": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/JDrive-0.9.115.apk",
-      "size": 31820186,
-      "sha256": "4c8ad4e4992f8658bd36db32f145d6c553812e2c613406f394e12ffc6a4c2603",
-      "description": "עדכון מתקין את עצמו גם ברכבים שבהם הורדת העדכון נכשלה.",
+      "versionCode": 141,
+      "version": "0.9.117",
+      "url": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/JDrive-0.9.117.apk",
+      "size": 31852955,
+      "sha256": "0158037d7b22f19075a8d9f013901c968b0426701b61a88a3262570efe266b13",
+      "description": "יציאה ממסך מפוצל מחזירה למסך מלא, ואפשר לשים את האפליקציה הראשית בחצי התחתון.",
       "icon": "https://cdn.jsdelivr.net/gh/guyazran95-del/-azrancontrol-releases@main/store/icons/com.azran.jdrive.png",
       "recommended": true
     },
