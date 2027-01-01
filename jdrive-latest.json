@@ -1,9 +1,9 @@
 {
-  "version": "0.9.120",
-  "versionCode": 144,
-  "url": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/JDrive-0.9.120.apk",
-  "sha256": "fa60dbcbcdb919009e752b6eb2ea1d71b34b380c7e8253c40e6d95f76ef11a0f",
-  "size": 32147755,
-  "notes": "מסוף Shell על מסך הרכב עם תיבת הדבקה גדולה, ותיקוני מצלמות והקלטת DVR360.",
-  "changelog": "מסוף Shell על מסך הרכב עם תיבת הדבקה גדולה, ותיקוני מצלמות והקלטת DVR360."
+  "version": "0.9.121",
+  "versionCode": 145,
+  "url": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/JDrive-0.9.121.apk",
+  "sha256": "3f17570b2eacbe6ac36bba8704b49f884d2b42f81e929b2c292208c243b09449",
+  "size": 32213372,
+  "notes": "יציאה ממסך מפוצל בלי כניסה חוזרת, נגן קליפים עם סאונד ופס גלילה, והקלטה תמידית רק כשכונן USB מחובר.",
+  "changelog": "יציאה ממסך מפוצל בלי כניסה חוזרת, נגן קליפים עם סאונד ופס גלילה, והקלטה תמידית רק כשכונן USB מחובר."
 }
