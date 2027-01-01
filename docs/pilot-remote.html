@@ -21,6 +21,10 @@
     .row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
     textarea, pre { min-height: 110px; white-space: pre-wrap; }
     pre { background: #0d141c; padding: 8px; border-radius: 8px; max-height: 180px; overflow: auto; }
+    #out { max-height: 180px; overflow: auto; -webkit-overflow-scrolling: touch; }
+    #saveBox { margin: 6px 0; padding: 8px; border: 1px solid #314457; border-radius: 8px; background: #0d141c; }
+    #saveLink { display: block; text-align: center; margin: 4px 0; border-radius: 8px; background: #1d4f78; color: #e7eef5; padding: 8px; text-decoration: none; }
+    #logText { max-height: 240px; overflow: auto; direction: ltr; text-align: left; font-family: monospace; font-size: 12px; white-space: pre; -webkit-overflow-scrolling: touch; }
     #status { color: #f0c36a; }
     @media (max-width: 820px) {
       main { grid-template-columns: 1fr; grid-template-rows: 52vh auto; height: auto; min-height: 100dvh; }
@@ -69,6 +73,14 @@
     <textarea id="shell" placeholder="פקודה"></textarea>
     <button id="runShell">הרץ</button>
     <pre id="out"></pre>
+    <button id="copyOut">העתק פלט</button>
+    <div id="saveBox" hidden>
+      <div id="saveName"></div>
+      <a id="saveLink" download>הורד</a>
+      <button id="shareFile" hidden>שמור/שתף</button>
+      <textarea id="logText" readonly hidden></textarea>
+      <button id="copyLog" hidden>העתק הכל</button>
+    </div>
   </aside>
 </main>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -219,6 +231,7 @@ function bind(channel) {
     if (typeof e.data !== "string") return;
     const msg = JSON.parse(e.data);
     if (msg.out) out(msg.out);
+    if (msg.t === "logs" && msg.out) showLogText(msg.out);
     if (msg.list) out(msg.list);
     if (msg.png || msg.jpg || msg.b64) showOrSave(msg);
     if (msg.note) status(msg.note);
@@ -283,6 +296,43 @@ async function sendFile(file) {
 document.getElementById("file").onchange = (ev) => sendFile(ev.target.files[0]);
 document.body.ondragover = (e) => e.preventDefault();
 document.body.ondrop = (e) => { e.preventDefault(); sendFile(e.dataTransfer.files[0]); };
+let savedUrl = "", savedFile = null;
+function b64ToBytes(raw) {
+  const bin = atob(raw);
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return bytes;
+}
+async function copyText(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    status("הועתק");
+  } catch (e) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.focus(); ta.select(); ta.setSelectionRange(0, text.length);
+    let ok = false;
+    try { ok = document.execCommand("copy"); } catch (e2) {}
+    ta.remove();
+    status(ok ? "הועתק" : "ההעתקה נכשלה. סמן את הטקסט והעתק ידנית.");
+  }
+}
+function showLogText(text) {
+  const ta = document.getElementById("logText");
+  ta.value = text;
+  ta.hidden = false;
+  document.getElementById("copyLog").hidden = false;
+  document.getElementById("saveBox").hidden = false;
+}
+document.getElementById("copyOut").onclick = () => copyText(document.getElementById("out").textContent);
+document.getElementById("copyLog").onclick = () => copyText(document.getElementById("logText").value);
+document.getElementById("shareFile").onclick = async () => {
+  if (!savedFile) return;
+  try { await navigator.share({ files: [savedFile], title: savedFile.name }); }
+  catch (e) { if (!e || e.name !== "AbortError") status("השמירה נכשלה. נסה את כפתור ההורדה."); }
+};
 function showOrSave(msg) {
   const raw = msg.png || msg.jpg || msg.b64;
   if (!raw) { status(msg.note || "אין נתונים"); return; }
@@ -291,10 +341,41 @@ function showOrSave(msg) {
     img.src = "data:image/" + (msg.jpg ? "jpeg" : "png") + ";base64," + raw;
     img.hidden = false; screen.hidden = true;
   }
-  const a = document.createElement("a");
-  a.href = "data:application/octet-stream;base64," + raw;
-  a.download = msg.t === "clip" ? "clip.mp4" : (msg.t === "shot" ? "pilot.png" : "pilot-remote.bin");
-  a.click();
+  const name = msg.name || (msg.t === "clip" ? "clip.mp4" : (msg.t === "shot" ? "pilot.png" : (msg.t === "logs" ? "pilot-logs.txt" : "pilot-remote.bin")));
+  let bytes;
+  try { bytes = b64ToBytes(raw); } catch (e) { status("לא ניתן לפתוח את הקובץ"); return; }
+  const mime = msg.t === "clip" || /\.mp4$/i.test(name) ? "video/mp4" : (msg.jpg ? "image/jpeg" : (msg.png || msg.t === "shot" ? "image/png" : (msg.t === "logs" || /\.txt$/i.test(name) ? "text/plain" : "application/octet-stream")));
+  const blob = new Blob([bytes], { type: mime });
+  if (savedUrl) URL.revokeObjectURL(savedUrl);
+  savedUrl = URL.createObjectURL(blob);
+  savedFile = new File([blob], name, { type: mime });
+  const link = document.getElementById("saveLink");
+  link.href = savedUrl;
+  link.download = name;
+  link.textContent = "הורד " + name;
+  document.getElementById("saveName").textContent = name;
+  let canShareFiles = false;
+  try { canShareFiles = !!(navigator.share && navigator.canShare && navigator.canShare({ files: [savedFile] })); } catch (e) {}
+  document.getElementById("shareFile").hidden = !canShareFiles;
+  const isImage = !!(msg.png || msg.jpg || msg.t === "shot");
+  const isClip = msg.t === "clip" || /\.mp4$/i.test(name);
+  if (msg.t === "logs" || (!isImage && !isClip)) {
+    showLogText(new TextDecoder("utf-8").decode(bytes));
+  } else {
+    document.getElementById("logText").hidden = true;
+    document.getElementById("copyLog").hidden = true;
+  }
+  document.getElementById("saveBox").hidden = false;
+  const ios = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  if (!ios) {
+    const a = document.createElement("a");
+    a.href = savedUrl;
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  }
+  status(canShareFiles || ios ? "הקובץ מוכן. לחץ שמור/שתף או הורד." : "הקובץ מוכן להורדה");
 }
 </script>
 </body>
