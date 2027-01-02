@@ -88,12 +88,12 @@
     {
       "name": "Pilot",
       "package": "com.azran.jdrive",
-      "versionCode": 146,
-      "version": "0.9.122",
-      "url": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/JDrive-0.9.122.apk",
-      "size": 32229768,
-      "sha256": "4ebbcf048d833abc0ec01b44bc723c30b68af917d1d5233bb586d4ef2fe18523",
-      "description": "פיצול ל-3 אפליקציות עם ידיות לשינוי גודל, \"תפתח <אפליקציה>\" בקול פותח ישירות עם הודעת שגיאה אם לא הצליח, בועת סטטוס קטנה שנעלמת לבד.",
+      "versionCode": 148,
+      "version": "0.9.124",
+      "url": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/JDrive-0.9.124.apk",
+      "size": 32246149,
+      "sha256": "19b7ca6f3ae7122a60e6ae23ea09ed8ce12e99e840bf75fd2ea203ab0c34a2e1",
+      "description": "סאונד תמיד נשמר בהקלטות, בלי תקיעה ביציאה ממסך המצלמות, חזרה עצמית של מצלמות, בלי פתיחה וסגירה חוזרת של מצלמות, תיקון פתיחת אפליקציות בקול.",
       "icon": "https://raw.githubusercontent.com/guyazran95-del/-azrancontrol-releases/main/store/icons/com.azran.jdrive.png",
       "recommended": true
     },
